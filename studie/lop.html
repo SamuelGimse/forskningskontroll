@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Laktatnivåene endret seg under løpet. Det viser både artikkelen og vår etterregning. Men ingen av de 15 løperne hadde en økning på mer enn 1 mmol/L fra minutt 10 til 30 i det delte regnearket."><title>Laktat hos 15 løpere gir en annen testverdi · Forskningskontroll</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
+:root{
+ --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
+ background:var(--papir);color:var(--blekk);
+ font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+ -webkit-text-size-adjust:100%;scroll-padding-block-start:16px
+}
+body,h1,h2,h3,p{margin:0}
+main{min-height:79vh}
+.ramme{width:min(1190px,90%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--linje)}
+.topp,.merke,nav,nav a,.linje,.linje h2,.kortfot,.bunn,.grupper{display:flex;align-items:center}
+.topp,.linje,.kortfot{justify-content:space-between}
+.topp{min-height:80px;gap:22px}
+a{color:var(--farge);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0566c3;outline-offset:4px}
+.hopp{position:absolute;top:-100px;background:white;padding:12px}
+.hopp:focus{top:6px;left:12px}
+.merke,nav a,.kort a,.tilbake,.bunn a{color:inherit;text-decoration:none}
+.merke{font-size:1.45rem;font-weight:700;letter-spacing:-.045em;gap:12px}
+.merke svg{width:43px;height:43px}
+nav{align-self:stretch;gap:38px}
+nav a{height:100%;font-weight:550;border-block:3px solid transparent;color:var(--dempet)}
+nav a[aria-current]{border-bottom-color:var(--farge);color:var(--farge);font-weight:650}
+nav a:hover,.tilbake:hover,.bunn a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.6rem);letter-spacing:-.05em}
+.tittel{padding:55px 0 42px}
+.tittel p{max-width:665px;font-size:1.23rem;color:var(--dempet);margin-top:17px;line-height:1.5;text-wrap:pretty}
+.linje{border-top:1px solid #cbd6cd;padding:24px 0 21px;gap:16px;flex-wrap:wrap}
+.linje h2{font-size:1.25rem;font-weight:650;gap:10px;letter-spacing:-.025em}
+.linje h2 span{font:600 .875rem/1.2 "Segoe UI",system-ui,sans-serif;background:#e4efe9;color:var(--farge);padding:4px 9px;border-radius:20px}
+.linje>span,.dato{font-size:.93rem;color:var(--dempet)}
+.kortliste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.kort{background:white;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--linje);transition:border-color .2s,box-shadow .2s}
+.kunst{display:block;width:100%;height:auto}
+.kortinnhold{flex:1;display:flex;flex-direction:column;padding:23px 24px 16px}
+.etikett{color:var(--farge);text-transform:uppercase;letter-spacing:.105em;font-size:.765rem;font-weight:700}
+.kort h3{font-size:clamp(1.54rem,2.1vw,1.85rem);margin:10px 0 13px;line-height:1.14;font-weight:550;letter-spacing:-.03em}
+.kort a:after{content:"";position:absolute;inset:0}
+.kort p{color:#405553;margin-bottom:23px;line-height:1.55}
+.kortfot{margin-top:auto;gap:10px;border-top:1px solid #e4e9e5;padding-top:14px;color:var(--dempet);font-size:.9rem}
+.pil{max-width:24px;width:24px;color:var(--farge)}
+.kort:hover,.kort:focus-within{border-color:#78a399;box-shadow:0 6px 19px #1439340e}
+.kort:hover h3,.kort:focus-within h3{color:var(--farge);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.kort:focus-within{outline:3px solid #0566c3;outline-offset:3px}
+footer{margin-top:70px;border-top:1px solid var(--linje);color:var(--dempet)}
+.bunn{gap:26px;font-size:.94rem;flex-wrap:wrap;padding:30px 0 42px}
+.bunn strong{margin-right:auto;color:var(--blekk)}
+.artikkel{max-width:1080px;padding-top:35px}
+.hode{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--linje);padding:32px 0 40px}
+.hode .kunst{border-radius:14px}
+.hode h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.04em}
+.tilbake{color:var(--farge);font-weight:600}
+.brød,.sak{max-width:790px;margin:auto;padding-top:36px;font-size:1.125rem;line-height:1.68;overflow-wrap:anywhere}
+.sak{padding-top:54px}
+.sak h1{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:24px}
+.ingress{font:1.65rem/1.38 Georgia,serif;letter-spacing:-.018em;color:#144e46}
+.brød h2,.sak h2{font-size:1.48rem;margin:36px 0 13px;line-height:1.28;letter-spacing:-.022em}
+.sak p+p{margin-top:18px}
+.brød p:not(.ingress),.sak p:not(.ingress){color:#334e4d}
+.tabell{margin:24px 0;border:1px solid var(--linje);border-radius:10px;background:white;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;vertical-align:top}
+th{font-weight:600}
+thead{background:#e2eee8;color:#134f46}
+tbody tr{border-top:1px solid var(--linje)}
+tbody tr:nth-child(2n){background:#f6f9f6}
+.kilder{border-block:1px solid var(--linje);margin:34px 0;padding:26px 0}
+.kilder h2{margin-top:0}
+ul{padding-left:22px;margin:12px 0}
+li+li{margin-top:9px}
+.grupper{flex-wrap:wrap;gap:8px 20px;font-size:1rem;margin:22px 0 32px}
+details{border-bottom:1px solid var(--linje);font-size:1rem}
+details:first-of-type{border-top:1px solid var(--linje)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}
+summary:hover,details[open] summary{color:var(--farge)}
+.post{padding:0 0 20px}
+.post p{margin:0 0 12px}
+.post table{table-layout:fixed}
+.liten{display:none}
+.kort h3{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1000px){
+ .kortliste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hode{gap:24px}
+ .tittel{padding-block:40px 32px}
+ nav{gap:22px}
+}
+@media(max-width:750px){
+ .topp{flex-direction:column;gap:6px;align-items:flex-start;padding-top:15px}
+ .merke{font-size:1.25rem;gap:9px}
+ .merke svg{width:35px;height:35px}
+ nav{min-height:50px;gap:24px}
+ nav a{font-size:.95rem}
+ .hode{grid-template-columns:1fr;padding:23px 0 0;gap:20px;border:0}
+ .hode .kunst{max-width:500px}
+ .kortinnhold{padding:18px}
+ .bunn{gap:10px 20px}
+ .bunn strong{width:100%}
+ .brød,.sak{font-size:1.04rem;line-height:1.55}
+ .ingress{font-size:1.4rem}
+ .artikkel,.brød,.sak{padding-top:24px}
+ .brød h2,.sak h2{font-size:1.28rem}
+ th,td{padding:10px 8px}
+ table{font-size:.9rem}
+}
+@media(max-width:640px){
+ .ramme{width:calc(100% - 36px)}
+ .kortliste{grid-template-columns:minmax(0,1fr);gap:22px}
+ .tittel{padding:30px 0 26px}
+ .tittel h1{font-size:clamp(1.98rem,9.55vw,3rem)}
+ .tittel p{font-size:1.06rem;line-height:1.5;margin-top:12px}
+ .linje{padding:18px 0;gap:6px 9px}
+ .linje h2{font-size:1.04rem;gap:6px}
+ .linje h2 span{font-size:.8rem;padding:3px 7px}
+ .linje>span{font-size:.8rem}
+ .kortinnhold{padding:20px 20px 14px}
+ .kort h3{font-size:1.64rem}
+ .kort p{margin-bottom:19px}
+ .kortfot{padding-top:12px}
+ footer{margin-top:42px}
+ table{font-size:.82rem}
+ th,td{padding:9px 5px;hyphens:auto}
+ .post table{table-layout:auto}
+ .bunn{font-size:.86rem}
+}
+@media(max-width:380px){
+ nav{gap:17px}
+ nav a{font-size:.88rem}
+ .ramme{width:calc(100% - 28px)}
+ .kortinnhold{padding:16px}
+ .linje>span{width:100%}
+ th,td{padding-inline:4px}
+}
+@media screen and (max-width:565px){
+ .tabell{border:none;border-radius:0;margin-block:20px;background:none}
+ table,.post table,tbody,tr,th,td{display:block;width:100%;font-size:.94rem}
+ thead{position:absolute;width:80%;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr,tbody tr:nth-child(2n){border:1px solid var(--linje);border-radius:10px;overflow:hidden;background:white}
+ tr+tr{margin-top:12px}
+ th,td{padding:9px 12px}
+ th{background:#e2eee8}
+ td{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--linje);text-align:right}
+ .liten{display:inline;text-align:left;color:var(--dempet);font-weight:500}
+}
+@media print{
+ :root{background:white}
+ header,footer,.tilbake,.kunst,.pil,.hopp{display:none}
+ .hode,.kortliste{display:block}
+ .ramme{width:100%}
+ .kort,.tabell,tr,.kilder{break-inside:avoid}
+ .kort{margin-bottom:20px}
+ .kortinnhold{padding:12px}
+ .kilder a:after{content:" (" attr(href) ")";font-size:.8em}
+}
+
+.hode{overflow-wrap:anywhere}
+.sammen{margin:28px 0;border:1px solid var(--linje);border-radius:14px;overflow:hidden;background:white;break-inside:avoid}
+.sammen figcaption{background:#e2eee8;color:#134f46;font:600 1rem/1.5 "Segoe UI",system-ui,sans-serif;padding:13px 20px}
+.sammen dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.sammen dl>div{padding:clamp(12px,3vw,22px)}
+.sammen dl>div+div{border-left:1px solid var(--linje);color:var(--farge)}
+.sammen dt{font-size:.95rem;color:var(--dempet)}
+.sammen dd{font:500 clamp(1.65rem,5vw,2.9rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.brød p+p{margin-top:14px}
+@media(max-width:380px){.sammen dt{font-size:.85rem}}
+</style></head>
+<body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp">
+<a class="merke" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="../index.html">Analyser</a><a href="../metode.html">Slik jobber vi</a><a href="../arkiv.html">Kildearkiv</a></nav></div></header>
+<main id="innhold"><article class="ramme artikkel"><a class="tilbake" href="../index.html">← Alle analyser</a>
+<div class="hode"><div><div class="etikett">Idrettsfysiologi</div><h1>Laktat hos 15 løpere gir en annen testverdi</h1>
+<div class="dato">Shahidi · PLOS ONE · 2026 · Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#edb37d" d="M0 0h420v176H0z"/><circle cx="314" cy="32" r="58" fill="#ffda94"/><path fill="#b75334" d="M0 140C140 36 337 64 420 24V176H0Z"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-120 176Q86 56 437 35"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-68 176Q128 73 437 49"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-16 176Q170 90 437 63"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M36 176Q212 107 437 77"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M88 176Q254 124 437 91"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M140 176Q296 141 437 105"/><g transform="translate(203 94) rotate(8)"><path fill="#163e45" d="M-6-74H6V-61H-6Z M-13-81H13V-74H-13Z M34-50L44-60L54-50L44-40Z"/><circle cx="0" cy="0" r="61" fill="#123e47"/><circle cx="0" cy="0" r="53" fill="#fff4d8"/><circle cx="0" cy="0" r="47" fill="#e4e8cd"/><circle cx="0" cy="0" r="40" fill="#fff6de"/><g transform="rotate(0)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(12)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(24)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(36)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(48)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(60)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(72)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(84)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(96)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(108)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(120)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(132)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(144)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(156)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(168)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(180)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(192)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(204)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(216)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(228)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(240)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(252)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(264)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(276)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(288)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(300)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(312)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(324)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(336)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(348)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><path stroke="#c64927" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-5 8L24-33"/><circle cx="0" cy="0" r="5" fill="#123e47"/></g><path stroke="#fff7d5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M40 57h36l8-11 8 24 9-37 9 24h38"/></svg></div>
+<div class="brød"><p class="ingress">Laktatnivåene endret seg under løpet. Det viser både artikkelen og vår etterregning. Men ingen av de 15 løperne hadde en økning på mer enn 1 mmol/L fra minutt 10 til 30 i det delte regnearket.</p><figure class="sammen"><figcaption>Friedmans test for forskjeller mellom fire tidspunkter, χ² med tre frihetsgrader</figcaption><dl><div><dt>I artikkelen</dt><dd>28,72</dd></div><div><dt>Vår beregning</dt><dd>43,88</dd></div></dl></figure>
+<section><h2>Hvilke minutter teller?</h2><p>Femten trente mannlige mellomdistanseløpere løp i 30 minutter med konstant belastning. Artikkelen diskuterer om laktatnivået i blodet steg mer enn 1 mmol/L de siste 20 minuttene. Metodedelene 2.7 og 2.8 veksler mellom å beskrive en endring og en økning. Forskjellen får betydning når nivået faller.</p><p>Vi trakk verdien ved minutt 10 fra verdien ved minutt 30 for hver løper. Seks hadde et fall på mer enn 1 mmol/L. Ingen hadde en like stor økning. Ser vi bare på de siste ti minuttene, hadde derimot 11 av 15 en økning over grensen. Valget av tidsrom kan forklare noe av spriket mellom resultatdelen og diskusjonen.</p></section>
+<section><h2>Slik etterregnet vi testen</h2><p>Vi brukte de 15 radene med målinger i arkfanen Sheet1, celle S2 til V16. Rad 17 er en oppsummering. For hver løper rangerte vi de fire målingene fra lavest til høyest. Summene av rangene ved start og etter 10, 20 og 30 minutter var henholdsvis 15, 59, 30 og 46.</p><p>To separate beregninger på samme datagrunnlag ga 43,88. Avrunding til én desimal ga samme resultat. Vi klarte dermed ikke å gjenskape testverdien 28,72 i del 3.4. Begge verdiene gir p &lt; 0,001. Det støtter at nivået varierte i løpet av økten. Testen alene sier ingenting om hvor mange som passerte grensen mellom to bestemte tidspunkter.</p></section>
+<section><h2>Hva viser den stiplede linjen i figur 1?</h2><p>I en annen del av studien beskriver figurteksten de stiplede linjene som gjennomsnitt. Selve grafene er merket «Mean+SD». Vi etterregnet alle fire målene fra B2 til E16. Gjennomsnittet pluss ett utvalgsstandardavvik gjengir alle de fire linjeetikettene med fem desimaler. For oksygenopptak var snittet 3,58 liter per minutt, mens figurteksten oppgir 3,83. Dette taler for en feil i figurteksten.</p></section>
+<section><h2>Hvilken fart tilsvarer løpetiden?</h2><p>I del 3.2 er gjennomsnittstiden på 3 000 meter oppgitt til 9 minutter og 14 sekunder. Selv om vi runder tiden opp til 554,5 sekunder, tilsvarer det minst 5,41 meter per sekund. Gjennomsnittet av individuelle hastigheter over samme distanse kan bare bli like høyt eller høyere. De oppgitte 3,24 meterne per sekund passer derfor ikke med tiden dersom tallene gjelder de samme løperne og samme distanse.</p></section>
+<section><h2>Finansiering og interesser</h2><p>Forfatteren oppgir ingen særskilt finansiering og ingen konkurrerende interesser. Vi fant ingen finansiør i det lagrede Crossref-oppslaget fra 1. januar 2027. Registeret kan bygge på samme erklæring som artikkelen. Vi har ingen uavhengig bekreftelse på eventuelle avtaler eller utstyrslån.</p></section>
+<section><h2>Hva vi ikke kan avgjøre</h2><p>Et annet datauttrekk, en annen bearbeiding eller en feil ved overføring av tall kan forklare avvik. Vi mangler instrumentlogger og den endelige analysefilen. Vi fant ingen koblet rettelse i Crossref ved oppslaget 1. januar 2027. Konklusjonene gjelder artikkelen og versjon 1 av regnearket. En enkelt økt hos disse løperne kan ikke fastslå den høyeste belastningen der laktatnivået holder seg stabilt.</p></section>
+<section class="kilder"><h2>Kilder</h2><ul><li><a href="https://doi.org/10.1371/journal.pone.0344573">Shahidi · PLOS ONE, 6. mars 2026, del 2.7–2.8, 3.2, 3.4 og 4 <span aria-hidden="true">↗</span></a></li><li><a href="https://zenodo.org/records/17702665">Zenodo · MLSS-Full Data, versjon 1, 24. november 2025 <span aria-hidden="true">↗</span></a></li><li><a href="https://doi.org/10.1371/journal.pone.0344573.g001">PLOS ONE · figur 1 og figurtekst på side 6 <span aria-hidden="true">↗</span></a></li><li><a href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/friedman.htm">NIST · Friedmans test, formel T1 <span aria-hidden="true">↗</span></a></li><li><a href="https://api.crossref.org/works/10.1371/journal.pone.0344573">Crossref · løpende registeroppføring for artikkelen <span aria-hidden="true">↗</span></a></li></ul></section>
+<a class="tilbake" href="../index.html">← Alle analyser</a></div></article></main>
+<footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="../metode.html">Metode og begrensninger</a><a href="../arkiv.html">Kildearkiv</a></div></footer></body></html>
