@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="Vi etterregner publiserte resultater og sammenligner dem med originalkildene. Her er hva vi fant, og hvor langt funnene rekker."><title>Arkiverte analyser · Forskningskontroll</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0scGVCFgwcfIGcMrJhIIR/zh4pISplc8MeXtWWBixHE='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="Vi etterregner publiserte resultater og sammenligner dem med originalkildene. Her er hva vi fant, og hvor langt funnene rekker."><title>Arkiverte analyser · Forskningskontroll</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
 :root{
  --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
  background:var(--papir);color:var(--blekk);
@@ -201,8 +201,656 @@ summary:hover,details[open] summary{color:var(--farge)}
 .fk-ny a:after{content:"";position:absolute;inset:0}
 .fk-ny:hover a,.fk-ny a:focus-visible{text-decoration:underline;color:var(--farge)}
 @media(max-width:740px){.fk-ny{grid-template-columns:1fr;padding:18px}.fk-funn li,.fk-funn>p,.fk-funn details,.brød .fk-funn h2{padding:14px 16px}}
-</style></head>
+</style><style id="fk-katalogstil">/* Forskningskontroll · analyser og arkiv */
+.fk-enhanced{
+  --blekk:#122f32;--farge:#086455;--papir:#f5f7f6;--linje:#dce5e2;--dempet:#506664;
+  --c0:#ff9683;--c1:#ffcd68;--c2:#51dcc1;--c3:#b9bcf6;
+  background:var(--papir);color:var(--blekk);font-family:"Segoe UI",system-ui,sans-serif;
+}
+.fk-enhanced .ramme{width:min(1200px,92%)}
+.fk-enhanced .topp{min-height:74px}
+.fk-enhanced .merke{font-weight:700;font-size:1.35rem;letter-spacing:-.045em;gap:9px}
+.fk-enhanced .merke svg{width:38px;height:38px}
+.fk-enhanced nav{gap:clamp(16px,2.4vw,36px);font-size:.94rem}
+.fk-enhanced nav a{display:flex;align-items:center}
+.fk-enhanced .hopp{z-index:5}
+.fk-enhanced :is(a,button,select,input,summary){touch-action:manipulation;-webkit-tap-highlight-color:#00705b26}
+.fk-enhanced :is(a,button,select,input,summary):focus-visible{outline:3px solid #1874ce;outline-offset:3px}
+.fk-enhanced :is(h1,h2,h3,details){scroll-margin-top:1rem}
+.k-app,.k-app *,.k-app *::before,.k-app *::after{box-sizing:border-box}
+.k-app{margin:28px auto 20px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.k-app [hidden]{display:none!important}
+.k-app :is(button,input,select){min-width:0;font:inherit;font-weight:500;color:inherit;line-height:1.25}
+.k-app :is(select,button,summary){cursor:pointer}
+.k-app button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:0}
+.k-app svg{flex-shrink:0}
+.k-hero{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1.4fr minmax(342px,1fr);align-items:center;
+  gap:26px;border-radius:22px;overflow:hidden;color:#fff;
+  background:radial-gradient(ellipse at 80% 130%,#097a6d 0%,transparent 59%),linear-gradient(115deg,#0c3033,#104844)
+}
+.k-wave{position:absolute;inset:0;z-index:-1;width:100%;height:100%;color:#6ae1ba;opacity:.26;mask-image:linear-gradient(100deg,transparent 8%,black 58%,transparent)}
+.k-intro{padding:clamp(28px,3vw,44px) 0 clamp(28px,3vw,44px) clamp(24px,3.2vw,48px)}
+.k-intro h1{font:500 clamp(2.6rem,4.1vw,3.8rem)/1.04 Georgia,serif;letter-spacing:-.052em;color:#fafffb;text-wrap:balance}
+.k-intro p{color:#d4e8e5;margin:14px 0 24px;max-width:54ch;font-size:1.045rem;line-height:1.55;text-wrap:pretty}
+.k-intro a{display:inline-block;color:#baf7ea;margin-top:16px}
+.k-metrics{display:flex;flex-wrap:wrap;gap:14px 0;color:#d3e6e3;font-size:.93rem}
+.k-metrics div{display:flex;align-items:baseline;gap:7px;padding-inline:clamp(10px,1.65vw,26px);border-left:1px solid #87beb966}
+.k-metrics div:first-child{border:0;padding-left:0}
+.k-metrics strong,.k-ring strong{color:#fff;font-size:1.75rem;font-weight:650;letter-spacing:-.04em;line-height:1.12}
+.k-panel{display:flex;align-items:center;justify-content:flex-end;gap:clamp(20px,2.5vw,38px);margin-right:clamp(25px,3.2vw,48px)}
+.k-ring{border-radius:50%;aspect-ratio:1;flex:none;width:clamp(128px,13vw,178px);display:grid;place-items:center;background:#446560}
+.k-ring>div{height:77%;width:77%;background:#10403e;border-radius:inherit;display:grid;place-content:center;text-align:center;color:#d3e6e3;font-size:.92rem}
+.k-ring strong{font-size:clamp(1.8rem,2.6vw,2.5rem)}
+.k-key{width:clamp(154px,14vw,200px)}
+.k-key h2{font-size:1rem;letter-spacing:-.01em;font-weight:600;margin-bottom:10px;padding-left:9px}
+.k-key .k-keybtn{display:flex;color:#e6f7f4;width:100%;padding:7px 10px;min-height:34px;justify-content:flex-start;gap:10px;border-radius:7px;font-size:.94rem}
+.k-dot{border-radius:50%;width:10px;height:10px;display:inline-block;flex:none}
+.k-keybtn b{margin-left:auto;color:white;font-weight:650}
+.k-keybtn:hover,.k-keybtn[aria-pressed=true]{background:#ffffff20}
+.k-hero .k-keybtn[aria-pressed=true]{box-shadow:inset 0 0 0 1px #b8ece1}
+.k-hero :is(button,a):focus-visible{outline-color:white}
+.g0{--tone:var(--c0);--pale:#ffe9e5;--ink:#a63726}
+.g1{--tone:var(--c1);--pale:#fff1d5;--ink:#86520b}
+.g2{--tone:var(--c2);--pale:#dcf6ee;--ink:#006956}
+.g3{--tone:var(--c3);--pale:#edecff;--ink:#514b93}
+.k-dot,.k-bars span{background:var(--tone)}
+.k-tools{display:grid;grid-template-columns:minmax(240px,1fr) minmax(155px,auto) 152px 191px auto;gap:10px;margin:24px 0 0;font-size:.94rem}
+.k-search,.k-sort{display:flex;align-items:center;position:relative;min-width:0}
+.k-tools :is(input,select,button){border:1px solid #cbd9d5;border-radius:10px;background-color:#fff;height:48px;padding:0 14px;width:100%;box-shadow:0 1px 2px #172d2a04}
+.k-tools :is(input,select,button):hover{border-color:#719f95}
+.k-search svg,.k-sort svg{position:absolute;left:14px;color:#446b65;pointer-events:none}
+.k-tools :is(input,.k-sort select){padding-left:42px}
+.k-tools input{font-size:1rem;font-weight:400}
+.k-tools input::placeholder{color:#617572;opacity:1}
+.k-tools select{appearance:none;padding-right:32px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23314d4b' stroke-width='1.8' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}
+.k-tools button{white-space:nowrap}
+.k-tools button[aria-pressed=true],.k-tools select.k-active{background-color:#e5f6f0;border-color:#529588;color:#07584a}
+.k-tools button[aria-pressed=true] svg,.k-save[aria-pressed=true] svg{fill:currentColor}
+.k-warning:not(:empty){color:#8c4307;margin-top:10px}
+.k-top{display:flex;align-items:center;gap:18px;padding:22px 0 14px;flex-wrap:wrap}
+.k-top h2{font-size:1.22rem;font-weight:650;letter-spacing:-.035em}
+.k-top .k-reset{color:var(--farge);font-size:.925rem;gap:4px;min-height:36px}
+.k-reset:hover{text-decoration:underline}
+.k-reset svg{width:16px}
+.k-modes{margin-left:auto;display:flex;gap:3px;padding:4px;border-radius:11px;background:#e5ece9}
+.k-modes button{border-radius:8px;font-size:.89rem;min-height:34px;padding:6px 14px;color:#48605d;gap:7px}
+.k-modes svg{width:17px;height:17px}
+.k-modes button:hover{color:#0a5449;background:#ffffff90}
+.k-modes button[aria-pressed=true]{color:#06594b;background:white;box-shadow:0 1px 4px #132b2624;font-weight:650}
+.k-results{padding:0;margin:0;list-style:none;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.k-result{display:grid;grid-template-columns:48px minmax(0,1fr) 185px minmax(155px,18%) 38px;gap:clamp(14px,1.65vw,25px);align-items:center;background:#fff;border:1px solid var(--linje);border-radius:15px;padding:23px 20px 23px 24px;box-shadow:0 2px 4px #0e372c04}
+.k-result:hover,.k-result:focus-within{border-color:#95b9b1;box-shadow:0 4px 16px #113e360a}
+.k-desc,.k-numbers,.k-check{min-width:0}
+.k-symbol{width:48px;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;color:#096752;background:#dcf3e8;align-self:start}
+.k-symbol svg{width:25px;height:25px}
+.i-scale{background:#e9ebfc;color:#56579d}.i-pulse,.i-heart{background:#fce8e3;color:#b44434}.i-atom{background:#e0eefc;color:#295f96}.i-tree{background:#ecf5d6;color:#476514}.i-book{background:#fff0d6;color:#8d590e}
+.k-topic{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;font-size:.82rem;font-weight:650;color:#0b6b5b}
+.k-topic span{font-weight:400;color:var(--dempet)}
+.k-result h3{font:600 clamp(1.08rem,1.33vw,1.24rem)/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:-.025em;margin:4px 0 6px;text-wrap:pretty}
+.k-result a{text-decoration:none;color:var(--blekk)}
+.k-result a:hover{color:#046252;text-decoration:underline}
+.k-author,.k-more{font-size:.88rem;line-height:1.5;color:var(--dempet);display:inline}
+.k-more summary{display:inline-flex;align-items:center;color:#11675a;font-weight:550;gap:5px;padding:0 5px;margin-left:7px}
+.k-more summary:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);width:6px;height:6px}
+.k-more[open] summary:after{transform:translateY(1px) rotate(225deg)}
+.k-more summary:hover,.k-help summary:hover{text-decoration:underline}
+.k-more p{margin-top:6px;display:block}
+.k-check{font-size:.87rem;color:#385551;font-weight:550}
+.k-meter{height:6px;background:#e2eae7;border-radius:10px;margin-top:10px;overflow:hidden}
+.k-meter b{display:block;height:100%;background:#17826f;border-radius:inherit}
+.k-numbers strong{font-weight:650;font-size:.96rem}
+.k-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.k-chip{font-size:.79rem;font-weight:600;color:var(--ink);background:var(--pale);border-radius:6px;line-height:1.45;padding:3px 8px}
+.k-result .k-save{border-radius:50%;color:#526967;min-width:40px;min-height:40px;justify-self:end}
+.k-save:hover,.k-save[aria-pressed=true]{background:#e6f5ef;color:#086455}
+.k-bars,.k-art{display:none}
+.k-results[data-view=diagram] .k-bars{display:flex;height:17px;border-radius:5px;overflow:hidden;gap:2px;margin-block:8px}
+.k-bars span{flex-basis:0}
+.k-results[data-view=diagram] .k-check{display:none}
+.k-results[data-view=diagram] .k-result{grid-template-columns:48px minmax(0,1.2fr) minmax(0,1fr) 40px}
+.k-chartkey,.k-chartkey span{display:flex;gap:8px;align-items:center}
+.k-chartkey{justify-content:end;gap:14px;font-size:.88rem;flex-wrap:wrap;margin-bottom:14px}
+.k-chartkey i{border:1px solid #0002}
+.k-results[data-view=kort]{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.k-results[data-view=kort] .k-result{display:flex;flex-direction:column;align-items:stretch;gap:14px;position:relative;padding:22px}
+.k-results[data-view=kort] .k-save{position:absolute;top:20px;right:20px;background:#f4f8f6}
+.k-results[data-view=kort] .k-save:hover{background:#def3ea}
+.k-results[data-view=kort] .k-check{margin-top:auto;padding-top:10px}
+.k-results[data-view=kort] .k-art{display:block;border-radius:10px}
+.k-results[data-view=kort] .k-art+.k-symbol{display:none}
+.k-help,.k-end,#arkiverte{font-size:.96rem}
+.k-help{margin-top:22px;padding:18px 0;border-top:1px solid var(--linje)}
+.k-help summary{color:var(--farge);font-weight:600}
+.k-help p{max-width:78ch;margin-top:8px;color:var(--dempet)}
+.k-end,.k-end a{display:flex;justify-content:end;gap:7px;align-items:center}
+.k-end a{padding:10px}
+.k-empty{text-align:center;padding:58px 20px;border:1px dashed #99b8b0;border-radius:12px}
+.k-empty h3{font-size:1.8rem}
+.k-empty p{margin-top:12px;color:var(--dempet)}
+.k-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+
+@media(max-width:1120px){
+ .k-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto}
+ .k-search{grid-column:1/-1}
+ .k-metrics div{flex-direction:column}
+ .k-result{grid-template-columns:44px minmax(0,1fr) 158px 142px 40px;gap:16px;padding:20px 16px}
+ .k-symbol{width:44px}
+ .k-hero{gap:10px}
+}
+@media(max-width:930px){
+ .fk-enhanced .topp{flex-direction:column;align-items:start;gap:6px;padding:12px 0 0}
+ .fk-enhanced nav{flex-wrap:wrap;gap:0 22px;justify-content:flex-start;align-self:stretch;font-size:.88rem}
+ .fk-enhanced nav a{height:43px}
+ .k-key{width:138px}
+ .k-ring{width:112px}
+ .k-panel{margin-right:16px;gap:10px}
+ .k-hero{grid-template-columns:1fr 282px}
+ .k-intro h1{font-size:clamp(2.1rem,4.4vw,2.6rem)}
+ .k-results:not([data-view=kort]) .k-result{grid-template-columns:44px minmax(0,1fr) minmax(168px,30%) 40px;gap:10px 14px}
+ .k-desc,.k-symbol,.k-save{grid-row:1/3}
+ .k-result .k-save{grid-column:4}
+ .k-check,.k-numbers{grid-column:3}
+ .k-meter{margin-top:5px}
+ .k-results[data-view=diagram] .k-numbers{grid-row:1/3}
+}
+@media(max-width:760px){
+ .k-app{margin-top:16px}
+ .k-hero{grid-template-columns:1fr;gap:18px}
+ .k-intro{padding:24px 24px 0}
+ .k-intro h1{font-size:clamp(1.9rem,7.5vw,2.6rem)}
+ .k-intro p{font-size:.97rem;margin:10px 0 18px}
+ .k-metrics div{flex-direction:row}
+ .k-panel{justify-content:start;gap:22px;margin:0 24px;padding:12px 0 18px;border-top:1px solid #fff4}
+ .k-ring{width:105px}
+ .k-key{flex:1;width:auto}
+ .k-key h2{font-size:.93rem;margin:0 0 4px}
+ .k-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr))}
+ .k-key h2{grid-column:1/-1}
+ .k-key .k-keybtn{font-size:.88rem;padding:6px 9px;gap:8px}
+ .k-tools{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+ .k-tools :is(select,button){font-size:.89rem}
+ .k-tools select{padding-inline:11px 25px;background-position:right 7px center}
+ .k-top{gap:8px 14px;padding-top:18px}
+ .k-top h2{font-size:1.12rem}
+ .k-modes button{padding:6px 10px}
+ .k-results:not([data-view=kort]) .k-result{grid-template-columns:minmax(0,1fr) 40px;gap:12px}
+ .k-results:not([data-view=kort]) .k-desc{grid-area:1/1}
+ .k-results:not([data-view=kort]) .k-save{grid-area:1/2;align-self:start}
+ .k-results:not([data-view=kort]) .k-symbol{display:none}
+ .k-results:not([data-view=kort]) .k-check,.k-results:not([data-view=kort]) .k-numbers{grid-column:1/-1;grid-row:auto}
+ .k-results[data-view=liste] .k-numbers{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+ .k-results[data-view=liste] .k-chips{margin:0}
+ .k-results[data-view=liste] .k-check{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+ .k-meter{margin-top:0}
+ .k-chartkey{justify-content:start}
+ .k-result{padding:16px}
+ .k-more summary{min-height:32px}
+ .k-more p{font-size:.94rem}
+}
+@media(max-width:560px){
+ .fk-enhanced .ramme{width:calc(100% - 30px)}
+ .fk-enhanced nav{gap:0 14px;font-size:.83rem}
+ .fk-enhanced nav a{height:38px}
+ .k-intro{padding:20px 16px 0}
+ .k-hero{border-radius:15px}
+ .k-key .k-keybtn{min-height:35px}
+ .k-metrics{justify-content:space-between;font-size:.84rem}
+ .k-metrics div{flex-direction:column;gap:1px;padding-inline:14px}
+ .k-metrics strong{font-size:1.45rem}
+ .k-panel{margin:0 16px;padding:14px 0;gap:12px}
+ .k-modes{width:100%;margin-top:4px}
+ .k-modes button{flex:1;font-size:.89rem;padding:7px 4px;gap:6px;min-height:36px}
+ .k-top .k-reset{margin-left:auto}
+ .k-tools .k-sort svg{display:none}
+ .k-tools .k-sort select{padding-left:11px}
+ .k-search input{font-size:1rem}
+ .k-ring{width:clamp(90px,29vw,116px)}
+ .k-key{display:block}
+ .k-panel .k-keybtn{padding:5px 6px}
+ .k-intro h1{font-size:clamp(1.65rem,7.8vw,2.5rem)}
+ .k-tools select{font-size:.85rem}
+}
+@media(max-width:370px){
+ .fk-enhanced nav{gap:0 10px}
+ .k-tools :is(button,select){font-size:.8rem}
+ .k-tools button{padding:0 5px}
+ .k-modes button{font-size:.8rem;gap:4px}
+ .k-metrics div{padding-right:8px}
+ .k-hero{gap:12px}
+}
+@media(forced-colors:active){
+ .k-app :is(select,button){border:1px solid ButtonText}
+ .k-tools select{appearance:auto}
+ .k-app button[aria-pressed=true]{outline:2px solid Highlight}
+ .k-meter,.k-bars,.k-ring{display:none!important}
+}
+@media print{
+ .k-tools,.k-modes,.k-save,.k-reset,.k-wave,.k-end,.k-warning,.k-art,.k-symbol,.k-ring{display:none!important}
+ .k-hero,.k-hero *{background:none!important;color:black!important}
+ .k-result{break-inside:avoid;display:block!important}
+ .k-results .k-result[hidden]{display:none!important}
+ .k-results:not([hidden]){display:block!important}
+ .k-app .k-result{margin:0 0 10px}
+}
+
+
+.fk-enhanced .k-more{border:0;margin:0;padding:0;background:none}
+.fk-enhanced .k-more summary{border:0;background:none}
+@media(max-width:560px){
+ .fk-enhanced nav{justify-content:space-between;gap:0 4px;font-size:clamp(.72rem,3.3vw,.88rem)}
+ .fk-enhanced .merke{font-size:1.21rem}
+ .fk-enhanced .merke svg{height:32px;width:32px}
+ .k-intro p{font-size:.9rem;margin:8px 0 14px;line-height:1.42}
+ .k-hero{gap:13px}
+ .k-panel{padding:9px 0 12px}
+ .k-key h2{margin:0 0 2px}
+ .k-key .k-keybtn{min-height:31px}
+ .k-metrics div{padding-inline:10px;flex-direction:row;gap:5px}
+ .k-metrics strong{font-size:1.19rem}
+ .k-metrics{font-size:.8rem}
+}
+@media(max-width:375px){
+ .k-metrics div{flex-direction:column;gap:1px}
+ .fk-enhanced nav{font-size:.71rem}
+}
+
+
+.k-empty a{display:inline-block;margin-top:12px}
+.k-breakdown{background:white;border-radius:15px;border:1px solid var(--linje);padding:20px 24px 18px;margin-bottom:16px}
+.k-breakdown h3{font:650 1.06rem/1.35 "Segoe UI",sans-serif;letter-spacing:-.02em}
+.k-breakdown p{margin:4px 0 12px;font-size:.92rem;color:var(--dempet)}
+.k-overview{display:grid;gap:2px}
+.k-overview button{display:grid;grid-template-columns:minmax(12rem,23%) 1fr 2.5em;text-align:left;min-height:34px;padding:6px 10px;font-size:.91rem;border-radius:8px}
+.k-overview button:hover,.k-overview button[aria-pressed=true]{background:#e7f5ee;color:#065b4d}
+.k-overview button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #64a298}
+.k-overview button strong{text-align:right}
+.k-overview i,.k-overview b{height:10px;border-radius:4px;display:block;background:#edf2f0}
+.k-overview b{background:#168575}
+.k-overview button[aria-pressed=true] b,.k-overview button:hover b{background:#09594d}
+.k-overview button:focus-visible{outline-offset:0}
+@media(max-width:620px){
+ .k-breakdown{padding:16px 12px}
+ .k-overview button{grid-template-columns:47% 1fr 2em;font-size:.84rem;padding:7px 4px;min-height:42px}
+}
+@media print{.k-breakdown{break-inside:avoid}}</style></head>
 <body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp"><a class="merke" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="index.html" aria-current="page">Analyser</a><a href="metode.html">Slik jobber vi</a><a href="arkiv.html">Kildearkiv</a></nav></div></header>
-<main id="innhold"><div class="ramme"><section class="tittel"><h1>Arkiverte analyser</h1><p>Her finner du tidligere analyser av piercinger og smykker. Rapportene er bevart slik de ble publisert.</p><p><a href="index.html">← Til aktive analyser</a></p></section><ul style="list-style:none;padding:0;margin:0 0 2rem"><!-- oreflipper-rehabiliteringssykehus --><li class="fk-ny"><div><div class="dato">Kanayama Katsuse og medarbeidere (2024)</div><a href="studie/oreflipper-rehabiliteringssykehus.html">Hull i ørene og bakteriefunn hos 145 ansatte på et japansk rehabiliteringssykehus</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>17 av 19 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Eksponering · Tabeller · 1 begrensning</div></div></li><!-- oreflipper-rehabiliteringssykehus --><!-- oreflipper-og-fingre-sykepleiere --><li class="fk-ny"><div><div class="dato">Kanayama Katsuse og medarbeidere (2019)</div><a href="studie/oreflipper-og-fingre-sykepleiere.html">Hull i ørene og bakteriefunn hos 200 japanske sykepleiere</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>6 av 8 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Eksponering · Smittevei · 2 begrensninger</div></div></li><!-- oreflipper-og-fingre-sykepleiere --><!-- giftering-kirurg-infeksjoner --><li class="fk-ny"><div><div class="dato">Stein og Pankovich-Wargula (2009)</div><a href="studie/giftering-kirurg-infeksjoner.html">Giftering under operasjonshansken og infeksjoner etter 2 127 inngrep</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>7 av 11 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-hoy"><i aria-hidden="true"></i>1 · Høy</span><span class="fk-grad fk-middels"><i aria-hidden="true"></i>1 · Middels</span></div><div class="fk-typer">Studiedesign · Tidsrom · 1 begrensning</div></div></li><!-- giftering-kirurg-infeksjoner --><!-- piercinger-ringer-overflatefunn --><li class="fk-ny"><div><div class="dato">Bartlett og medarbeidere (2002)</div><a href="studie/piercinger-ringer-overflatefunn.html">Bakteriefunn ved øre- og nesepiercinger og fingerringer</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>1 av 3 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Utvalg · Tallgrunnlag · 2 begrensninger</div></div></li><!-- piercinger-ringer-overflatefunn --><!-- ringer-handkontakt-norske-sykehus --><li class="fk-ny"><div><div class="dato">Fagernes og Lingaas (2009)</div><a href="studie/ringer-handkontakt-norske-sykehus.html">Fingerringer og overføring av bakterier ved håndkontakt på to norske sykehus</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>7 av 7 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Effektmål · Utfall · 1 rettet · 1 begrensning</div></div></li><!-- ringer-handkontakt-norske-sykehus --></ul></div></main>
+<main id="innhold"><div class="ramme"><section class="tittel"><h1>Arkiverte analyser</h1><p>Her finner du tidligere analyser av piercinger og smykker. Rapportene er bevart slik de ble publisert.</p><p><a href="index.html">← Til aktive analyser</a></p></section><ul style="list-style:none;padding:0;margin:0 0 2rem"><!-- oreflipper-rehabiliteringssykehus --><li class="fk-ny"><div><div class="dato" data-fag="Smittevern på sykehus">Kanayama Katsuse og medarbeidere (2024)</div><a href="studie/oreflipper-rehabiliteringssykehus.html">Hull i ørene og bakteriefunn hos 145 ansatte på et japansk rehabiliteringssykehus</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>17 av 19 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Eksponering · Tabeller · 1 begrensning</div></div></li><!-- oreflipper-rehabiliteringssykehus --><!-- oreflipper-og-fingre-sykepleiere --><li class="fk-ny"><div><div class="dato" data-fag="Smittevern på sykehus">Kanayama Katsuse og medarbeidere (2019)</div><a href="studie/oreflipper-og-fingre-sykepleiere.html">Hull i ørene og bakteriefunn hos 200 japanske sykepleiere</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>6 av 8 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Eksponering · Smittevei · 2 begrensninger</div></div></li><!-- oreflipper-og-fingre-sykepleiere --><!-- giftering-kirurg-infeksjoner --><li class="fk-ny"><div><div class="dato" data-fag="Smittevern på sykehus">Stein og Pankovich-Wargula (2009)</div><a href="studie/giftering-kirurg-infeksjoner.html">Giftering under operasjonshansken og infeksjoner etter 2 127 inngrep</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>7 av 11 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-hoy"><i aria-hidden="true"></i>1 · Høy</span><span class="fk-grad fk-middels"><i aria-hidden="true"></i>1 · Middels</span></div><div class="fk-typer">Studiedesign · Tidsrom · 1 begrensning</div></div></li><!-- giftering-kirurg-infeksjoner --><!-- piercinger-ringer-overflatefunn --><li class="fk-ny"><div><div class="dato" data-fag="Smittevern på sykehus">Bartlett og medarbeidere (2002)</div><a href="studie/piercinger-ringer-overflatefunn.html">Bakteriefunn ved øre- og nesepiercinger og fingerringer</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>1 av 3 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Utvalg · Tallgrunnlag · 2 begrensninger</div></div></li><!-- piercinger-ringer-overflatefunn --><!-- ringer-handkontakt-norske-sykehus --><li class="fk-ny"><div><div class="dato" data-fag="Smittevern på sykehus">Fagernes og Lingaas (2009)</div><a href="studie/ringer-handkontakt-norske-sykehus.html">Fingerringer og overføring av bakterier ved håndkontakt på to norske sykehus</a><div class="dato">Analysert <time datetime="2027-01-01">1. januar 2027</time></div></div><div class="fk-kort"><div class="fk-best"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="m5 9 2.6 2.6L13 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>7 av 7 kontroller bestått</div><div class="fk-rad"><strong>2 funn</strong><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span></div><div class="fk-typer">Effektmål · Utfall · 1 rettet · 1 begrensning</div></div></li><!-- ringer-handkontakt-norske-sykehus --></ul></div></main>
 <footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="metode.html">Metode og begrensninger</a><a href="arkiv.html">Kildearkiv</a><a href="https://github.com/SamuelGimse/forskningskontroll">GitHub <span aria-hidden="true">↗</span></a></div></footer>
-</body></html>
+<script id="fk-katalog">// Bygger bare fra kortene i den aktuelle utgaven. Ingen nettverkskall.
+;(() => {
+  'use strict'
+  const one = (s, parent = document) => parent.querySelector(s)
+  const all = (s, parent = document) => [...parent.querySelectorAll(s)]
+  const main = one('main > .ramme')
+  const source = all('li.fk-ny, article.kort', main)
+  if (!source.length) return
+  const archived = !one('.kortliste',main)
+  const collator = new Intl.Collator('nb', {numeric:true,sensitivity:'base'})
+  const format = new Intl.NumberFormat('nb')
+  const grades = ['Høy','Middels','Lav','Uavklart']
+  const fold = s => s.toLocaleLowerCase('nb').replaceAll('ø','o').replaceAll('æ','ae').normalize('NFD').replace(/\p{M}/gu,'')
+  const categories = [
+    ['Kosthold og ernæring', /kosthold|ernæring/i, 'leaf'],
+    ['Jus og samfunn', /\brettsvitenskap|straff|voldtekt|fengsling|registerforskning|kriminal|samfunn|politikk/i, 'scale'],
+    ['Idrett og trening', /idrett|trening/i, 'pulse'],
+    ['Helse og psykologi', /helse|smitte|psykologi|medisin/i, 'heart'],
+    ['Natur og miljø', /økologi|botanikk|miljø/i, 'tree'],
+    ['Biologi og teknologi', /biologi|biofysikk|material|måleteknikk/i, 'atom'],
+    ['Forskningsmetode', /publisering|informatikk/i, 'book']
+  ]
+  const items = source.map((card,index) => {
+    const link = one('a',card)
+    const href = link.getAttribute('href')
+    const author = one('.dato,.kortfot span',card)?.textContent || ''
+    const date = one('time',card)?.dateTime || ''
+    const subject = one('[data-fag]',card)?.dataset.fag || one('.etikett',card)?.textContent || ''
+    const [group,,icon] = categories.find(([,pattern]) => pattern.test(subject)) || [subject || 'Andre fag',null,'book']
+    const findings = parseInt(one('.fk-rad strong',card).textContent,10)
+    const tags = all('.fk-grad',card)
+    const counts = grades.map(name => {
+      const label = tags.find(el => el.textContent.endsWith(name))
+      return label ? parseInt(label.textContent,10) || findings : 0
+    })
+    const testText = one('.fk-best',card)?.textContent || ''
+    const [,passed,total] = testText.match(/^(\d+) av (\d+)/) || []
+    const words = fold([link.textContent,author,group,subject,one('.fk-typer',card)?.textContent,one('p',card)?.textContent,date,href.split('/').pop().replaceAll('-',' ')].join(' '))
+    return {card,index,href,author,date,subject,group,icon,findings,counts,testText,total:Number(total)||0,passed:Number(passed)||0,words,title:link.textContent}
+  })
+  if(items.some(i => !Number.isSafeInteger(i.findings) || i.counts.reduce((a,b)=>a+b,0)!==i.findings)) return
+  const paths = {
+    search:'M20.5 20.5 16 16 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',
+    save:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z',
+    list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
+    grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    chart:'M4 3v18h17M8 6h12M8 11h7M8 16h10',
+    leaf:'M4 20 15 9M7 17C1 9 10 5 21 3c-1 13-5 19-14 14Z',
+    scale:'M12 3v17m-5 1h10M3 7l9-2 9 2M5 7l-3 7h6L5 7M19 7l-3 7h6l-3-7M2 14q3 5 6 0m8 0q3 5 6 0',
+    pulse:'M2 12h5l3-9 4 18 3-9h5',
+    heart:'M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7Z',
+    tree:'M12 3 5 12h3l-5 6h18l-5-6h3ZM12 18v4',
+    atom:'M12 12h.1M3 3c4-4 22 14 18 18S-1 7 3 3Zm18 0C17-1-1 17 3 21S25 7 21 3Z',
+    book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    clear:'M6 6l12 12M18 6 6 18',
+    up:'M5 12l7-7 7 7M12 5v15',
+    sort:'M8 20V4L4 8m4-4 4 4m4-4v16l-4-4m4 4 4-4',
+    archive:'M3 4h18v4H3zM5 8v12h14V8m-9 4h4'
+  }
+  const svg = (tag,attrs) => {
+    const e=document.createElementNS('http://www.w3.org/2000/svg',tag)
+    for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v)
+    return e
+  }
+  function icon(name) {
+    const el=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true',width:20,height:20,fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'})
+    el.append(svg('path',{d:paths[name]}))
+    return el
+  }
+  function make(tag,cls='',...children) {
+    const e=document.createElement(tag)
+    if(cls)e.className=cls
+    e.append(...children)
+    return e
+  }
+  function button(label,name,short=false) {
+    const b=make('button','',icon(name))
+    b.type='button'
+    if(short){ b.setAttribute('aria-label',label); b.title=label }
+    else b.append(label)
+    return b
+  }
+  function anchor(url,text) {
+    const a=make('a','',text)
+    a.href=url
+    return a
+  }
+  const pressed = (b,on) => b.setAttribute('aria-pressed',String(on))
+  const titleBlock = one('.tittel',main)
+  const hero=make('section','k-hero')
+  const wave=svg('svg',{class:'k-wave',viewBox:'0 0 1100 300','aria-hidden':'true',preserveAspectRatio:'none',fill:'none'})
+  for(let i=0;i<33;i++){
+    wave.append(svg('path',{d:'M-20 '+(195+5*i)+' Q230 '+(410-2*i)+' 460 '+(222+i*3)+' T800 '+(148-i*3)+' T1120 '+(18+4*i),stroke:'currentColor','stroke-width':0.9}))
+  }
+  const metrics=make('div','k-metrics')
+  const panel=make('div','k-panel')
+  const ring=make('div','k-ring')
+  const legend=make('div','k-key',make('h2','','Funn etter grad'))
+  const keys=grades.map((g,i)=>{
+    const key=make('button','k-keybtn',make('span','k-dot g'+i),g,make('b'))
+    key.type='button'
+    key.title='Filtrer på '+g.toLowerCase()+' grad'
+    key.addEventListener('click',()=>{grade.value=grade.value===g?'':g; update()})
+    legend.append(key)
+    return key
+  })
+  panel.append(ring,legend)
+  const intro=make('div','k-intro',one('h1',titleBlock).cloneNode(true),one('p',titleBlock).cloneNode(true),metrics)
+  hero.append(wave,intro,panel)
+  const search=make('input')
+  Object.assign(search,{name:'sok',type:'search',autocomplete:'off',placeholder:'Søk etter tittel, forfatter eller tema…'})
+  search.setAttribute('aria-label','Søk i analysene')
+  function select(name,label,options){
+    const el=make('select')
+    el.name=name
+    el.setAttribute('aria-label',label)
+    for(const [value,text] of options)el.add(new Option(text,value))
+    el.addEventListener('change',()=>update())
+    return el
+  }
+  const topics=[...new Set(items.map(i=>i.group))].sort(collator.compare)
+  const topic=select('fag','Fagområde',[['','Alle fagområder'],...topics.map(g=>[g,g])])
+  const grade=select('grad','Grad på funn',[['','Alle grader'],...grades.map((g,i)=>[g,i===3?g:g+' grad']),['Ingen','Ingen funn']])
+  const sort=select('sorter','Sorter analyser',[['','Nyeste først'],['tittel','Tittel A–Å'],['funn','Flest funn'],['kontroller','Flest kontroller'],['fag','Fagområde A–Å']])
+  const favorites=button('Lagret','save')
+  const toolbar=make('div','k-tools',make('label','k-search',icon('search'),search),topic,grade,make('div','k-sort',icon('sort'),sort),favorites)
+  toolbar.setAttribute('role','search')
+  const summary=make('h2','k-summary')
+  const live=make('span','k-sr')
+  live.setAttribute('role','status')
+  const reset=button('Nullstill','clear')
+  reset.className='k-reset'
+  const viewButtons=make('div','k-modes')
+  viewButtons.setAttribute('role','group')
+  viewButtons.setAttribute('aria-label','Velg visning')
+  const modes={liste:'Liste',kort:'Kort',diagram:'Diagram'}
+  let view='liste',onlySaved=false
+  for(const [i,[v,label]] of Object.entries(modes).entries()){
+    const b=button(label,['list','grid','chart'][i])
+    b.dataset.view=v
+    b.addEventListener('click',()=>{view=v;update()})
+    viewButtons.append(b)
+  }
+  const row=make('div','k-top',summary,reset,viewButtons,live)
+  const result=make('ul','k-results')
+  const other=anchor(archived?'index.html':'arkiverte.html',archived?'Søk i aktive analyser':'Søk i arkiverte analyser')
+  const empty=make('div','k-empty',make('h3'),make('p'),other)
+  const note=make('details','k-help',make('summary','','Hvordan leser jeg tallene?'),
+    make('p','','Diagrammet viser antall funn i analysene som vises. Grad angir mulig betydning for tolkningen. Ett arbeid kan ha flere grader. Ved filtrering på grad vises alle funn i de valgte analysene.'),
+    make('p','','Kontroller varierer i omfang og teller ikke automatiske tilleggsprøver. Antall funn eller beståtte kontroller er ingen rangering av studienes kvalitet. Nyeste først følger analysedato, deretter vises de eldre analysene uten dato.'))
+  const keyBar=make('div','k-chartkey',...grades.map((g,i)=>make('span','',make('i','k-dot g'+i),g)))
+  const warning=make('div','k-warning')
+  warning.setAttribute('role','status')
+  const topLink=anchor('#innhold','Til toppen')
+  topLink.append(icon('up'))
+  const end=make('div','k-end',topLink)
+  const topicsChart=make('div','k-overview')
+  const topicButtons=topics.map(name=>{
+    const b=make('button','',make('span','',name),make('i','',make('b')),make('strong'))
+    b.type='button'
+    one('i',b).setAttribute('aria-hidden','true')
+    b.addEventListener('click',()=>{topic.value=topic.value===name?'':name;update()})
+    topicsChart.append(b)
+    return b
+  })
+  const chart=make('section','k-breakdown',make('h3','','Analyser per fagområde'),
+    make('p','','Velg en rad for å filtrere listen. Søket og de øvrige filtrene gjelder for diagrammet.'),topicsChart)
+  const app=make('div','k-app',hero,toolbar,warning,row,chart,keyBar,result,empty,note)
+
+
+  const savedKey='fk-lagret-v1'
+  function saved(){
+    try{
+      const list=JSON.parse(localStorage.getItem(savedKey)||'[]')
+      if(Array.isArray(list))return new Set(list.filter(x=>typeof x==='string'))
+    }catch{}
+    return new Set()
+  }
+  let bookmarks=saved()
+  function mark(item){
+    const has=bookmarks.has(item.href)
+    const label=(has?'Fjern fra lagrede':'Lagre analyse')+' · '+item.title
+    item.save.title=label
+    item.save.setAttribute('aria-label',label)
+    pressed(item.save,has)
+  }
+  function save(item){
+    const active=onlySaved?all('li:not([hidden]) .k-save',result):[]
+    const next=active.indexOf(item.save)
+    if(bookmarks.has(item.href))bookmarks.delete(item.href)
+    else bookmarks.add(item.href)
+    try{localStorage.setItem(savedKey,JSON.stringify([...bookmarks]))}
+    catch{warning.textContent='Nettleseren blokkerer lagring. Valgene gjelder til siden lastes på nytt.'}
+    mark(item)
+    update()
+    if(item.li.hidden)(active[next+1]||active[next-1]||favorites).focus()
+  }
+  for(const item of items){
+    const {card,href,author,title,subject,group,icon:kind,findings,counts,total,passed,testText}=item
+    const badge=make('span','k-symbol i-'+kind,icon(kind))
+    const subjectLine=make('div','k-topic',subject||group)
+    if(item.date)subjectLine.append(make('span','',new Intl.DateTimeFormat('nb',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(item.date))))
+    const heading=make('h3','',anchor(href,title))
+    const desc=make('div','k-desc',subjectLine,heading,make('div','k-author',author))
+    const extra=one('.fk-best + div:not(.fk-rad)',card)?.textContent
+    const detail=make('details','k-more',make('summary','','Detaljer'))
+    for(const text of [one('p',card)?.textContent,one('.fk-typer',card)?.textContent,extra]){
+      if(text)detail.append(make('p','',text))
+    }
+    if(detail.childElementCount>1)desc.append(detail)
+    const meter=make('div','k-meter',make('b',''))
+    meter.firstChild.style.width=(total?passed/total*100:0)+'%'
+    const controls=make('div','k-check',make('span','',testText||'Ingen kontrolltall'),meter)
+    const chips=make('div','k-chips')
+    const bars=make('div','k-bars')
+    bars.setAttribute('aria-hidden','true')
+    counts.forEach((n,i)=>{
+      if(!n)return
+      const label=n+' · '+grades[i]
+      chips.append(make('span','k-chip g'+i,label))
+      const bar=make('span','g'+i)
+      bar.style.flexGrow=n
+      bars.append(bar)
+    })
+    const info=make('div','k-numbers',make('strong','',findings+' funn'),bars,chips)
+    const star=button('Lagre analyse','save',true)
+    star.className='k-save'
+    star.addEventListener('click',()=>save(item))
+    const li=make('li','k-result',badge,desc,controls,info,star)
+    const art=one('.kunst',card)
+    if(art){
+      const copy=art.cloneNode(true)
+      copy.classList.add('k-art')
+      li.prepend(copy)
+    }
+    Object.assign(item,{li,save:star,bars})
+    mark(item)
+    result.append(li)
+  }
+  let lastOrder=null
+  const params=[search,topic,grade,sort]
+  function restore(){
+    const query=new URLSearchParams(location.search)
+    for(const input of params){
+      input.value=query.get(input.name)||''
+      if(input.selectedIndex===-1)input.selectedIndex=0
+    }
+    const v=query.get('vis')
+    view=Object.hasOwn(modes,v)?v:'liste'
+    onlySaved=query.get('lagret')==='1'
+    update(false)
+  }
+  function sync(){
+    try{
+      const url=new URL(location.href)
+      for(const [key,val] of [...params.map(x=>[x.name,x.value]),['vis',view==='liste'?'':view],['lagret',onlySaved?'1':'']]){
+        if(val)url.searchParams.set(key,val)
+        else url.searchParams.delete(key)
+      }
+      if(url.href!==location.href)history.replaceState(history.state,'',url)
+    }catch{}
+  }
+  function update(write=true){
+    const terms=fold(search.value).trim().split(/\s+/)
+    const groups=new Map()
+    const current=items.filter(i=> {
+      const match=(!onlySaved||bookmarks.has(i.href))
+        &&(!grade.value||(grade.value==='Ingen'?!i.findings:i.counts[grades.indexOf(grade.value)]>0))
+        &&terms.every(t=>i.words.includes(t))
+      if(match)groups.set(i.group,(groups.get(i.group)||0)+1)
+      const visible=match&&(!topic.value||topic.value===i.group)
+      i.li.hidden=!visible
+      return visible
+    })
+    if(lastOrder!==sort.value){
+      const by={tittel:(a,b)=>collator.compare(a.title,b.title),funn:(a,b)=>b.findings-a.findings,
+        kontroller:(a,b)=>b.total-a.total,fag:(a,b)=>collator.compare(a.group,b.group),
+        '':(a,b)=>b.date.localeCompare(a.date)}
+      const ordered=[...items].sort((a,b)=>by[sort.value](a,b)||a.index-b.index)
+      for(const {li} of ordered){
+        if(result.moveBefore)result.moveBefore(li,null)
+        else result.append(li)
+      }
+      lastOrder=sort.value
+    }
+    const n=current.length
+    for(const el of [topic,grade,sort])el.classList.toggle('k-active',!!el.value)
+    const sum=fn=>current.reduce((t,x)=>t+fn(x),0)
+    const count=sum(i=>i.findings)
+    const metric=(value,text)=>make('div','',make('strong','',format.format(value)),text)
+    const checks=sum(i=>i.total)
+    metrics.replaceChildren(metric(n,n===1?'analyse':'analyser'),metric(checks,checks===1?'kontroll':'kontroller'),metric(count,'funn'))
+    const segments=[]
+    let start=0
+    grades.forEach((gradeName,i)=>{
+      const number=sum(x=>x.counts[i])
+      const stop=count?start+360*number/count:0
+      if(number)segments.push('var(--c'+i+') '+start+'deg '+stop+'deg')
+      start=stop
+      one('b',keys[i]).textContent=format.format(number)
+      pressed(keys[i],grade.value===gradeName)
+    })
+    ring.style.background=count?'conic-gradient('+segments.join(',')+')':'#446560'
+    ring.replaceChildren(make('div','',make('strong','',format.format(count)),'funn'))
+    chart.hidden=view!=='diagram'||!groups.size||topics.length<2
+    if(view==='diagram'){
+      const limit=Math.max(1,...groups.values())
+      topicButtons.forEach((b,index)=>{
+        const name=topics[index], num=groups.get(name)||0
+        one('strong',b).textContent=format.format(num)
+        one('b',b).style.width=100*num/limit+'%'
+        pressed(b,topic.value===name)
+      })
+      const max=current.reduce((v,x)=>Math.max(v,x.findings),1)
+      for(const i of current)i.bars.style.width=(i.findings/max*100)+'%'
+    }
+    const savedCount=items.filter(i=>bookmarks.has(i.href)).length
+    favorites.replaceChildren(icon('save'),'Lagret ('+savedCount+')')
+    pressed(favorites,onlySaved)
+    for(const b of viewButtons.children)pressed(b,b.dataset.view===view)
+    const filtered=!!(search.value||topic.value||grade.value||onlySaved)
+    summary.textContent=filtered?n+' av '+items.length+' analyser':items.length+' analyser'
+    other.href=(archived?'index.html':'arkiverte.html')+'?'+new URLSearchParams({sok:search.value})
+    other.hidden=!search.value
+    reset.hidden=!filtered&&!sort.value
+    result.dataset.view=view
+    empty.hidden=n>0
+    result.hidden=!n
+    keyBar.hidden=!n||view!=='diagram'
+    one('h3',empty).textContent=onlySaved&&!savedCount?'Ingen lagrede analyser her':'Ingen treff'
+    one('p',empty).textContent=onlySaved&&!savedCount?'Bruk bokmerket ved en analyse for å lagre den i denne nettleseren.':'Prøv et annet søkeord eller nullstill filtrene.'
+    const message=summary.textContent+' · '+sort.selectedOptions[0].textContent+' · '+modes[view]
+    if(live.textContent!==message)live.textContent=message
+    if(write)sync()
+  }
+  let timer
+  search.addEventListener('input',()=>{update(false);clearTimeout(timer);timer=setTimeout(sync,200)})
+  window.addEventListener('pagehide',()=>{clearTimeout(timer);sync()})
+  window.addEventListener('popstate',restore)
+  window.addEventListener('pageshow',e=>{if(e.persisted)restore()})
+  window.addEventListener('storage',e=>{
+    if(e.key!==savedKey&&e.key!==null)return
+    bookmarks=saved()
+    items.forEach(mark)
+    update(false)
+  })
+  favorites.addEventListener('click',()=>{onlySaved=!onlySaved;update()})
+  reset.addEventListener('click',()=>{params.forEach(x=>x.value='');onlySaved=false;update();search.focus()})
+  restore()
+  const blind=one('#blindtest')
+  const nav=one('header nav')
+  const method=one('a[href="metode.html"]',nav)
+  if(method)method.textContent='Metode'
+  const archiveLink=anchor(archived?'index.html':'arkiverte.html',archived?'Aktive analyser':'Arkiverte')
+  if(archived){
+    one('[aria-current]',nav)?.removeAttribute('aria-current')
+    nav.append(anchor('arkiverte.html','Arkiverte'))
+    nav.lastChild.setAttribute('aria-current','page')
+    intro.append(archiveLink)
+  }else nav.append(archiveLink)
+  if(blind){
+    const jump=anchor('#blindtest','Blindtest')
+    jump.addEventListener('click',()=>{blind.open=true})
+    nav.append(jump)
+    if(location.hash==='#blindtest')blind.open=true
+  }
+  // Andre redaksjonelle felt forblir på siden, også i en lokal arbeidskopi.
+  titleBlock.replaceWith(app)
+  for(const list of new Set(source.map(el=>el.parentElement))){
+    if(list.classList.contains('kortliste'))list.previousElementSibling.remove()
+    if(list.parentElement.matches('section')&&list.parentElement.querySelector('.linje'))list.parentElement.remove()
+    else list.remove()
+  }
+  main.append(end)
+  document.documentElement.classList.add('fk-enhanced')
+})()</script></body></html>
