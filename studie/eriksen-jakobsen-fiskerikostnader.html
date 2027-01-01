@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Oppgaven anslår at en ny fordeling av fangsten kunne redusert variable kostnader med 10,5 milliarder kroner over 15 år. I forfatternes to alternative beregninger krymper besparelsen til rundt én milliard. To av tre fartøygrupper har dessuten motstridende antall i tabellene."><title>Fangstfordeling og kostnader i norske pelagiske fiskerier 2000–2014 · Forskningskontroll</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
+:root{
+ --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
+ background:var(--papir);color:var(--blekk);
+ font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+ -webkit-text-size-adjust:100%;scroll-padding-block-start:16px
+}
+body,h1,h2,h3,p{margin:0}
+main{min-height:79vh}
+.ramme{width:min(1190px,90%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--linje)}
+.topp,.merke,nav,nav a,.linje,.linje h2,.kortfot,.bunn,.grupper{display:flex;align-items:center}
+.topp,.linje,.kortfot{justify-content:space-between}
+.topp{min-height:80px;gap:22px}
+a{color:var(--farge);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0566c3;outline-offset:4px}
+.hopp{position:absolute;top:-100px;background:white;padding:12px}
+.hopp:focus{top:6px;left:12px}
+.merke,nav a,.kort a,.tilbake,.bunn a{color:inherit;text-decoration:none}
+.merke{font-size:1.45rem;font-weight:700;letter-spacing:-.045em;gap:12px}
+.merke svg{width:43px;height:43px}
+nav{align-self:stretch;gap:38px}
+nav a{height:100%;font-weight:550;border-block:3px solid transparent;color:var(--dempet)}
+nav a[aria-current]{border-bottom-color:var(--farge);color:var(--farge);font-weight:650}
+nav a:hover,.tilbake:hover,.bunn a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.6rem);letter-spacing:-.05em}
+.tittel{padding:55px 0 42px}
+.tittel p{max-width:665px;font-size:1.23rem;color:var(--dempet);margin-top:17px;line-height:1.5;text-wrap:pretty}
+.linje{border-top:1px solid #cbd6cd;padding:24px 0 21px;gap:16px;flex-wrap:wrap}
+.linje h2{font-size:1.25rem;font-weight:650;gap:10px;letter-spacing:-.025em}
+.linje h2 span{font:600 .875rem/1.2 "Segoe UI",system-ui,sans-serif;background:#e4efe9;color:var(--farge);padding:4px 9px;border-radius:20px}
+.linje>span,.dato{font-size:.93rem;color:var(--dempet)}
+.kortliste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.kort{background:white;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--linje);transition:border-color .2s,box-shadow .2s}
+.kunst{display:block;width:100%;height:auto}
+.kortinnhold{flex:1;display:flex;flex-direction:column;padding:23px 24px 16px}
+.etikett{color:var(--farge);text-transform:uppercase;letter-spacing:.105em;font-size:.765rem;font-weight:700}
+.kort h3{font-size:clamp(1.54rem,2.1vw,1.85rem);margin:10px 0 13px;line-height:1.14;font-weight:550;letter-spacing:-.03em}
+.kort a:after{content:"";position:absolute;inset:0}
+.kort p{color:#405553;margin-bottom:23px;line-height:1.55}
+.kortfot{margin-top:auto;gap:10px;border-top:1px solid #e4e9e5;padding-top:14px;color:var(--dempet);font-size:.9rem}
+.pil{max-width:24px;width:24px;color:var(--farge)}
+.kort:hover,.kort:focus-within{border-color:#78a399;box-shadow:0 6px 19px #1439340e}
+.kort:hover h3,.kort:focus-within h3{color:var(--farge);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.kort:focus-within{outline:3px solid #0566c3;outline-offset:3px}
+footer{margin-top:70px;border-top:1px solid var(--linje);color:var(--dempet)}
+.bunn{gap:26px;font-size:.94rem;flex-wrap:wrap;padding:30px 0 42px}
+.bunn strong{margin-right:auto;color:var(--blekk)}
+.artikkel{max-width:1080px;padding-top:35px}
+.hode{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--linje);padding:32px 0 40px}
+.hode .kunst{border-radius:14px}
+.hode h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.04em}
+.tilbake{color:var(--farge);font-weight:600}
+.brød,.sak{max-width:790px;margin:auto;padding-top:36px;font-size:1.125rem;line-height:1.68;overflow-wrap:anywhere}
+.sak{padding-top:54px}
+.sak h1{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:24px}
+.ingress{font:1.65rem/1.38 Georgia,serif;letter-spacing:-.018em;color:#144e46}
+.brød h2,.sak h2{font-size:1.48rem;margin:36px 0 13px;line-height:1.28;letter-spacing:-.022em}
+.sak p+p{margin-top:18px}
+.brød p:not(.ingress),.sak p:not(.ingress){color:#334e4d}
+.tabell{margin:24px 0;border:1px solid var(--linje);border-radius:10px;background:white;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;vertical-align:top}
+th{font-weight:600}
+thead{background:#e2eee8;color:#134f46}
+tbody tr{border-top:1px solid var(--linje)}
+tbody tr:nth-child(2n){background:#f6f9f6}
+.kilder{border-block:1px solid var(--linje);margin:34px 0;padding:26px 0}
+.kilder h2{margin-top:0}
+ul{padding-left:22px;margin:12px 0}
+li+li{margin-top:9px}
+.grupper{flex-wrap:wrap;gap:8px 20px;font-size:1rem;margin:22px 0 32px}
+details{border-bottom:1px solid var(--linje);font-size:1rem}
+details:first-of-type{border-top:1px solid var(--linje)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}
+summary:hover,details[open] summary{color:var(--farge)}
+.post{padding:0 0 20px}
+.post p{margin:0 0 12px}
+.post table{table-layout:fixed}
+.liten{display:none}
+.kort h3{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1000px){
+ .kortliste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hode{gap:24px}
+ .tittel{padding-block:40px 32px}
+ nav{gap:22px}
+}
+@media(max-width:750px){
+ .topp{flex-direction:column;gap:6px;align-items:flex-start;padding-top:15px}
+ .merke{font-size:1.25rem;gap:9px}
+ .merke svg{width:35px;height:35px}
+ nav{min-height:50px;gap:24px}
+ nav a{font-size:.95rem}
+ .hode{grid-template-columns:1fr;padding:23px 0 0;gap:20px;border:0}
+ .hode .kunst{max-width:500px}
+ .kortinnhold{padding:18px}
+ .bunn{gap:10px 20px}
+ .bunn strong{width:100%}
+ .brød,.sak{font-size:1.04rem;line-height:1.55}
+ .ingress{font-size:1.4rem}
+ .artikkel,.brød,.sak{padding-top:24px}
+ .brød h2,.sak h2{font-size:1.28rem}
+ th,td{padding:10px 8px}
+ table{font-size:.9rem}
+}
+@media(max-width:640px){
+ .ramme{width:calc(100% - 36px)}
+ .kortliste{grid-template-columns:minmax(0,1fr);gap:22px}
+ .tittel{padding:30px 0 26px}
+ .tittel h1{font-size:clamp(1.98rem,9.55vw,3rem)}
+ .tittel p{font-size:1.06rem;line-height:1.5;margin-top:12px}
+ .linje{padding:18px 0;gap:6px 9px}
+ .linje h2{font-size:1.04rem;gap:6px}
+ .linje h2 span{font-size:.8rem;padding:3px 7px}
+ .linje>span{font-size:.8rem}
+ .kortinnhold{padding:20px 20px 14px}
+ .kort h3{font-size:1.64rem}
+ .kort p{margin-bottom:19px}
+ .kortfot{padding-top:12px}
+ footer{margin-top:42px}
+ table{font-size:.82rem}
+ th,td{padding:9px 5px;hyphens:auto}
+ .post table{table-layout:auto}
+ .bunn{font-size:.86rem}
+}
+@media(max-width:380px){
+ nav{gap:17px}
+ nav a{font-size:.88rem}
+ .ramme{width:calc(100% - 28px)}
+ .kortinnhold{padding:16px}
+ .linje>span{width:100%}
+ th,td{padding-inline:4px}
+}
+@media screen and (max-width:565px){
+ .tabell{border:none;border-radius:0;margin-block:20px;background:none}
+ table,.post table,tbody,tr,th,td{display:block;width:100%;font-size:.94rem}
+ thead{position:absolute;width:80%;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr,tbody tr:nth-child(2n){border:1px solid var(--linje);border-radius:10px;overflow:hidden;background:white}
+ tr+tr{margin-top:12px}
+ th,td{padding:9px 12px}
+ th{background:#e2eee8}
+ td{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--linje);text-align:right}
+ .liten{display:inline;text-align:left;color:var(--dempet);font-weight:500}
+}
+@media print{
+ :root{background:white}
+ header,footer,.tilbake,.kunst,.pil,.hopp{display:none}
+ .hode,.kortliste{display:block}
+ .ramme{width:100%}
+ .kort,.tabell,tr,.kilder{break-inside:avoid}
+ .kort{margin-bottom:20px}
+ .kortinnhold{padding:12px}
+ .kilder a:after{content:" (" attr(href) ")";font-size:.8em}
+}
+
+.hode{overflow-wrap:anywhere}
+.sammen{margin:28px 0;border:1px solid var(--linje);border-radius:14px;overflow:hidden;background:white;break-inside:avoid}
+.sammen figcaption{background:#e2eee8;color:#134f46;font:600 1rem/1.5 "Segoe UI",system-ui,sans-serif;padding:13px 20px}
+.sammen dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.sammen dl>div{padding:clamp(12px,3vw,22px)}
+.sammen dl>div+div{border-left:1px solid var(--linje);color:var(--farge)}
+.sammen dt{font-size:.95rem;color:var(--dempet)}
+.sammen dd{font:500 clamp(1.65rem,5vw,2.9rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.brød p+p{margin-top:14px}
+@media(max-width:380px){.sammen dt{font-size:.85rem}}
+</style><style id="fk-funn">
+.fk-kort,.fk-funn{color:#153936;overflow-wrap:anywhere;font:400 .94rem/1.45 "Segoe UI",system-ui,sans-serif}
+.fk-kort{margin-top:auto;padding-bottom:16px}
+.fk-kort+.kortfot{margin-top:0}
+.fk-best{display:flex;align-items:center;gap:7px;color:#146249;font-size:.92rem;line-height:1.45;font-weight:650;margin:0 0 9px}
+.fk-best svg{flex:none}
+.fk-kontroll{margin:28px 0;border:1px solid #cfded7;border-radius:14px;background:#fff;overflow:hidden;font-size:1rem;line-height:1.5}
+.brød .fk-kontroll h2{font-size:1.23rem;margin:0;padding:17px 21px 0;color:#155f54}
+.fk-kontroll p{margin:0;padding:10px 21px 16px;font-size:.94rem}
+.fk-kontroll>p:last-child{padding-top:15px;background:#f3f7f5}
+.fk-kontroll details{border-top:1px solid #dce6e1;border-bottom:0}
+.fk-kontroll summary{display:list-item;padding:13px 21px;font-size:1rem}
+.fk-kontroll summary b{float:right;min-width:2em;padding:0 .45em;border-radius:6px;text-align:center;background:#eef0f4;color:#445066}
+.fk-kontroll .best summary b{color:#125b43;background:#dff2e9}
+.fk-kontroll .signal summary b{color:#764505;background:#fff0d1}
+.fk-kontroll ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));list-style:none;padding:0 21px 14px;margin:0;column-gap:26px}
+.fk-kontroll li{display:flex;align-items:baseline;gap:8px;color:#354e4d;font-size:.94rem;margin:0;padding:5px 0}
+.fk-kontroll li b{white-space:nowrap;color:#3f6058;margin-left:auto;font-variant-numeric:tabular-nums}
+.fk-kontroll li:before{content:'•';color:#627774}
+.fk-kontroll .best li:before{content:'✓';font-weight:bold;color:#14704e}
+.fk-kontroll details p+p{margin:0;padding-top:0}
+.fk-kontroll summary:focus-visible{outline-offset:-4px}
+.fk-rad{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.fk-rad strong{font-weight:650;font-size:1rem}
+.fk-typer,.fk-status{color:#48615e;font-size:.89rem;margin-top:4px}
+.fk-grad{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:650;line-height:1.5;padding:3px 9px;border-radius:6px}
+.fk-grad i{display:block;width:7px;height:7px;background:currentColor;border-radius:50%}
+.fk-hoy{color:#952f26;background:#fce8e4}
+.fk-middels{color:#784609;background:#fff0d1}
+.fk-lav{color:#165779;background:#e3f1fa}
+.fk-ukjent{color:#4e5367;background:#edeef4}
+.fk-funn{margin:28px 0;border:1px solid #cfded7;border-radius:14px;background:#fff;overflow:hidden;font-size:1rem;line-height:1.58}
+.brød .fk-funn h2{margin:0;padding:15px 21px;background:#e2eee8;color:#154f47;font-size:1.23rem}
+.fk-funn ol{list-style:none;margin:0;padding:0}
+.fk-funn li,.fk-funn>p,.fk-funn details{padding:17px 21px;margin:0;border:0}
+.fk-funn li+li,.fk-funn details:first-of-type{border-top:1px solid #dce6e1}
+.fk-funn .fk-status{margin:0 0 0 auto;font-weight:600}
+.fk-funn li p,.fk-funn details p{margin-top:7px}
+.fk-funn summary{padding:0;font-size:.95rem}
+.fk-ny{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,36%);align-items:center;gap:16px 28px;padding:20px 24px;background:white;border:1px solid var(--linje);border-radius:14px;position:relative}
+.fk-ny .fk-kort{padding:0;margin:0}
+.fk-ny a{display:block;color:inherit;text-decoration:none;font:500 clamp(1.3rem,2vw,1.6rem)/1.25 Georgia,serif;letter-spacing:-.025em;margin-top:5px}
+.fk-ny a:after{content:"";position:absolute;inset:0}
+.fk-ny:hover a,.fk-ny a:focus-visible{text-decoration:underline;color:var(--farge)}
+@media(max-width:740px){.fk-ny{grid-template-columns:1fr;padding:18px}.fk-funn li,.fk-funn>p,.fk-funn details,.brød .fk-funn h2{padding:14px 16px}}
+</style><style id="fk-ref-stil">.fk-ref{margin:28px 0;border:1px solid var(--linje);border-radius:14px;background:white;overflow-wrap:anywhere}.fk-ref summary{padding:16px 19px;cursor:pointer;font-weight:650;color:var(--farge)}.fk-ref summary small{display:block;font-weight:500;margin:4px 0 0 18px;color:var(--dempet)}.fk-ref p{font-size:.94rem;padding:0 19px 14px}.fk-ref ol{margin:0;padding:0 18px 0 44px;font-size:1rem}.fk-ref li{padding:14px 0;border-top:1px solid var(--linje);line-height:1.5;break-inside:avoid}.fk-ref li::marker{color:var(--dempet);font-variant-numeric:tabular-nums}.fk-ref li a{text-underline-offset:3px;color:var(--farge)}.fk-ref li small,.fk-ref li span{display:block;margin-top:5px;font-size:.9rem;color:var(--dempet)}.fk-ref li strong{display:block;color:#175948;background:#e1f3e8;padding:2px 9px;width:fit-content;border-radius:6px;margin-bottom:4px}.fk-ref span a{display:block;font-weight:600}.fk-ref>summary:hover{text-decoration:underline}</style></head>
+<body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp">
+<a class="merke" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="../index.html">Analyser</a><a href="../metode.html">Slik jobber vi</a><a href="../arkiv.html">Kildearkiv</a></nav></div></header>
+<main id="innhold"><article class="ramme artikkel"><a class="tilbake" href="../index.html">← Alle analyser</a>
+<div class="hode"><div><div class="etikett">Samfunnsøkonomi</div><h1>Fangstfordeling og kostnader i norske pelagiske fiskerier 2000–2014</h1>
+<div class="dato">Andreas Bjelland Eriksen og Mons Petter Jakobsen (2016) · Analysert <time datetime="2027-01-02">2. januar 2027</time></div></div><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#cfdec2" d="M0 0h420v176H0z"/><g transform="translate(194 88) rotate(-4)"><path fill="#fffcf2" d="M-49-58H33L49-42V58H-49Z"/><path fill="#94b8ad" d="M33-58v16h16z"/><path stroke="#214f51" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-32H17"/><path stroke="#9fbfb1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-18H32M-33-7H15M-33 6H32M-33 17H29M-33 28H5"/></g><g transform="rotate(-4 191 91)"><path fill="#285456" d="M158 78h69v54h-69z"/><circle cx="181" cy="110" r="12" fill="#95bfae"/><circle cx="205" cy="89" r="7" fill="#e4ce9e"/></g><g transform="translate(248 80) rotate(2)"><path stroke="#133b42" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M24 24L57 57"/><circle cx="0" cy="0" r="38" fill="#163d41"/><circle cx="0" cy="0" r="32" fill="#effff4e6"/><path stroke="#318576" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-15 2l10 10 21-23"/></g></svg></div>
+<div class="brød"><p class="ingress">Oppgaven anslår at en ny fordeling av fangsten kunne redusert variable kostnader med 10,5 milliarder kroner over 15 år. I forfatternes to alternative beregninger krymper besparelsen til rundt én milliard. To av tre fartøygrupper har dessuten motstridende antall i tabellene.</p><details class="fk-ref" id="referanser"><summary>Referanser i originalen · 38<small><b class="fk-treff">0</b> av 38 med publisert analyse</small></summary><p>Alle 38 oppføringer fra PDF-side 79–81. Hentedatoer og eldre nettadresser er forkortet. Listen kan også inneholde rapporter, bøker og andre kilder. Vi sammenligner kilde-ID eller lenke med våre publiserte analyser. Manglende treff kan skyldes en annen utgave eller adresse.</p><ol><li>Minimum Information Management in Fisheries. The Canadian Journal of Economics, 23(3), pp. 630-653.<small>Arnason, R. (1990, August). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The optimal management of North Sea Herring. Journal of environmental economics and management, pp. 9-29.<small>Bjørndal, T. (1988). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The Economic Structure of Harvesting for Three Vessel Types in the Norwegian Spring-Spawning Herring Fishery. Marine Resource Economics, pp. 281-292.<small>Bjørndal, T., &amp; Gordon, D. (2000). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>CRS Report for Congress: Individual Transferable Quotas in Fishery Management. National Library for the Environment.<small>Buck, E. (1995). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Resource Economics (2 ed.). Cambridge University press.<small>Conrad, J. (2010). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Microeconomics - principles and analysis. Oxford University Press.<small>Cowell, F. (2005). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Potential rent and overcapacity in the Swedish Baltic Sea trawl. ICES Journal of Marine Science, pp. 439-445.<small>Eggert, H., &amp; Tveterås, R. (2007). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://okonomiskfiskeriforskning.no/wp-content/uploads/sites/2/2023/03/Governmental-financial-Transfers-to-the-Norwegian-Fishing-Industry.pdf">Governmental financial transfers to the Norwegian fishing industry: 1997-1996. Fiskeriforskning. ↗</a><small>Flaaten, O., &amp; Isaksen, J. (1998). PDF-side 79. Årene følger oppføringen i oppgaven. Kilden dekker 1977–1996.</small><span data-fk-ref="[&quot;https://okonomiskfiskeriforskning.no/wp-content/uploads/sites/2/2023/03/Governmental-financial-Transfers-to-the-Norwegian-Fishing-Industry.pdf&quot;]">Ingen publisert analyse funnet</span></li><li>The Economic Theory of a Common-Property Resource: The Fishery. The Journal of Political Economy, 62(2), pp. 124-142.<small>Gordon, H. S. (1954, april). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Individual transferable quotas: theory and practice. Reviews in Fish Biology and Fisheries(6), pp. 5-20.<small>Grafton, R. (1996). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Resource Rent in Norwegian Fisheries - Trends and policies. Statistics Norway Research Department.<small>Grimsrud, K., Lindholt, L., &amp; Greaker, M. (2015). PDF-side 79</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Inefficiency Through Government Regulations: The Case of Norway`s Fishery Policy.<small>Hannesson, R. (1985). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>A Model of Regulated Open Access Resource Use. Journal of Environmental Economics and Management, 32(1), pp. 1-21.<small>Homans, F., &amp; Wilen, J. (1997, January). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Markets and rent dissipation in regulated open access. Journal of Environmental Economics and Management, 49(2).<small>Homans, F., &amp; Wilen, J. (2005). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Institute of Marine Research.<small>Institute of Marine Research. (2016, September 29). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Fisken og folket (1 ed.). Orkana forlag.<small>Iversen, A., Hermansen, Ø., Henriksen, E., Isaksen, J., Holm, P., Bendiksen, B.-I., … Dreyer, B. (2016). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Joint Fish.<small>Joint Russian-Norwegian Fisheries Commission. (2016). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Ringnot - struktur og lønnsomhet. Nofima.<small>Larsen, T. A., &amp; Dreyer, B. (2013). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The Collapse of the Norwegian Herring Fisheries in the Late 1950s and 60s - Crisis, Adaption, and Recovery. Working paper 12/04.<small>Lorentzen, T., &amp; Hannesson, R. (2004). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Norwegian fisheries management. Ministry of Fisheries and Coastal Affairs.<small>Ministry of Fisheries and Coastal Affairs. (2007). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Norsk lovgivning om utøvelse av fiske. A.S. John Griegs boktrykkeri.<small>Norwegian Directorate of Fisheries. (1951). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Norwegian Directorate of Fisheries.<small>Norwegian Directorate of Fisheries. (2015, 06 11). PDF-side 80</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Profitability survey on the Norwegian fishing fleet 2014. Norwegian directorate of fisheries.<small>Norwegian Directorate of Fisheries. (2016). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Strukturvirkemidler i fiskeflåten.<small>NOU 2006:16. (2006). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Et fremtidsrettet kvotesystem (“a provident quota system”).<small>NOU 2016:26. (2016). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://doi.org/10.1080/00036840500427197">Cost structure and capacity in the Norwegian pelagic fisheries. Applied Economics(38:16), pp. 1877-1887. ↗</a><small>Nøstbakken, L. (2006). PDF-side 81</small><span data-fk-ref="[&quot;doi:10.1080/00036840500427197&quot;]">Ingen publisert analyse funnet</span></li><li>Microeconomics. Pearson.<small>Pindyck, R. S., &amp; Rubinfeld, D. L. (2013). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Fiskehistorier: Hvem skal eie havet? (1 ed.). Manifest.<small>Røed, H. (2016). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Variable unit costs in output regulated fisheries. SNF.<small>Sandberg, P. (2005). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The Wealth of Nations. Barnes &amp; Noble, Inc.<small>Smith, A. (1776). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Economics of Production from Natural Resources. The American Economic Review, 58(3), pp. 409-431.<small>Smith, V. (1968, June). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Markedssvikt på første hånd. Økonomisk fiskeriforskning, pp. 60-69.<small>Sogn-Grundvåg, G., &amp; Henriksen, E. (2011). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The consumer price index.<small>Statistics Norway. (2016). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Ressursrenten i Norske Fiskerier. SNF. SNF.<small>Steinshamn, S. (2005). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Survey of Marine Fisheries of North Carolina, with a comprehensive view of the economics of National and World Fisheries. Chapel Hill.<small>Taylor, H. (1951). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Statistics for fisheries.<small>The Norwegian Directorate of Fisheries. (2015, March 03). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Introduction to Econometrics (1. Europe, Middle East and Africa Edition ed.). Cengage Learning.<small>Woolridge, J. M. (2014). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Fisheries management in Norway - an overview. Marine Policy(26), pp. 307-313.<small>Årland, K., &amp; Bjørndal, T. (2002, January). PDF-side 81</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li></ol></details><section class="fk-kontroll" aria-label="Resultater fra kontrollene"><h2>62 av 71 kontroller bestått</h2><p>Vi teller hvert kontrollpunkt i den strukturerte gjennomgangen én gang. Bestått betyr at akkurat denne prøven ga et forenlig resultat. Det er ingen samlet karakter på studien.</p><details class="fk-gruppe best" open><summary>Bestått <b>62</b></summary><ul><li><span>Avgrensning til undersøkt utvalg</span></li><li><span>Antall og summer i samme utvalg</span><b>× 3</b></li><li><span>Tallgrenser og avrunding</span><b>× 31</b></li><li><span>Statistisk test og rapportert sannsynlighet</span><b>× 12</b></li><li><span>P-verdi mot oppgitt teststørrelse</span><b>× 10</b></li><li><span>Likheter mellom tallserier</span><b>× 2</b></li><li><span>Gjentatte tallrekker</span><b>× 2</b></li><li><span>Samsvar mellom gjentatte målinger</span></li></ul></details><details class="fk-gruppe signal"><summary>Utslag <b>5</b></summary><ul><li><span>Antall og summer i samme utvalg</span><b>× 4</b></li><li><span>Likhet mellom bildefelt</span></li></ul></details><details class="fk-gruppe ukjent"><summary>Uavklart <b>4</b></summary><ul><li><span>Lokalt oppslag av artikkel-ID</span></li><li><span>Tidsrekkefølge ved årsakspåstander</span></li><li><span>Gjenbruk av tekst</span></li><li><span>Fordeling og siffermønstre</span></li></ul></details><details class="fk-gruppe"><summary>Automatiske prøver før fagvurdering <b>1</b></summary><p>Disse prøvene kan gjelde samme tall som fagvurderingen og telles separat. Uten utslag betyr kun at den aktuelle regelen ikke ga varsel.</p><ul><li><span>Skjulte tegn som endrer leseretning · uten utslag</span></li></ul></details><details class="fk-gruppe"><summary>Andre undersøkelser og faglige vurderinger</summary><p>Disse er holdt utenfor opptellingen ovenfor.</p><ul><li><span>Bilder og tekstlag i PDF</span></li><li><span>Tekstgjenkjenning i bilder</span><b>× 39</b></li><li><span>Avlesning av grafakser · ingen entydig akse</span><b>× 36</b></li><li><span>Avlesning av grafakser</span><b>× 3</b></li><li><span>Søk etter like bildeutsnitt · likhet funnet</span></li><li><span>Tekstmønstre og skjult tekst</span></li></ul><p><b>Undersøkt</b> · Original og utgave, Rapportering og referanser, Metode og utvalg, Beregninger og usikkerhet, Datagrunnlag, Mulig gjenbruk, Interessekonflikter, Motbelegg og alternative forklaringer</p><p><b>Fortsatt uavklart</b> · Finansiering</p><p><b>Separat etterprøving</b> · Antall og summer i samme utvalg</p></details><p>Utslag viser hva som krevde nærmere vurdering. Flere utslag kan skyldes samme forhold, og noen har en naturlig forklaring. Uavklarte prøver teller ikke som bestått.</p></section><section class="fk-funn" aria-label="Funn i analysen"><h2>5 funn i denne analysen</h2><ol><li><div class="fk-rad"><span class="fk-grad fk-hoy"><i aria-hidden="true"></i>Høy</span><strong>Følsomhet</strong><span class="fk-status">Begrensning</span></div><p>Begge alternative forutsetninger reduserer den beregnede gevinsten med om lag 90 prosent. Anslaget på 10,5 milliarder er derfor svært avhengig av hvilke omfordelinger som tillates.</p></li><li><div class="fk-rad"><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span><strong>Antall fartøyer</strong><span class="fk-status">Avvik</span></div><p>Antall fartøyer og fartøyår for to av tre grupper lar seg ikke avstemme på side 42. Vi kan ikke fastslå om forskjellen påvirker modellen.</p></li><li><div class="fk-rad"><span class="fk-grad fk-lav"><i aria-hidden="true"></i>Lav</span><strong>Gjentatt figur</strong><span class="fk-status">Avvik</span></div><p>Det samme loddediagrammet vises to ganger i samme vedlegg. Det tilfører ingen ny observasjon.</p></li><li><div class="fk-rad"><span class="fk-grad fk-lav"><i aria-hidden="true"></i>Lav</span><strong>Tabellmerking</strong><span class="fk-status">Uavklart</span></div><p>De oppgitte forklaringsgradene lar seg gjenskape når vi behandler verdiene merket SS som middelkvadrater. Uten den opprinnelige modellutskriften er merkingen uavklart.</p></li><li><div class="fk-rad"><span class="fk-grad fk-lav"><i aria-hidden="true"></i>Lav</span><strong>Kildeopplysning</strong><span class="fk-status">Avvik</span></div><p>Startåret for en bakgrunnskilde er skrevet som 1997. Artikkelen starter i 1977.</p></li></ol><details><summary>Slik teller og graderer vi funn</summary><p>Vi teller hvert beskrevet forhold én gang per analyse. Flere utslag fra samme rettelse teller som ett funn. Rettede forhold inngår med graden de hadde før rettelsen.</p><p>Graden viser mulig betydning for tolkningen. <b>Høy</b> kan endre hovedkonklusjonen. <b>Middels</b> påvirker et delresultat. <b>Lav</b> gjelder et avgrenset avvik. <b>Uavklart</b> betyr at vi mangler grunnlag for å vurdere betydningen.</p><p>Status viser hva vi har dokumentert. Et avvik eller en høy grad er i seg selv ikke bevis på juks.</p></details></section>
+<section><h2>Hvilket beløp sammenligner de med?</h2><p>Andreas Bjelland Eriksen og Mons Petter Jakobsen bruker Fiskeridirektoratets lønnsomhetsundersøkelser. Tabellen på side 73 skiller mellom registrerte kostnader og kostnadene som modellen beregner for de viktigste artene. Vi summerte de fem gruppene i tabell 6.3. De observerte kostnadene utgjør 40,646 milliarder kroner. Modellens utgangspunkt er 32,803 milliarder. Forskjellen skyldes blant annet at modellen dekker færre arter.</p></section>
+<section><h2>Når to fartøygrupper tar hele fangsten</h2><p>I tabell 6.4 fordeles all fangst i modellen på to av fem grupper. Kostnaden faller til omtrent 22,3 milliarder kroner. Trukket fra modellens utgangspunkt blir det cirka 10,5 milliarder, eller 32 prosent. Dette er en mulig gevinst innenfor modellen, beregnet for hele perioden.</p></section>
+<section><h2>To endringer gir et annet svar</h2><p>I den ene varianten kan antallet fartøyer i hver gruppe bare endres med inntil 20 prosent. I den andre settes et tak på fangst per art basert på det dobbelte av gjennomsnittet. Vedlegg C på side 88 oppgir kostnader på 31,761 og 31,845 milliarder. Målt mot de avrundede gruppetallene gir det besparelser på henholdsvis 1,04 og 0,96 milliarder kroner. Forfatterne viser selv hvor mye begrensningene betyr.</p></section>
+<section><h2>Hvor mange fartøyer er med?</h2><p>På side 42 oppgir tabell 4.6 hvor mange ganger hvert fartøy var med. Radene gir 423 kystfartøyer og 93 pelagiske trålere. Sumlinjen oppgir 434 og 96. Når vi ganger hver rad med antall år fartøyene deltok, får vi 1 002 og 253 fartøyår. Årstallene i tabell 4.7 gir 1 005 og 266. For ringnotfartøy stemmer begge kontrollene, med 177 fartøyer og 1 013 fartøyår. Hvis elleve kystfartøyer bare var utelatt fra radene, måtte forskjellen vært minst elleve fartøyår. Vi finner bare tre. Uten datagrunnlaget vet vi ikke hvilken tabell som beskriver modellutvalget best.</p></section>
+<section><h2>Samme kurve vises to ganger</h2><p>I vedlegg B.1.2 går diagrammet for lodde igjen nederst på både side 86 og 87. Begge har samme artsnavn, skala og gruppeangivelse. Vi regner det som én illustrasjon.</p></section>
+<section><h2>Hva betyr tallene i modelltabellene?</h2><p>På side 58 og 64 står to størrelser merket SS, en vanlig forkortelse for kvadratsum. Lest slik gir de justert forklaringsgrad på henholdsvis 0,9963 og 0,9951. Leser vi dem som gjennomsnittlige kvadratsummer og ganger med frihetsgradene først, får vi 0,8951 og 0,8065. Det er akkurat de verdiene oppgaven rapporterer. For første modell brukte vi 31 og 973 frihetsgrader, for den andre 26 og 1 252. Det tyder på at selve merkingen forklarer forskjellen.</p></section>
+<section><h2>Hvilke år gjelder statsstøtten?</h2><p>Litteraturlisten på side 79 angir årene 1997–1996 for en studie av overføringer til norsk fiskerinæring. Artikkelen av Flåten og Isaksen tar for seg 1977–1996. Dette gjelder en bakgrunnskilde og endrer ikke regnestykket for fartøyene.</p></section>
+<section><h2>Finansiering og interesser</h2><p>Fiskeridirektoratet leverte dataene. I takken på side 2 oppgir forfatterne Linda Nøstbakken som veileder. Arbeidet hennes om kostnadsstruktur inngår også i litteraturgrunnlaget. Vi har ikke dokumentert styring av utfallet fra dataleverandøren.</p></section>
+<section><h2>Hva vi ikke kan avgjøre</h2><p>Vi har kontrollert summer og sammenligninger i tabellene. Vi har ikke gjenskapt regresjonene eller søket etter laveste kostnad med de opprinnelige fartøydataene. Faste kostnader og følgene for kystsamfunn inngår ikke i vår beregning.</p></section>
+<section class="kilder"><h2>Kilder</h2><ul><li><a href="https://nva.sikt.no/registration/01991455dc57-5090982a-82c2-4600-937b-963f3791b19c">Cost function estimation in the Norwegian pelagic fisheries : a study of coastal vessels, purse seiners and pelagic trawlers through a cost minimisation approach · NHH <span aria-hidden="true">↗</span></a></li></ul></section>
+<a class="tilbake" href="../index.html">← Alle analyser</a></div></article></main>
+<footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="../metode.html">Metode og begrensninger</a><a href="../arkiv.html">Kildearkiv</a></div></footer></body></html>
