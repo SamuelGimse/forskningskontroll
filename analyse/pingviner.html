@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="Vi gjenskapte treffratene på 88,64 % og 89,47 %. For den tredje arten er 94,44 % forenlig med 17 riktige av 18."><title>Hvor treffsikre var modellene for pingviner? · Forskningskontroll</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
+:root{
+ --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
+ background:var(--papir);color:var(--blekk);
+ font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+ -webkit-text-size-adjust:100%;scroll-padding-block-start:16px
+}
+body,h1,h2,h3,p{margin:0}
+main{min-height:79vh}
+.ramme{width:min(1190px,90%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--linje)}
+.topp,.merke,nav,nav a,.linje,.linje h2,.kortfot,.bunn,.grupper{display:flex;align-items:center}
+.topp,.linje,.kortfot{justify-content:space-between}
+.topp{min-height:80px;gap:22px}
+a{color:var(--farge);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0566c3;outline-offset:4px}
+.hopp{position:absolute;top:-100px;background:white;padding:12px}
+.hopp:focus{top:6px;left:12px}
+.merke,nav a,.kort a,.tilbake,.bunn a{color:inherit;text-decoration:none}
+.merke{font-size:1.45rem;font-weight:700;letter-spacing:-.045em;gap:12px}
+.merke svg{width:43px;height:43px}
+nav{align-self:stretch;gap:38px}
+nav a{height:100%;font-weight:550;border-block:3px solid transparent;color:var(--dempet)}
+nav a[aria-current]{border-bottom-color:var(--farge);color:var(--farge);font-weight:650}
+nav a:hover,.tilbake:hover,.bunn a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.6rem);letter-spacing:-.05em}
+.tittel{padding:55px 0 42px}
+.tittel p{max-width:665px;font-size:1.23rem;color:var(--dempet);margin-top:17px;line-height:1.5;text-wrap:pretty}
+.linje{border-top:1px solid #cbd6cd;padding:24px 0 21px;gap:16px;flex-wrap:wrap}
+.linje h2{font-size:1.25rem;font-weight:650;gap:10px;letter-spacing:-.025em}
+.linje h2 span{font:600 .875rem/1.2 "Segoe UI",system-ui,sans-serif;background:#e4efe9;color:var(--farge);padding:4px 9px;border-radius:20px}
+.linje>span,.dato{font-size:.93rem;color:var(--dempet)}
+.kortliste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.kort{background:white;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--linje);transition:border-color .2s,box-shadow .2s}
+.kunst{display:block;width:100%;height:auto}
+.kortinnhold{flex:1;display:flex;flex-direction:column;padding:23px 24px 16px}
+.etikett{color:var(--farge);text-transform:uppercase;letter-spacing:.105em;font-size:.765rem;font-weight:700}
+.kort h3{font-size:clamp(1.54rem,2.1vw,1.85rem);margin:10px 0 13px;line-height:1.14;font-weight:550;letter-spacing:-.03em}
+.kort a:after{content:"";position:absolute;inset:0}
+.kort p{color:#405553;margin-bottom:23px;line-height:1.55}
+.kortfot{margin-top:auto;gap:10px;border-top:1px solid #e4e9e5;padding-top:14px;color:var(--dempet);font-size:.9rem}
+.pil{max-width:24px;width:24px;color:var(--farge)}
+.kort:hover,.kort:focus-within{border-color:#78a399;box-shadow:0 6px 19px #1439340e}
+.kort:hover h3,.kort:focus-within h3{color:var(--farge);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.kort:focus-within{outline:3px solid #0566c3;outline-offset:3px}
+footer{margin-top:70px;border-top:1px solid var(--linje);color:var(--dempet)}
+.bunn{gap:26px;font-size:.94rem;flex-wrap:wrap;padding:30px 0 42px}
+.bunn strong{margin-right:auto;color:var(--blekk)}
+.artikkel{max-width:1080px;padding-top:35px}
+.hode{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--linje);padding:32px 0 40px}
+.hode .kunst{border-radius:14px}
+.hode h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.04em}
+.tilbake{color:var(--farge);font-weight:600}
+.brød,.sak{max-width:790px;margin:auto;padding-top:36px;font-size:1.125rem;line-height:1.68;overflow-wrap:anywhere}
+.sak{padding-top:54px}
+.sak h1{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:24px}
+.ingress{font:1.65rem/1.38 Georgia,serif;letter-spacing:-.018em;color:#144e46}
+.brød h2,.sak h2{font-size:1.48rem;margin:36px 0 13px;line-height:1.28;letter-spacing:-.022em}
+.sak p+p{margin-top:18px}
+.brød p:not(.ingress),.sak p:not(.ingress){color:#334e4d}
+.tabell{margin:24px 0;border:1px solid var(--linje);border-radius:10px;background:white;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;vertical-align:top}
+th{font-weight:600}
+thead{background:#e2eee8;color:#134f46}
+tbody tr{border-top:1px solid var(--linje)}
+tbody tr:nth-child(2n){background:#f6f9f6}
+.kilder{border-block:1px solid var(--linje);margin:34px 0;padding:26px 0}
+.kilder h2{margin-top:0}
+ul{padding-left:22px;margin:12px 0}
+li+li{margin-top:9px}
+.grupper{flex-wrap:wrap;gap:8px 20px;font-size:1rem;margin:22px 0 32px}
+details{border-bottom:1px solid var(--linje);font-size:1rem}
+details:first-of-type{border-top:1px solid var(--linje)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}
+summary:hover,details[open] summary{color:var(--farge)}
+.post{padding:0 0 20px}
+.post p{margin:0 0 12px}
+.post table{table-layout:fixed}
+.liten{display:none}
+.kort h3{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1000px){
+ .kortliste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hode{gap:24px}
+ .tittel{padding-block:40px 32px}
+ nav{gap:22px}
+}
+@media(max-width:750px){
+ .topp{flex-direction:column;gap:6px;align-items:flex-start;padding-top:15px}
+ .merke{font-size:1.25rem;gap:9px}
+ .merke svg{width:35px;height:35px}
+ nav{min-height:50px;gap:24px}
+ nav a{font-size:.95rem}
+ .hode{grid-template-columns:1fr;padding:23px 0 0;gap:20px;border:0}
+ .hode .kunst{max-width:500px}
+ .kortinnhold{padding:18px}
+ .bunn{gap:10px 20px}
+ .bunn strong{width:100%}
+ .brød,.sak{font-size:1.04rem;line-height:1.55}
+ .ingress{font-size:1.4rem}
+ .artikkel,.brød,.sak{padding-top:24px}
+ .brød h2,.sak h2{font-size:1.28rem}
+ th,td{padding:10px 8px}
+ table{font-size:.9rem}
+}
+@media(max-width:640px){
+ .ramme{width:calc(100% - 36px)}
+ .kortliste{grid-template-columns:minmax(0,1fr);gap:22px}
+ .tittel{padding:30px 0 26px}
+ .tittel h1{font-size:clamp(1.98rem,9.55vw,3rem)}
+ .tittel p{font-size:1.06rem;line-height:1.5;margin-top:12px}
+ .linje{padding:18px 0;gap:6px 9px}
+ .linje h2{font-size:1.04rem;gap:6px}
+ .linje h2 span{font-size:.8rem;padding:3px 7px}
+ .linje>span{font-size:.8rem}
+ .kortinnhold{padding:20px 20px 14px}
+ .kort h3{font-size:1.64rem}
+ .kort p{margin-bottom:19px}
+ .kortfot{padding-top:12px}
+ footer{margin-top:42px}
+ table{font-size:.82rem}
+ th,td{padding:9px 5px;hyphens:auto}
+ .post table{table-layout:auto}
+ .bunn{font-size:.86rem}
+}
+@media(max-width:380px){
+ nav{gap:17px}
+ nav a{font-size:.88rem}
+ .ramme{width:calc(100% - 28px)}
+ .kortinnhold{padding:16px}
+ .linje>span{width:100%}
+ th,td{padding-inline:4px}
+}
+@media screen and (max-width:565px){
+ .tabell{border:none;border-radius:0;margin-block:20px;background:none}
+ table,.post table,tbody,tr,th,td{display:block;width:100%;font-size:.94rem}
+ thead{position:absolute;width:80%;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr,tbody tr:nth-child(2n){border:1px solid var(--linje);border-radius:10px;overflow:hidden;background:white}
+ tr+tr{margin-top:12px}
+ th,td{padding:9px 12px}
+ th{background:#e2eee8}
+ td{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--linje);text-align:right}
+ .liten{display:inline;text-align:left;color:var(--dempet);font-weight:500}
+}
+@media print{
+ :root{background:white}
+ header,footer,.tilbake,.kunst,.pil,.hopp{display:none}
+ .hode,.kortliste{display:block}
+ .ramme{width:100%}
+ .kort,.tabell,tr,.kilder{break-inside:avoid}
+ .kort{margin-bottom:20px}
+ .kortinnhold{padding:12px}
+ .kilder a:after{content:" (" attr(href) ")";font-size:.8em}
+}
+</style></head>
+<body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp"><a class="merke" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="../index.html" aria-current="page">Analyser</a><a href="../metode.html">Slik jobber vi</a><a href="../arkiv.html">Kildearkiv</a></nav></div></header>
+<main id="innhold"><article class="ramme artikkel"><a class="tilbake" href="../index.html">← Alle analyser</a><div class="hode"><div><div class="etikett">Økologi</div><h1>Hvor treffsikre var modellene for pingviner?</h1><div class="dato">Gorman mfl. · 2014 · Analysert 1. januar 2027</div></div><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#b9e0df" d="M0 0h420v176H0z"/><circle cx="300" cy="44" r="35" fill="#fff2b9"/><path fill="#b1ced0" d="M0 84L34 58L52 65L98 17L152 75L184 51L212 72L247 40L267 57L309 34L382 77L420 65V170H0Z"/><path fill="#ecf4eb" d="M45 73L98 17L152 75L110 47L105 54L92 40L77 62L71 54Z M286 53L309 34L357 64L313 47L304 53L299 48Z"/><path fill="#6da3ac" d="M0 80H420V176H0Z"/><path fill="#e0f3e9" d="M0 90L106 85L47 96H0ZM300 93L413 89L415 99H318Z M0 117L110 100L173 113L248 100L420 119V176H0Z"/><path fill="#f9fbeb" d="M0 137L150 111L267 116L420 126L420 176H0Z"/><path fill="#aacfd2" d="M184 134L70 151L228 138L295 145L254 129Z"/><g transform="translate(188 135) scale(1.02)"><g transform="translate(0 0)"><path fill="#bb6937" d="M-15-3Q-9-6 0-4l11-1 10 4-13 1h-25z"/><path fill="#102e3b" d="M-14-3Q-29-19-23-47Q-17-68-13-84Q-15-98-5-104Q9-112 19-98L22-92L36-88L21-84Q15-73 19-64Q36-29 15-4Q1 1-14-3"/><path fill="#fffdf2" d="M14-82Q6-73 2-61Q-7-25 8-6L15-4Q35-29 18-65Q14-76 17-81Z"/><path fill="#214656" d="M-10-68Q-16-58-28-22Q-12-24-4-57Q1-72-10-68"/><circle cx="11" cy="-96" r="3.3" fill="white"/><circle cx="11.3" cy="-96" r="1.8" fill="#0e2937"/><path fill="#d68b44" d="M22-92l14 4-15 1z"/></g></g><g transform="translate(252 138) scale(-.72 .72)"><g transform="translate(0 0)"><path fill="#bb6937" d="M-15-3Q-9-6 0-4l11-1 10 4-13 1h-25z"/><path fill="#102e3b" d="M-14-3Q-29-19-23-47Q-17-68-13-84Q-15-98-5-104Q9-112 19-98L22-92L36-88L21-84Q15-73 19-64Q36-29 15-4Q1 1-14-3"/><path fill="#fffdf2" d="M14-82Q6-73 2-61Q-7-25 8-6L15-4Q35-29 18-65Q14-76 17-81Z"/><path fill="#214656" d="M-10-68Q-16-58-28-22Q-12-24-4-57Q1-72-10-68"/><circle cx="11" cy="-96" r="3.3" fill="white"/><circle cx="11.3" cy="-96" r="1.8" fill="#0e2937"/><path fill="#d68b44" d="M22-92l14 4-15 1z"/></g></g></svg></div><div class="brød"><p class="ingress">Vi gjenskapte treffratene på 88,64 % og 89,47 %. For den tredje arten er 94,44 % forenlig med 17 riktige av 18.</p><h2>Dette undersøkte vi</h2><p>Studien brukte kroppsmål til å forutsi kjønn hos tre pingvinarter i Antarktis. Vi hentet tallene fra artikkelens metode, resultatdel og tabell 1. Vi delte antall riktige på størrelsen på testgruppen og kontrollerte avrundingen.</p><div class="tabell"><table><thead><tr><th scope="col">Art</th><th scope="col">Riktige</th><th scope="col">Vår beregning</th><th scope="col">Publisert</th></tr></thead><tbody><tr><th scope="row"><span class="liten" aria-hidden="true">Art · </span>Adélie</th><td><span class="liten" aria-hidden="true">Riktige</span><span>39 av 44</span></td><td><span class="liten" aria-hidden="true">Vår beregning</span><span>88,6364 %</span></td><td><span class="liten" aria-hidden="true">Publisert</span><span>88,64 %</span></td></tr><tr><th scope="row"><span class="liten" aria-hidden="true">Art · </span>Ringpingvin</th><td><span class="liten" aria-hidden="true">Riktige</span><span>17 av 18 (utledet)</span></td><td><span class="liten" aria-hidden="true">Vår beregning</span><span>94,4444 %</span></td><td><span class="liten" aria-hidden="true">Publisert</span><span>94,44 %</span></td></tr><tr><th scope="row"><span class="liten" aria-hidden="true">Art · </span>Bøylepingvin</th><td><span class="liten" aria-hidden="true">Riktige</span><span>34 av 38</span></td><td><span class="liten" aria-hidden="true">Vår beregning</span><span>89,4737 %</span></td><td><span class="liten" aria-hidden="true">Publisert</span><span>89,47 %</span></td></tr></tbody></table></div><div class="tabell"><table><thead><tr><th scope="col">Art</th><th scope="col">Alle rader</th><th scope="col">Kjent kjønn</th><th scope="col">I størrelsesanalysen</th></tr></thead><tbody><tr><th scope="row"><span class="liten" aria-hidden="true">Art · </span>Adélie</th><td><span class="liten" aria-hidden="true">Alle rader</span><span>152</span></td><td><span class="liten" aria-hidden="true">Kjent kjønn</span><span>146</span></td><td><span class="liten" aria-hidden="true">I størrelsesanalysen</span><span>137</span></td></tr><tr><th scope="row"><span class="liten" aria-hidden="true">Art · </span>Ringpingvin</th><td><span class="liten" aria-hidden="true">Alle rader</span><span>68</span></td><td><span class="liten" aria-hidden="true">Kjent kjønn</span><span>68</span></td><td><span class="liten" aria-hidden="true">I størrelsesanalysen</span><span>54</span></td></tr><tr><th scope="row"><span class="liten" aria-hidden="true">Art · </span>Bøylepingvin</th><td><span class="liten" aria-hidden="true">Alle rader</span><span>124</span></td><td><span class="liten" aria-hidden="true">Kjent kjønn</span><span>119</span></td><td><span class="liten" aria-hidden="true">I størrelsesanalysen</span><span>116</span></td></tr></tbody></table></div><h2>Hva tallene viser</h2><p>For ringpingvinen oppgir resultatavsnittet bare prosenten. Vi prøvde alle heltall fra 0 til 18. Bare 17 gir 94,44 % etter avrunding. Det er en mulig rekonstruksjon. De to andre tellerne står i artikkelen.</p><h2>Hva vi ikke kan avgjøre</h2><p>Vi fant også ulike utvalgsstørrelser i den åpne datafilen fra 2007–2009 og i artikkelens analyse av størrelsesforskjeller. Dette er andre utvalg enn testgruppene. Vi har ikke trent modellene på nytt eller knyttet hvert dyr til den opprinnelige oppdelingen.</p><section class="kilder"><h2>Kilder</h2><ul><li><a href="https://doi.org/10.1371/journal.pone.0090081">Gorman, Williams og Fraser · PLOS ONE, tabell 1 og metode <span aria-hidden="true">↗</span></a></li><li><a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html">Palmerpenguins · data og dokumentasjon <span aria-hidden="true">↗</span></a></li></ul></section><a class="tilbake" href="../index.html">← Alle analyser</a></div></article></main>
+<footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="../metode.html">Metode og begrensninger</a><a href="../arkiv.html">Kildearkiv</a><a href="https://github.com/SamuelGimse/forskningskontroll">GitHub <span aria-hidden="true">↗</span></a></div></footer>
+</body></html>

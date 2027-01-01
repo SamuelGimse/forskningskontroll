@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="Vi gjenskapte begge testverdiene fra til sammen 73 målinger. Tallene gjelder to separate forsøk."><title>Målinger av sølv og silisium · Forskningskontroll</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
+:root{
+ --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
+ background:var(--papir);color:var(--blekk);
+ font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+ -webkit-text-size-adjust:100%;scroll-padding-block-start:16px
+}
+body,h1,h2,h3,p{margin:0}
+main{min-height:79vh}
+.ramme{width:min(1190px,90%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--linje)}
+.topp,.merke,nav,nav a,.linje,.linje h2,.kortfot,.bunn,.grupper{display:flex;align-items:center}
+.topp,.linje,.kortfot{justify-content:space-between}
+.topp{min-height:80px;gap:22px}
+a{color:var(--farge);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0566c3;outline-offset:4px}
+.hopp{position:absolute;top:-100px;background:white;padding:12px}
+.hopp:focus{top:6px;left:12px}
+.merke,nav a,.kort a,.tilbake,.bunn a{color:inherit;text-decoration:none}
+.merke{font-size:1.45rem;font-weight:700;letter-spacing:-.045em;gap:12px}
+.merke svg{width:43px;height:43px}
+nav{align-self:stretch;gap:38px}
+nav a{height:100%;font-weight:550;border-block:3px solid transparent;color:var(--dempet)}
+nav a[aria-current]{border-bottom-color:var(--farge);color:var(--farge);font-weight:650}
+nav a:hover,.tilbake:hover,.bunn a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.6rem);letter-spacing:-.05em}
+.tittel{padding:55px 0 42px}
+.tittel p{max-width:665px;font-size:1.23rem;color:var(--dempet);margin-top:17px;line-height:1.5;text-wrap:pretty}
+.linje{border-top:1px solid #cbd6cd;padding:24px 0 21px;gap:16px;flex-wrap:wrap}
+.linje h2{font-size:1.25rem;font-weight:650;gap:10px;letter-spacing:-.025em}
+.linje h2 span{font:600 .875rem/1.2 "Segoe UI",system-ui,sans-serif;background:#e4efe9;color:var(--farge);padding:4px 9px;border-radius:20px}
+.linje>span,.dato{font-size:.93rem;color:var(--dempet)}
+.kortliste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.kort{background:white;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--linje);transition:border-color .2s,box-shadow .2s}
+.kunst{display:block;width:100%;height:auto}
+.kortinnhold{flex:1;display:flex;flex-direction:column;padding:23px 24px 16px}
+.etikett{color:var(--farge);text-transform:uppercase;letter-spacing:.105em;font-size:.765rem;font-weight:700}
+.kort h3{font-size:clamp(1.54rem,2.1vw,1.85rem);margin:10px 0 13px;line-height:1.14;font-weight:550;letter-spacing:-.03em}
+.kort a:after{content:"";position:absolute;inset:0}
+.kort p{color:#405553;margin-bottom:23px;line-height:1.55}
+.kortfot{margin-top:auto;gap:10px;border-top:1px solid #e4e9e5;padding-top:14px;color:var(--dempet);font-size:.9rem}
+.pil{max-width:24px;width:24px;color:var(--farge)}
+.kort:hover,.kort:focus-within{border-color:#78a399;box-shadow:0 6px 19px #1439340e}
+.kort:hover h3,.kort:focus-within h3{color:var(--farge);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.kort:focus-within{outline:3px solid #0566c3;outline-offset:3px}
+footer{margin-top:70px;border-top:1px solid var(--linje);color:var(--dempet)}
+.bunn{gap:26px;font-size:.94rem;flex-wrap:wrap;padding:30px 0 42px}
+.bunn strong{margin-right:auto;color:var(--blekk)}
+.artikkel{max-width:1080px;padding-top:35px}
+.hode{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--linje);padding:32px 0 40px}
+.hode .kunst{border-radius:14px}
+.hode h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.04em}
+.tilbake{color:var(--farge);font-weight:600}
+.brød,.sak{max-width:790px;margin:auto;padding-top:36px;font-size:1.125rem;line-height:1.68;overflow-wrap:anywhere}
+.sak{padding-top:54px}
+.sak h1{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:24px}
+.ingress{font:1.65rem/1.38 Georgia,serif;letter-spacing:-.018em;color:#144e46}
+.brød h2,.sak h2{font-size:1.48rem;margin:36px 0 13px;line-height:1.28;letter-spacing:-.022em}
+.sak p+p{margin-top:18px}
+.brød p:not(.ingress),.sak p:not(.ingress){color:#334e4d}
+.tabell{margin:24px 0;border:1px solid var(--linje);border-radius:10px;background:white;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;vertical-align:top}
+th{font-weight:600}
+thead{background:#e2eee8;color:#134f46}
+tbody tr{border-top:1px solid var(--linje)}
+tbody tr:nth-child(2n){background:#f6f9f6}
+.kilder{border-block:1px solid var(--linje);margin:34px 0;padding:26px 0}
+.kilder h2{margin-top:0}
+ul{padding-left:22px;margin:12px 0}
+li+li{margin-top:9px}
+.grupper{flex-wrap:wrap;gap:8px 20px;font-size:1rem;margin:22px 0 32px}
+details{border-bottom:1px solid var(--linje);font-size:1rem}
+details:first-of-type{border-top:1px solid var(--linje)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}
+summary:hover,details[open] summary{color:var(--farge)}
+.post{padding:0 0 20px}
+.post p{margin:0 0 12px}
+.post table{table-layout:fixed}
+.liten{display:none}
+.kort h3{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1000px){
+ .kortliste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hode{gap:24px}
+ .tittel{padding-block:40px 32px}
+ nav{gap:22px}
+}
+@media(max-width:750px){
+ .topp{flex-direction:column;gap:6px;align-items:flex-start;padding-top:15px}
+ .merke{font-size:1.25rem;gap:9px}
+ .merke svg{width:35px;height:35px}
+ nav{min-height:50px;gap:24px}
+ nav a{font-size:.95rem}
+ .hode{grid-template-columns:1fr;padding:23px 0 0;gap:20px;border:0}
+ .hode .kunst{max-width:500px}
+ .kortinnhold{padding:18px}
+ .bunn{gap:10px 20px}
+ .bunn strong{width:100%}
+ .brød,.sak{font-size:1.04rem;line-height:1.55}
+ .ingress{font-size:1.4rem}
+ .artikkel,.brød,.sak{padding-top:24px}
+ .brød h2,.sak h2{font-size:1.28rem}
+ th,td{padding:10px 8px}
+ table{font-size:.9rem}
+}
+@media(max-width:640px){
+ .ramme{width:calc(100% - 36px)}
+ .kortliste{grid-template-columns:minmax(0,1fr);gap:22px}
+ .tittel{padding:30px 0 26px}
+ .tittel h1{font-size:clamp(1.98rem,9.55vw,3rem)}
+ .tittel p{font-size:1.06rem;line-height:1.5;margin-top:12px}
+ .linje{padding:18px 0;gap:6px 9px}
+ .linje h2{font-size:1.04rem;gap:6px}
+ .linje h2 span{font-size:.8rem;padding:3px 7px}
+ .linje>span{font-size:.8rem}
+ .kortinnhold{padding:20px 20px 14px}
+ .kort h3{font-size:1.64rem}
+ .kort p{margin-bottom:19px}
+ .kortfot{padding-top:12px}
+ footer{margin-top:42px}
+ table{font-size:.82rem}
+ th,td{padding:9px 5px;hyphens:auto}
+ .post table{table-layout:auto}
+ .bunn{font-size:.86rem}
+}
+@media(max-width:380px){
+ nav{gap:17px}
+ nav a{font-size:.88rem}
+ .ramme{width:calc(100% - 28px)}
+ .kortinnhold{padding:16px}
+ .linje>span{width:100%}
+ th,td{padding-inline:4px}
+}
+@media screen and (max-width:565px){
+ .tabell{border:none;border-radius:0;margin-block:20px;background:none}
+ table,.post table,tbody,tr,th,td{display:block;width:100%;font-size:.94rem}
+ thead{position:absolute;width:80%;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr,tbody tr:nth-child(2n){border:1px solid var(--linje);border-radius:10px;overflow:hidden;background:white}
+ tr+tr{margin-top:12px}
+ th,td{padding:9px 12px}
+ th{background:#e2eee8}
+ td{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--linje);text-align:right}
+ .liten{display:inline;text-align:left;color:var(--dempet);font-weight:500}
+}
+@media print{
+ :root{background:white}
+ header,footer,.tilbake,.kunst,.pil,.hopp{display:none}
+ .hode,.kortliste{display:block}
+ .ramme{width:100%}
+ .kort,.tabell,tr,.kilder{break-inside:avoid}
+ .kort{margin-bottom:20px}
+ .kortinnhold{padding:12px}
+ .kilder a:after{content:" (" attr(href) ")";font-size:.8em}
+}
+</style></head>
+<body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp"><a class="merke" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="../index.html" aria-current="page">Analyser</a><a href="../metode.html">Slik jobber vi</a><a href="../arkiv.html">Kildearkiv</a></nav></div></header>
+<main id="innhold"><article class="ramme artikkel"><a class="tilbake" href="../index.html">← Alle analyser</a><div class="hode"><div><div class="etikett">Materialvitenskap</div><h1>Målinger av sølv og silisium</h1><div class="dato">NIST · to måleserier · Analysert 1. januar 2027</div></div><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#bdd5da" d="M0 0h420v176H0z"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="8" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M51 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="51" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M94 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="94" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M137 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="137" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M180 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="180" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M223 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="223" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M266 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="266" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M309 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="309" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M352 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="352" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M395 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="395" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M438 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="438" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="30" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M73 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="73" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M116 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="116" cy="31" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M159 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="159" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M202 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="202" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M245 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="245" cy="31" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M288 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="288" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M331 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="331" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M374 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="374" cy="31" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M417 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="417" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M460 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="460" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="8" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M51 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="51" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M94 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="94" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M137 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="137" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M180 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="180" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M223 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="223" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M266 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="266" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M309 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="309" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M352 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="352" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M395 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="395" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M438 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="438" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="30" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M73 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="73" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M116 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="116" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M159 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="159" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M202 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="202" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M245 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="245" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M288 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="288" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M331 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="331" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M374 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="374" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M417 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="417" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M460 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="460" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="8" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M51 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="51" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M94 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="94" cy="142" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M137 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="137" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M180 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="180" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M223 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="223" cy="142" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M266 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="266" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M309 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="309" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M352 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="352" cy="142" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M395 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="395" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M438 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="438" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="30" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M73 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="73" cy="179" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M116 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="116" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M159 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="159" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M202 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="202" cy="179" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M245 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="245" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M288 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="288" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M331 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="331" cy="179" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M374 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="374" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M417 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="417" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M460 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="460" cy="179" r="13" fill="#f6f3d7"/></svg></div><div class="brød"><p class="ingress">Vi gjenskapte begge testverdiene fra til sammen 73 målinger. Tallene gjelder to separate forsøk.</p><h2>Dette undersøkte vi</h2><p>For hvert datasett beregnet vi variasjonen mellom gruppene og variasjonen innad i gruppene. Forholdet mellom disse, justert for frihetsgrader, gir F-verdien i en enveis variansanalyse.</p><div class="tabell"><table><thead><tr><th scope="col">Test</th><th scope="col">Frihetsgrader</th><th scope="col">NIST</th><th scope="col">Vår beregning</th></tr></thead><tbody><tr><th scope="row"><span class="liten" aria-hidden="true">Test · </span>Sølv</th><td><span class="liten" aria-hidden="true">Frihetsgrader</span><span>1 og 46</span></td><td><span class="liten" aria-hidden="true">NIST</span><span>15,9467336</span></td><td><span class="liten" aria-hidden="true">Vår beregning</span><span>15,9467336</span></td></tr><tr><th scope="row"><span class="liten" aria-hidden="true">Test · </span>Silisium</th><td><span class="liten" aria-hidden="true">Frihetsgrader</span><span>4 og 20</span></td><td><span class="liten" aria-hidden="true">NIST</span><span>1,1804624</span></td><td><span class="liten" aria-hidden="true">Vår beregning</span><span>1,1804624</span></td></tr></tbody></table></div><h2>Hva tallene viser</h2><p>Verdiene stemmer med NISTs referanser ved alle desimalene som er vist her. Sølvmålingene gjelder atomvekt, og silisiummålingene gjelder elektrisk resistivitet.</p><h2>Hva vi ikke kan avgjøre</h2><p>For sølv brukte vi det balanserte utvalget som ligger i referansefilen. Kontrollen gjelder regnemetoden, uten ny fysisk måling av materialene.</p><section class="kilder"><h2>Kilder</h2><ul><li><a href="https://www.itl.nist.gov/div898/strd/anova/AtmWtAg_info.html">NIST · AtmWtAg, referansedata <span aria-hidden="true">↗</span></a></li><li><a href="https://www.itl.nist.gov/div898/strd/anova/SiRstv_info.html">NIST · SiRstv, referansedata <span aria-hidden="true">↗</span></a></li></ul></section><a class="tilbake" href="../index.html">← Alle analyser</a></div></article></main>
+<footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="../metode.html">Metode og begrensninger</a><a href="../arkiv.html">Kildearkiv</a><a href="https://github.com/SamuelGimse/forskningskontroll">GitHub <span aria-hidden="true">↗</span></a></div></footer>
+</body></html>

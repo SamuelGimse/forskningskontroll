@@ -1,912 +1,163 @@
 <!doctype html>
-<html lang="nb">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
-<title>Forskningskontroll · Vurder en studie</title>
-<meta name="description" content="Undersøk en studie i ditt fag. Vurder kilder, metode, resultater og usikkerhet. Lagre en egen rapport, sammenlign vurderinger og etterprøv beregninger lokalt.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%231746ad%22%2F%3E%3Cpath%20d%3D%22M10%2030V10h17M10%2019h10%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m18%2026%204%204%2010-12%22%20stroke%3D%22%2379e3d5%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
-<style>
-*{box-sizing:border-box}
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="Vi etterregner publiserte resultater og sammenligner dem med originalkildene. Her er hva vi fant, og hvor langt funnene rekker."><title>Analyser · Forskningskontroll</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
 :root{
-  --blekk:#142749;--tekst:#364a68;--dempet:#536580;--linje:#dce3ed;--bak:#f4f7fb;
-  --bla:#194ebc;--lys:#eaf1ff;--gronn:#08756a;
-  color:var(--blekk);background:var(--bak);font:16px/1.5 "Segoe UI",system-ui,sans-serif;
-  -webkit-text-size-adjust:100%
+ --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
+ background:var(--papir);color:var(--blekk);
+ font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+ -webkit-text-size-adjust:100%;scroll-padding-block-start:16px
 }
-[hidden],.resultat:empty,#melding:empty,#type,.merkelapp:empty{display:none!important}
 body,h1,h2,h3,p{margin:0}
-p{color:var(--tekst)}
-a{color:var(--bla);text-underline-offset:.18em}
+main{min-height:79vh}
+.ramme{width:min(1190px,90%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--linje)}
+.topp,.merke,nav,nav a,.linje,.linje h2,.kortfot,.bunn,.grupper{display:flex;align-items:center}
+.topp,.linje,.kortfot{justify-content:space-between}
+.topp{min-height:80px;gap:22px}
+a{color:var(--farge);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-h1,h2,h3,.merke{line-height:1.23;font-weight:680;text-wrap:pretty}
-h1{font-size:clamp(2rem,3.3vw,2.8rem);letter-spacing:-.045em}
-h2{font-size:1.4rem;letter-spacing:-.03em}
-h3{font-size:1.1rem;letter-spacing:-.02em}
-.bredde{width:min(1160px,92%);margin-inline:auto}
-header{background:white;border-bottom:1px solid var(--linje)}
-.topp,.merke,nav,nav a,.knapper,.knapp,button,.intro,.trygt,.mellom,.listefot,.listefot a,.valg,footer,footer a,.velger,#referanser a{
-  display:flex;align-items:center;gap:10px
+a:focus-visible,summary:focus-visible{outline:3px solid #0566c3;outline-offset:4px}
+.hopp{position:absolute;top:-100px;background:white;padding:12px}
+.hopp:focus{top:6px;left:12px}
+.merke,nav a,.kort a,.tilbake,.bunn a{color:inherit;text-decoration:none}
+.merke{font-size:1.45rem;font-weight:700;letter-spacing:-.045em;gap:12px}
+.merke svg{width:43px;height:43px}
+nav{align-self:stretch;gap:38px}
+nav a{height:100%;font-weight:550;border-block:3px solid transparent;color:var(--dempet)}
+nav a[aria-current]{border-bottom-color:var(--farge);color:var(--farge);font-weight:650}
+nav a:hover,.tilbake:hover,.bunn a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.6rem);letter-spacing:-.05em}
+.tittel{padding:55px 0 42px}
+.tittel p{max-width:665px;font-size:1.23rem;color:var(--dempet);margin-top:17px;line-height:1.5;text-wrap:pretty}
+.linje{border-top:1px solid #cbd6cd;padding:24px 0 21px;gap:16px;flex-wrap:wrap}
+.linje h2{font-size:1.25rem;font-weight:650;gap:10px;letter-spacing:-.025em}
+.linje h2 span{font:600 .875rem/1.2 "Segoe UI",system-ui,sans-serif;background:#e4efe9;color:var(--farge);padding:4px 9px;border-radius:20px}
+.linje>span,.dato{font-size:.93rem;color:var(--dempet)}
+.kortliste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.kort{background:white;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--linje);transition:border-color .2s,box-shadow .2s}
+.kunst{display:block;width:100%;height:auto}
+.kortinnhold{flex:1;display:flex;flex-direction:column;padding:23px 24px 16px}
+.etikett{color:var(--farge);text-transform:uppercase;letter-spacing:.105em;font-size:.765rem;font-weight:700}
+.kort h3{font-size:clamp(1.54rem,2.1vw,1.85rem);margin:10px 0 13px;line-height:1.14;font-weight:550;letter-spacing:-.03em}
+.kort a:after{content:"";position:absolute;inset:0}
+.kort p{color:#405553;margin-bottom:23px;line-height:1.55}
+.kortfot{margin-top:auto;gap:10px;border-top:1px solid #e4e9e5;padding-top:14px;color:var(--dempet);font-size:.9rem}
+.pil{max-width:24px;width:24px;color:var(--farge)}
+.kort:hover,.kort:focus-within{border-color:#78a399;box-shadow:0 6px 19px #1439340e}
+.kort:hover h3,.kort:focus-within h3{color:var(--farge);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.kort:focus-within{outline:3px solid #0566c3;outline-offset:3px}
+footer{margin-top:70px;border-top:1px solid var(--linje);color:var(--dempet)}
+.bunn{gap:26px;font-size:.94rem;flex-wrap:wrap;padding:30px 0 42px}
+.bunn strong{margin-right:auto;color:var(--blekk)}
+.artikkel{max-width:1080px;padding-top:35px}
+.hode{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--linje);padding:32px 0 40px}
+.hode .kunst{border-radius:14px}
+.hode h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.04em}
+.tilbake{color:var(--farge);font-weight:600}
+.brød,.sak{max-width:790px;margin:auto;padding-top:36px;font-size:1.125rem;line-height:1.68;overflow-wrap:anywhere}
+.sak{padding-top:54px}
+.sak h1{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:24px}
+.ingress{font:1.65rem/1.38 Georgia,serif;letter-spacing:-.018em;color:#144e46}
+.brød h2,.sak h2{font-size:1.48rem;margin:36px 0 13px;line-height:1.28;letter-spacing:-.022em}
+.sak p+p{margin-top:18px}
+.brød p:not(.ingress),.sak p:not(.ingress){color:#334e4d}
+.tabell{margin:24px 0;border:1px solid var(--linje);border-radius:10px;background:white;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;vertical-align:top}
+th{font-weight:600}
+thead{background:#e2eee8;color:#134f46}
+tbody tr{border-top:1px solid var(--linje)}
+tbody tr:nth-child(2n){background:#f6f9f6}
+.kilder{border-block:1px solid var(--linje);margin:34px 0;padding:26px 0}
+.kilder h2{margin-top:0}
+ul{padding-left:22px;margin:12px 0}
+li+li{margin-top:9px}
+.grupper{flex-wrap:wrap;gap:8px 20px;font-size:1rem;margin:22px 0 32px}
+details{border-bottom:1px solid var(--linje);font-size:1rem}
+details:first-of-type{border-top:1px solid var(--linje)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}
+summary:hover,details[open] summary{color:var(--farge)}
+.post{padding:0 0 20px}
+.post p{margin:0 0 12px}
+.post table{table-layout:fixed}
+.liten{display:none}
+.kort h3{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1000px){
+ .kortliste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hode{gap:24px}
+ .tittel{padding-block:40px 32px}
+ nav{gap:22px}
 }
-.topp{min-height:80px;justify-content:space-between;gap:clamp(20px,5vw,74px)}
-.merke,.knapp,nav a,.listefot a,footer a{text-decoration:none}
-.merke{font-size:1.31rem;letter-spacing:-.045em;color:var(--blekk);gap:12px}
-.merke svg{width:38px;height:38px;flex:none}
-.ikon{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
-nav{margin-right:auto;align-self:stretch;gap:32px}
-nav a{height:100%;border-block:3px solid transparent;color:var(--dempet);font-weight:600;font-size:.95rem}
-nav a[aria-current]{color:var(--bla);border-bottom-color:var(--bla)}
-nav a:hover,footer a:hover{color:var(--bla)}
-button,input,textarea,select,.knapp{font:inherit;color:inherit;background:white;border:1px solid #c9d4e4;border-radius:9px}
-button,.knapp{
-  min-height:42px;justify-content:center;gap:8px;padding:9px 15px;
-  cursor:pointer;font-size:.922rem;font-weight:600;line-height:1.3;
-  box-shadow:0 1px 2px #14274909;transition:background-color .15s,border-color .15s,color .15s
+@media(max-width:750px){
+ .topp{flex-direction:column;gap:6px;align-items:flex-start;padding-top:15px}
+ .merke{font-size:1.25rem;gap:9px}
+ .merke svg{width:35px;height:35px}
+ nav{min-height:50px;gap:24px}
+ nav a{font-size:.95rem}
+ .hode{grid-template-columns:1fr;padding:23px 0 0;gap:20px;border:0}
+ .hode .kunst{max-width:500px}
+ .kortinnhold{padding:18px}
+ .bunn{gap:10px 20px}
+ .bunn strong{width:100%}
+ .brød,.sak{font-size:1.04rem;line-height:1.55}
+ .ingress{font-size:1.4rem}
+ .artikkel,.brød,.sak{padding-top:24px}
+ .brød h2,.sak h2{font-size:1.28rem}
+ th,td{padding:10px 8px}
+ table{font-size:.9rem}
 }
-.ekstra{margin-left:-.28em}
-button:hover,.knapp:hover,summary:hover{background:#f1f6ff;color:var(--bla)}
-button:hover,.knapp:hover{border-color:#9cb5e0}
-.fylt{background:var(--bla);border-color:var(--bla);color:#fff}
-.fylt:hover{background:#113e9f;color:white;border-color:#113e9f}
-.tekstknapp{color:var(--bla);background:transparent;border:0;box-shadow:none;padding:6px;min-height:36px}
-:focus-visible{outline:3px solid #487ee5;outline-offset:3px}
-main:focus{outline:0}
-.hopp{position:absolute;top:-120px;left:10px;background:white;padding:12px}
-.hopp:focus{top:0;z-index:10}
-main{min-height:76vh}
-.intro{justify-content:space-between;align-items:center;margin-block:38px 25px;gap:24px}
-.intro p{margin-top:7px;color:var(--dempet);font-size:1.075rem}
-.intro div>a{display:inline-block;margin-bottom:12px}
-.intro .knapp{flex:none;color:var(--bla);padding-inline:18px;min-height:46px}
-.intro .knapp .ikon:last-child{margin-left:6px}
-.kort{background:#fff;border:1px solid var(--linje);border-radius:16px;box-shadow:0 2px 5px #14274904,0 5px 14px #14274903;min-width:0}
-.felt,.arbeid,.notat,.rutenett{display:grid;gap:20px}
-.felt{grid-template-columns:1.42fr 1fr .56fr;padding:22px 26px;margin-bottom:24px}
-label{display:block;font-size:.9rem;font-weight:600;min-width:0}
-input,select,textarea{
-  display:block;width:100%;min-width:0;
-  padding:11px 13px;line-height:1.4;font-size:.96rem;font-weight:400;margin-top:7px;
-  box-shadow:inset 0 1px 1px #14274904
+@media(max-width:640px){
+ .ramme{width:calc(100% - 36px)}
+ .kortliste{grid-template-columns:minmax(0,1fr);gap:22px}
+ .tittel{padding:30px 0 26px}
+ .tittel h1{font-size:clamp(1.98rem,9.55vw,3rem)}
+ .tittel p{font-size:1.06rem;line-height:1.5;margin-top:12px}
+ .linje{padding:18px 0;gap:6px 9px}
+ .linje h2{font-size:1.04rem;gap:6px}
+ .linje h2 span{font-size:.8rem;padding:3px 7px}
+ .linje>span{font-size:.8rem}
+ .kortinnhold{padding:20px 20px 14px}
+ .kort h3{font-size:1.64rem}
+ .kort p{margin-bottom:19px}
+ .kortfot{padding-top:12px}
+ footer{margin-top:42px}
+ table{font-size:.82rem}
+ th,td{padding:9px 5px;hyphens:auto}
+ .post table{table-layout:auto}
+ .bunn{font-size:.86rem}
 }
-input::placeholder,textarea::placeholder{color:#687891;opacity:1}
-input:focus,textarea:focus,select:focus{outline:3px solid #dfeaff;outline-offset:0;border-color:#336cdc}
-textarea{resize:vertical;min-height:68px}
-.arbeid{grid-template-columns:296px minmax(0,1fr);gap:24px}
-aside{min-width:0}
-.design{padding:22px 12px 13px}
-.design h2{font-size:1.125rem;padding:0 12px 16px}
-.typer{display:grid;gap:4px}
-.typer button{border-color:transparent;justify-content:flex-start;text-align:left;padding:11px 12px;font-size:.945rem;line-height:1.4;font-weight:500;gap:13px;box-shadow:none;color:var(--tekst);min-height:47px}
-.typer .ikon{color:var(--dempet);width:20px;height:20px}
-.typer button[aria-pressed=true],.velger button[aria-pressed=true]{color:var(--bla);background:var(--lys);font-weight:650}
-.typer button[aria-pressed=true] .ikon{color:var(--bla)}
-.trygt{align-items:flex-start;margin:22px 14px 12px;gap:11px;font-size:.9rem;color:var(--tekst)}
-.trygt .ikon{margin-top:2px;color:var(--gronn)}
-.trygt p{color:var(--dempet);margin-top:4px}
-aside .tekstknapp{margin-left:7px}
-.listehode{padding:24px 28px 20px}
-.mellom,.listefot{justify-content:space-between}
-#framdrift{color:var(--dempet);font-size:.92rem;font-variant-numeric:tabular-nums;font-weight:550}
-progress{display:block;width:100%;height:6px;overflow:hidden;appearance:none;border:0;border-radius:6px;background:#e8edf5;color:var(--bla);margin:16px 0 13px}
-progress::-webkit-progress-bar{background:#e8edf5}
-progress::-webkit-progress-value{background:var(--bla);border-radius:6px}
-progress::-moz-progress-bar{background:var(--bla)}
-#forklaring,.hjelp,.veiledning{color:var(--dempet);font-size:.96rem}
-details{border-top:1px solid var(--linje);scroll-margin-top:16px}
-summary{display:flex;align-items:center;list-style:none;cursor:pointer;min-height:74px;gap:15px;padding:16px 28px;font-weight:600}
-summary::-webkit-details-marker{display:none}
-summary>.ikon{margin-left:auto;width:20px;color:var(--dempet)}
-details[open]>summary>.ikon{transform:rotate(180deg)}
-.punkt[open]{background:#f8faff;box-shadow:inset 3px 0 var(--bla)}
-.punkt[open] summary{min-height:0;padding:22px 28px 6px}
-.nr{display:grid;place-items:center;width:34px;height:34px;background:#eff3f9;color:#4a6080;font-size:.875rem;flex:none;border-radius:50%;font-variant-numeric:tabular-nums}
-.punkt[open] .nr{background:var(--bla);color:white}
-.sporsmal{font-size:1.055rem;letter-spacing:-.014em}
-.merkelapp{font-size:.8rem;color:var(--dempet);background:#eef2f8;white-space:nowrap;border-radius:5px;padding:3px 8px}
-.merkelapp[data-status="1"]{background:#dff4ec;color:#116350}
-.merkelapp[data-status="2"]{background:#fff1d6;color:#825011}
-.svar{padding:0 28px 18px 77px}
-.valg{margin:18px 0;gap:8px;flex-wrap:wrap}
-.valg button{padding-inline:12px;min-height:39px;font-size:.9rem;color:var(--tekst)}
-.valg button[aria-pressed=true],.velger button[aria-pressed=true]{border-color:var(--bla);background:var(--lys);color:var(--bla);box-shadow:0 0 0 1px var(--bla)}
-.notat{grid-template-columns:2fr 3fr;gap:14px}
-.svar .tekstknapp{margin:10px 0 0 auto}
-.listefot{padding:20px 28px;border-top:1px solid var(--linje);font-size:.92rem;font-weight:600}
-.listefot a:not(.fylt):hover,footer a:hover{text-decoration:underline}
-.innhold{padding:clamp(20px,3.2vw,42px);overflow-wrap:anywhere}
-.innhold p{max-width:82ch;margin-top:12px;line-height:1.65}
-.innhold h2:not(:first-child){margin-top:32px}
-.innhold a .ikon{width:16px}
-.velger,.veiledning{flex-wrap:wrap;margin-bottom:22px}
-.rutenett{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:24px}
-.resultat,#melding{border:1px solid #cdddf4;background:#eff5ff;padding:16px 20px;border-radius:10px;margin-block:18px;overflow-wrap:anywhere}
-.utdrag{white-space:pre-wrap;margin-bottom:15px}
-#referanser{margin-top:26px}
-#referanser summary{min-height:52px;padding:14px 8px}
-#referanser summary:before{content:"+";color:var(--bla)}
-#referanser details[open] summary:before{content:"−"}
-#referanser p,#referanser a{margin:0 0 16px 35px;width:fit-content}
-#utskrift .rad{border-top:1px solid var(--linje);padding:20px 0 0;margin-top:20px;break-inside:avoid}
-#utskrift .rad h3{margin-bottom:8px}
-#utskrift p{white-space:pre-wrap}
-#utskrift .rad p{margin-top:6px}
-#utskrift strong{font-size:.94rem;color:#304d89}
-#fjern{margin-bottom:16px}
-footer{margin-top:40px;border-top:1px solid var(--linje);padding:22px 0 32px;font-size:.9rem;color:var(--dempet);gap:24px}
-footer span{font-weight:600;margin-right:auto}
-footer a{color:inherit;gap:5px}
-footer a .ikon{width:15px}
-@media(max-width:1070px){
-  .arbeid{grid-template-columns:245px minmax(0,1fr);gap:18px}
-  .topp{gap:28px}nav{gap:20px}
-  .svar{padding-left:28px;padding-top:6px}
-  .felt{grid-template-columns:1.2fr 1fr .68fr}
-  .notat{grid-template-columns:1fr}
+@media(max-width:380px){
+ nav{gap:17px}
+ nav a{font-size:.88rem}
+ .ramme{width:calc(100% - 28px)}
+ .kortinnhold{padding:16px}
+ .linje>span{width:100%}
+ th,td{padding-inline:4px}
 }
-@media(max-width:900px){
-  .topp{flex-wrap:wrap;gap:10px;padding-top:16px}
-  nav{order:3;width:100%;height:49px;gap:32px}
-  .arbeid{display:flex;flex-direction:column;gap:16px}
-  aside{display:contents}
-  .design{padding:15px 20px;display:flex;align-items:center;gap:15px}
-  .design h2{font-size:.95rem;padding:0}
-  .typer{display:none}
-  #type{display:block!important;flex:1;margin-top:0}
-  .trygt{order:2;margin:0}
-  aside .tekstknapp{order:3;align-self:flex-start;margin:0}
-  .intro{margin-block:26px 20px}
-  .felt{grid-template-columns:1fr 1fr;gap:14px;padding:20px;margin-bottom:16px}
-  .felt label:first-child{grid-column:1/-1}
-  .svar{padding-left:77px;padding-top:0}
-  .notat{grid-template-columns:2fr 3fr}
-}
-@media(max-width:660px){
-  .bredde{width:calc(100% - 32px)}
-  .merke{font-size:1.04rem;gap:7px}
-  .merke svg{width:30px;height:30px}
-  .ekstra{display:none}
-  .topp{gap:6px}
-  .knapper{gap:7px}
-  .knapper button{padding:8px 11px;font-size:.875rem;min-height:40px}
-  nav{height:46px;gap:26px}
-  nav a{font-size:.9rem}
-  .intro{flex-wrap:wrap;gap:14px;margin-block:22px 16px}
-  .intro p{font-size:1rem}
-  .intro .knapp{font-size:.87rem;min-height:38px;padding:8px 12px}
-  .felt,.rutenett,.notat{grid-template-columns:minmax(0,1fr);gap:12px}
-  .kort{border-radius:13px}
-  .felt,.design{padding:16px}
-  .design{display:block}
-  #type{margin-top:8px}
-  input,select,textarea{font-size:1rem;padding:10px;margin-top:5px}
-  .listehode{padding:18px 16px}
-  .listehode h2{font-size:1.25rem}
-  .mellom{flex-wrap:wrap}
-  progress{margin-block:12px}
-  .punkt[open] summary,summary{padding:16px;gap:10px;flex-wrap:wrap}
-  .punkt[open] summary{padding-bottom:8px}
-  .sporsmal{flex:1;min-width:calc(100% - 70px);font-size:1rem}
-  .nr{height:30px;width:30px;font-size:.8rem}
-  .merkelapp{order:5;margin-left:40px}
-  .svar{padding:0 16px 15px}
-  .valg{margin-block:14px;gap:7px}
-  .valg button,.velger button{font-size:.865rem;padding:9px 10px;min-height:42px}
-  .listefot{padding:16px;flex-wrap:wrap}
-  .listefot a{font-size:.88rem}
-  .listefot .fylt{padding-inline:10px}
-  footer{flex-wrap:wrap;gap:16px}
-  footer span{width:100%}
-}
-@media(max-width:465px){
-  .topp .knapper .ikon{display:none}
-  .topp .knapper button{padding-inline:9px}
-  .topp{gap:4px}
-  .velger button .ikon,.listefot .ikon{display:none}
-}
-@media(max-width:365px){
-  .merke svg{width:24px;height:24px}.merke{font-size:.94rem}
-  .topp .knapper button{padding-inline:6px;font-size:.8rem}
+@media screen and (max-width:565px){
+ .tabell{border:none;border-radius:0;margin-block:20px;background:none}
+ table,.post table,tbody,tr,th,td{display:block;width:100%;font-size:.94rem}
+ thead{position:absolute;width:80%;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr,tbody tr:nth-child(2n){border:1px solid var(--linje);border-radius:10px;overflow:hidden;background:white}
+ tr+tr{margin-top:12px}
+ th,td{padding:9px 12px}
+ th{background:#e2eee8}
+ td{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--linje);text-align:right}
+ .liten{display:inline;text-align:left;color:var(--dempet);font-weight:500}
 }
 @media print{
-  :root{background:white;color:#111;font-size:11pt}
-  header,footer,.intro .knapper,.intro a,.veiledning,#melding,#fjern,.hopp{display:none!important}
-  .bredde{width:100%}
-  .intro{margin-top:0}
-  .kort{border:none;padding:0;box-shadow:none}
-  #utskrift .rutenett{grid-template-columns:1fr 1fr}
+ :root{background:white}
+ header,footer,.tilbake,.kunst,.pil,.hopp{display:none}
+ .hode,.kortliste{display:block}
+ .ramme{width:100%}
+ .kort,.tabell,tr,.kilder{break-inside:avoid}
+ .kort{margin-bottom:20px}
+ .kortinnhold{padding:12px}
+ .kilder a:after{content:" (" attr(href) ")";font-size:.8em}
 }
-
-</style>
-</head>
-<body>
-<a class="hopp" href="#hoved">Gå til innhold</a>
-<header>
-<div class="bredde topp">
-<a class="merke" href="#vurdering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1746ad"/><path d="M10 30V10h17M10 19h10" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 26 4 4 10-12" stroke="#79e3d5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Forskningskontroll</a>
-<nav aria-label="Hovedmeny">
-<a href="#vurdering" aria-current="page">Vurdering</a>
-<a href="#verktoy">Verktøy</a>
-<a href="#grunnlag">Metode</a>
-</nav>
-<div class="knapper">
-<button type="button" id="apne"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11z M3 11h18"/></svg>Åpne<span class="ekstra"> fil</span></button>
-<input type="file" id="hent" accept=".json,application/json" hidden>
-<button class="fylt" id="lagre"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5"/></svg>Lagre<span class="ekstra"> fil</span></button>
-</div>
-</div>
-</header>
-<main id="hoved" tabindex="-1" class="bredde">
-<noscript>Slå på JavaScript for å bruke de lokale verktøyene. Du kan også lese <a href="arkiv.html">eksempelarkivet</a>.</noscript>
-<p role="status" id="melding"></p>
-<section id="vurdering">
-<div class="intro">
-<div><h1>Vurder en studie</h1>
-<p>Velg studiedesign og noter hva du finner i kildene.</p></div>
-<a class="knapp" href="#rapport"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6m-6 4h6"/></svg>Vis rapport<svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-</div>
-<div class="kort felt">
-<label>Studietittel<input id="tittel" maxlength="600" autocomplete="off" placeholder="Skriv inn tittelen på studien"></label>
-<label>Kilde eller DOI<input id="kilde" maxlength="1200" autocomplete="off" placeholder="Lenke, DOI eller referanse" spellcheck="false"></label>
-<label>Versjon eller dato<input id="versjon" maxlength="200" autocomplete="off" placeholder="Ved sammenligning"></label>
-</div>
-<div class="arbeid">
-<aside>
-<div class="kort design">
-<h2 id="designnavn">Studiedesign</h2>
-<div class="typer" role="group" aria-labelledby="designnavn" id="typer"></div>
-<select id="type" aria-labelledby="designnavn"></select>
-</div>
-<div class="trygt"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"/></svg><div><strong>Lokalt i nettleseren</strong><p>Lagre en fil før du lukker siden. Ingen notater lastes opp.</p></div></div>
-<button id="ny" class="tekstknapp"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ny vurdering</button>
-</aside>
-<div>
-<section class="kort liste" aria-labelledby="listetittel">
-<div class="listehode">
-<div class="mellom"><h2 id="listetittel">Sjekkliste</h2><span id="framdrift" aria-live="polite"></span></div>
-<progress id="progresjon" aria-label="Besvarte spørsmål" value="0" max="1"></progress>
-<p id="forklaring"></p>
-</div>
-<div id="punkter"></div>
-<div class="listefot"><a href="#grunnlag"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Se metode og kilder</a><a class="knapp fylt" href="#rapport">Vis rapport<svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-</section>
-</div>
-</div>
-</section>
-<section id="rapport" hidden>
-<div class="intro">
-<div><a href="#vurdering">← Tilbake til vurderingen</a><h1>Vurderingsrapport</h1></div>
-<div class="knapper"><button id="sammenlign"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7v16H3z M14 4h7v16h-7z M6 9h1m10 0h1m-12 4h1m10 0h1"/></svg>Sammenlign</button>
-<input type="file" id="annen" accept=".json,application/json" hidden>
-<button class="fylt" id="skriv"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3m-12-3h12v7H6z M17 11h1"/></svg>Skriv ut / PDF</button></div>
-</div>
-<p class="veiledning">To lesere kan lagre hver sin fil uavhengig av hverandre. Velg «Sammenlign» for å åpne den andre filen. Kilde, versjon, tittel og studiedesign må stemme overens.</p>
-<button class="tekstknapp" id="fjern" hidden>Fjern den andre vurderingen</button>
-<div id="utskrift" class="kort innhold"></div>
-</section>
-<section id="verktoy" hidden>
-<div class="intro"><div><h1>Verktøy</h1><p>Arbeid med egne tall eller tekster. Bare vurderingen blir med i filen du lagrer.</p></div></div>
-<div class="velger" role="group" aria-label="Velg verktøy">
-<button aria-pressed="true" id="regn"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h14v20H5z M8 6h8 M9 10h.1m3 0h.1m3 0h.1 M9 14h.1m3 0h.1m3 0h.1 M9 18h.1m3 0h.1m3 0h.1"/></svg>P-verdi</button>
-<button aria-pressed="false" id="tekst"><svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7v16H3z M14 4h7v16h-7z M6 9h1m10 0h1m-12 4h1m10 0h1"/></svg>Tekstsammenligning</button>
-</div>
-<section class="kort innhold" id="tallfelt">
-<h2>Etterregn en p-verdi</h2>
-<p>Bruk samme antall desimaler som i studien, også nuller på slutten. Du kan bruke komma eller punktum. F og χ² støttes bare for høyresidige tester.</p>
-<form id="pform" autocomplete="off">
-<div class="rutenett">
-<label>Test<select id="test"><option value="t">t-test</option><option value="f">F-test</option><option value="chi">Kjikvadrattest (χ²)</option></select></label>
-<label>Retning<select id="hale"><option value="">Velg retning</option><option value="tosidig">Tosidig</option><option value="høyre">Ensidig mot høyre</option><option value="venstre">Ensidig mot venstre</option></select></label>
-<label>Teststørrelse<input id="tall" placeholder="f.eks. 2,10" required maxlength="13"></label>
-<label><span id="dfnavn">Frihetsgrader</span><input id="df" inputmode="numeric" required placeholder="Heltall fra 1 til 10 000" maxlength="5"></label>
-<label id="nevner" hidden>Frihetsgrader i nevner<input id="df2" inputmode="numeric" maxlength="5" disabled></label>
-<label>Rapportert p-verdi<input id="oppgitt" placeholder="f.eks. 0,043 eller &lt;0,05" required maxlength="15"></label>
-<label>Justering<select id="justering"><option value="ukjent">Ukjent</option><option value="ingen">Ingen justering</option><option value="justert">Justert</option></select></label>
-</div>
-<button class="fylt">Etterregn</button>
-</form>
-<div class="resultat" id="psvar" role="status"></div>
-<p>Kun vanlige, sentrale fordelinger med heltallige frihetsgrader. Sjekk retning, korreksjoner og forutsetninger i originalen. <a href="#grunnlag">Les om usikkerhet</a>.</p>
-</section>
-<section class="kort innhold" id="tekstfelt" hidden>
-<h2>Sammenlign to tekster</h2>
-<p>Lim inn to tekster eller velg tekstfiler i UTF-8. Verktøyet viser den lengste felles ordrekken fra og med 12 ord. Sjekk sitater, standardfraser og kildehenvisninger i sammenheng.</p>
-<div class="rutenett">
-<label>Tekst A<textarea id="a" rows="8" placeholder="Lim inn første tekst" spellcheck="false"></textarea><input id="fila" aria-label="Åpne tekst A som fil" type="file" accept=".txt,text/plain"></label>
-<label>Tekst B<textarea id="b" rows="8" placeholder="Lim inn andre tekst" spellcheck="false"></textarea><input id="filb" aria-label="Åpne tekst B som fil" type="file" accept=".txt,text/plain"></label>
-</div>
-<div class="knapper"><button id="finn" class="fylt">Sammenlign tekster</button><button id="tom">Tøm begge</button></div>
-<div class="resultat" id="tsvar" role="status"></div>
-<p>Inntil 50 000 ord og én million tegn per tekst. Tegnsetting og forskjell på store og små bokstaver utelates. Verktøyet kan overse omskrivinger og oversettelser. <a href="#grunnlag">Slik tolker du treff</a>.</p>
-</section>
-</section>
-<section id="grunnlag" hidden>
-<div class="intro"><div><h1>Metode og kilder</h1><p>Et utgangspunkt for kritisk lesing på tvers av fagområder.</p></div>
-<a class="knapp" href="#vurdering">Til vurderingen<svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-<article class="kort innhold">
-<h2>Hva kan du dokumentere?</h2>
-<p>Beskriv både det som støtter og det som svekker en tolkning. Skill mellom hva kilden sier, hva du kan gjenta selv og hva som fortsatt er uavklart. Noter for eksempel et sidetall, en tabell eller en versjon av et datasett.</p>
-<p>«Dokumentert» betyr at du har funnet grunnlag for et svar, også når svaret er nei. Bruk «Uavklart» ved mangelfulle opplysninger og «Ikke relevant» når spørsmålet faller utenfor studien. Antallet besvarte spørsmål viser fremdrift. Et avvik kan ha flere forklaringer og fastslår verken hensikt eller forskningsjuks.</p>
-<h2>Velg spørsmål som passer</h2>
-<p>Alle får de samme grunnspørsmålene. Valg av design legger til spørsmål. Ved blandede metoder kan du bytte design underveis. Lagrede filer tar med notater for alle design. Rapporten viser bare det valgte designet og grunnspørsmålene.</p>
-<p>Spørsmålene er redaksjonelle hjelpemidler. De erstatter ingen fagstandard eller fullstendig fagfellevurdering. Åpne en del for å se hvilke kilder den bygger på.</p>
-<div id="referanser"></div>
-<h2>Regning og tekstlikhet</h2>
-<p>Etterregningen tar høyde for avrunding i både teststørrelse og oppgitt p-verdi. Intervaller som berører hverandre regnes som forenlige. For &lt; bruker vi den oppgitte grensen. Vi avstår ved ukjent eller justert test. Se <a href="https://doi.org/10.1371/journal.pone.0026828" target="_blank" rel="noopener">Wicherts mfl. om rapporteringsfeil</a>.</p>
-<p>I en lokal regneprøve med tall fra <a href="https://www.itl.nist.gov/div898/strd/lls/lls.shtml" target="_blank" rel="noopener">NISTs regresjonssett</a> og <a href="https://www.itl.nist.gov/div898/strd/anova/anova.html" target="_blank" rel="noopener">variansanalyser</a> gikk antall falske varsler fra 10 til 0 på 56 grunnrader da vi tillot avrunding av teststørrelsen. Ved en konstruert endring i p på 0,001 falt antallet oppdagede endringer fra 54 til 35 av 56. Begge regler fant alle 56 endringer på 0,020. Bare 39 kombinasjoner av inndata var unike. Resultatene gjelder etterregning av t og F på disse tallene.</p>
-<p>Tekstverktøyet søker i de to tekstene du velger. Grensen på 12 ord er en praktisk visningsgrense. Ordlikhet kan skyldes lovlig gjenbruk og en kort eller omskrevet passasje kan overses. <a href="https://doi.org/10.1186/s41239-020-00192-4" target="_blank" rel="noopener">Foltýnek mfl.</a> beskriver lignende tolkningsproblemer i andre verktøy.</p>
-<h2>Hva lagres?</h2>
-<p>Siden utfører reglene i nettleseren uten modellkall. En lagret JSON-fil inneholder studiefeltene, svarene og notatene i lesbar tekst. Ekstra sammenligningsfiler og inndata til verktøyene blir utenfor. Ta vare på filene lokalt og vurder innholdet før du deler dem. Eksterne lenker åpner nettstedene til kildene.</p>
-</article>
-</section>
-</main>
-<footer class="bredde"><span>Forskningskontroll</span><a href="arkiv.html" target="_blank" rel="noopener">Eksempelarkiv<svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H4v15h15v-4M13 4h7v7M20 4 10 14"/></svg></a><a href="https://github.com/SamuelGimse/forskningskontroll" target="_blank" rel="noopener">GitHub<svg class="ikon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H4v15h15v-4M13 4h7v7M20 4 10 14"/></svg></a></footer>
-<script>
-'use strict'
-const deler = [{"id":"generell","navn":"Alle studier","kort":"Start med forskningsspørsmålet, grunnlaget og hva studien gir dekning for.","punkter":[{"felt":"Spørsmål","spørsmål":"Hva prøver forskerne å finne ut?","hjelp":"Finn spørsmålet i originalteksten og noter hva forskerne har avgrenset det til."},{"felt":"Grunnlag","spørsmål":"Hva bygger studien på?","hjelp":"Finn dataene, kildene eller premissene. Noter hvilken utgave du leser og eventuelle rettelser."},{"felt":"Metode","spørsmål":"Hvordan går forskerne fra spørsmål til svar?","hjelp":"Følg ett konkret eksempel gjennom metoden. Vurder hva fremgangsmåten kan belyse."},{"felt":"Resultat","spørsmål":"Hva støtter hovedkonklusjonen?","hjelp":"Finn observasjonen, analysen eller argumentet som bærer konklusjonen. Noter hvor du fant det."},{"felt":"Usikkerhet","spørsmål":"Hvilke andre forklaringer eller tolkninger er mulige?","hjelp":"Se etter moteksempler og begrensninger. Vurder hvor langt resultatet kan overføres."},{"felt":"Åpenhet","spørsmål":"Hva kan andre undersøke på egen hånd?","hjelp":"Se etter kilder, dokumentasjon og begrunnelser for begrenset tilgang. Personvern kan hindre deling."},{"felt":"Roller","spørsmål":"Hvilke roller og interesser kan ha betydning?","hjelp":"Se etter hvem som finansierte arbeidet og hvem som styrte metode, tolkning og publisering."}],"kilder":[{"navn":"Generelle forskningsetiske retningslinjer","url":"https://www.forskningsetikk.no/retningslinjer/generelle/"}]},{"id":"eksperiment","navn":"Kvantitativt eksperiment","kort":"For forsøk der forskerne varierer betingelser og måler et utfall.","punkter":[{"felt":"Sammenligning","spørsmål":"Hva varierte forskerne, og hva sammenlignet de med?","hjelp":"Finn forskjellene mellom betingelsene og hva som skulle holdes likt."},{"felt":"Fordeling","spørsmål":"Hvordan ble enhetene fordelt på betingelsene?","hjelp":"Ved tilfeldig fordeling, se hvordan trekningen foregikk. Ved gjentatte målinger, sjekk rekkefølgen."},{"felt":"Målinger","spørsmål":"Hva var planlagt målt, og hva ble rapportert?","hjelp":"Sammenlign med forsøksplanen hvis den finnes. Se etter begrunnede endringer i utfall eller tidspunkt."},{"felt":"Analyse","spørsmål":"Hvor mange uavhengige enheter inngikk i analysen?","hjelp":"Skill mellom nye enheter og flere målinger av samme enhet. Undersøk frafall og utelatelser."},{"felt":"Størrelse","spørsmål":"Hvor stor er forskjellen, og hvor presist er den beregnet?","hjelp":"Les resultatet i måleenhetene som ble brukt. Se etter usikkerhetsintervaller og praktisk betydning."}],"kilder":[{"navn":"NIST om forsøksplanlegging","url":"https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"},{"navn":"CONSORT 2025 for randomiserte forsøk","url":"https://equator-network.org/reporting-guidelines/consort/consort-checklist.html"}]},{"id":"observasjon","navn":"Observasjonsstudie","kort":"For studier av mønstre og sammenhenger uten at forskerne fordeler tiltak.","punkter":[{"felt":"Utvalg","spørsmål":"Hvem eller hva kom med i studien?","hjelp":"Sammenlign utvalget med gruppen eller miljøet konklusjonen gjelder. Se etter systematisk frafall."},{"felt":"Målinger","spørsmål":"Hvordan ble opplysningene registrert?","hjelp":"Vurder om målemetoder, dekning eller manglende verdier varierer mellom grupper eller over tid."},{"felt":"Tid","spørsmål":"Hva vet vi om rekkefølgen på hendelsene?","hjelp":"Sjekk når hver variabel ble målt. Samtidige målinger kan gjøre årsaksretningen uklar."},{"felt":"Andre faktorer","spørsmål":"Hva annet kan forklare en observert sammenheng?","hjelp":"Se etter forhold som kan påvirke begge variablene og hvorfor forskerne tok hensyn til dem."},{"felt":"Tolkning","spørsmål":"Hvor langt rekker en eventuell påstand om årsak?","hjelp":"Finn antakelsene bak årsakstolkningen. Vurder om resultatet kan skyldes utvalg eller målefeil."}],"kilder":[{"navn":"STROBE for observasjonsstudier i epidemiologi","url":"https://www.strobe-statement.org/checklists/"}]},{"id":"kvalitativ","navn":"Kvalitativ studie","kort":"For tolkning av erfaringer, praksiser, samtaler, tekster eller annet materiale.","punkter":[{"felt":"Utvalg","spørsmål":"Hvorfor ble disse deltakerne, situasjonene eller tekstene valgt?","hjelp":"Se hvordan valget henger sammen med spørsmålet og hvilke perspektiver som kan mangle."},{"felt":"Kontekst","spørsmål":"Hvordan ble materialet til?","hjelp":"Finn tid, sted og omstendigheter ved innsamlingen. Vurder hva rammene kan ha betydd."},{"felt":"Forskerrolle","spørsmål":"Hvordan kan forskernes ståsted ha påvirket arbeidet?","hjelp":"Se etter refleksjon om forforståelse, relasjoner og valg i analysen."},{"felt":"Fortolkning","spørsmål":"Hvordan underbygger materialet tolkningen?","hjelp":"Følg veien fra et utdrag eller en beskrevet situasjon til et tema eller en tolkning. Ta hensyn til konfidensialitet."},{"felt":"Variasjon","spørsmål":"Hvor er det rom for andre lesninger?","hjelp":"Se etter variasjon, avvikende erfaringer og hvilke sammenhenger tolkningen kan belyse."}],"kilder":[{"navn":"SRQR om kvalitativ forskning","url":"https://equator-network.org/reporting-guidelines/srqr/"},{"navn":"NESH om samfunnsvitenskap og humaniora","url":"https://www.forskningsetikk.no/retningslinjer/hum-sam/forskningsetiske-retningslinjer-for-samfunnsvitenskap-og-humaniora/"}]},{"id":"oversikt","navn":"Systematisk oversikt","kort":"For systematiske sammenstillinger av studier, med eller uten metaanalyse.","punkter":[{"felt":"Avgrensning","spørsmål":"Hvilke studier kunne tas med?","hjelp":"Finn kriteriene og sammenlign dem med en eventuell protokoll. Se etter forklaringer på endringer."},{"felt":"Søk","spørsmål":"Hvor, når og hvordan søkte forskerne?","hjelp":"Se etter søkestrenger, siste søkedato og grenser for språk, år eller publikasjonsform."},{"felt":"Utvalg","spørsmål":"Hvordan gikk forskerne fra søketreff til inkluderte studier?","hjelp":"Følg utvalget og begrunnelsene for eksklusjon. Sjekk om flere artikler beskriver samme studie."},{"felt":"Skjevheter","spørsmål":"Hva kan ha påvirket kunnskapsgrunnlaget?","hjelp":"Se både på svakheter i studiene og muligheten for at enkelte resultater aldri ble publisert."},{"felt":"Sammenstilling","spørsmål":"Hvordan ble resultatene sett i sammenheng?","hjelp":"Undersøk om studiene besvarer sammenlignbare spørsmål og hvordan sprik og usikkerhet er håndtert."}],"kilder":[{"navn":"PRISMA 2020 for systematiske oversikter","url":"https://www.prisma-statement.org/prisma-2020-checklist"},{"navn":"Cochrane om søk og utvalg av studier","url":"https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04"}]},{"id":"modell","navn":"Modell eller simulering","kort":"For beregninger, simuleringer og modeller som beskriver eller forutsier et fenomen.","punkter":[{"felt":"Formål","spørsmål":"Hva skal modellen brukes til?","hjelp":"Finn hvilke situasjoner, tidsspenn og verdier modellen er laget for."},{"felt":"Forutsetninger","spørsmål":"Hvilke antakelser og inndata styrer resultatet?","hjelp":"Spor sentrale parametere til kildene og finn hva modellen forenkler eller utelater."},{"felt":"Beregning","spørsmål":"Hvordan er det kontrollert at modellen regner som beskrevet?","hjelp":"Se etter modellversjon og tester mot kjente løsninger, enkle eksempler eller grenseverdier."},{"felt":"Validering","spørsmål":"Hvordan er modellen prøvd mot det den skal beskrive?","hjelp":"Når data brukes, skill mellom data til tilpasning og uavhengige data til utprøving."},{"felt":"Følsomhet","spørsmål":"Hvor mye endres resultatet når forutsetningene endres?","hjelp":"Se etter alternative scenarier og hvilke usikkerheter som har størst betydning for konklusjonen."}],"kilder":[{"navn":"NASA-STD-7009B om modeller og simuleringer","url":"https://standards.nasa.gov/standard/nasa/nasa-std-7009"}]},{"id":"teori","navn":"Teoretisk eller fortolkende arbeid","kort":"For begrepsanalyse, bevis, argumentasjon og fortolkning av kilder.","punkter":[{"felt":"Begreper","spørsmål":"Hva betyr de sentrale begrepene her?","hjelp":"Finn definisjonene og se om betydningen endres underveis."},{"felt":"Premisser","spørsmål":"Hvilke forutsetninger bygger argumentet på?","hjelp":"Skill mellom antakelser, kilder og tidligere resultater. Les sentrale sitater i sammenheng."},{"felt":"Resonnement","spørsmål":"Hvordan leder premissene frem til konklusjonen?","hjelp":"Gå gjennom ett avgjørende trinn i argumentet eller beviset. Se etter forutsetninger som ligger underforstått."},{"felt":"Innvendinger","spørsmål":"Hva er den sterkeste innvendingen mot argumentet?","hjelp":"Prøv et moteksempel eller en alternativ lesning. Vurder hvordan innvendingen påvirker konklusjonen."},{"felt":"Rekkevidde","spørsmål":"Under hvilke vilkår gjelder konklusjonen?","hjelp":"Se hva som skjer hvis et premiss endres eller tolkningen brukes i en annen sammenheng."}],"kilder":[{"navn":"NESH om samfunnsvitenskap og humaniora","url":"https://www.forskningsetikk.no/retningslinjer/hum-sam/forskningsetiske-retningslinjer-for-samfunnsvitenskap-og-humaniora/"},{"navn":"Harvard College Writing Center om motargumenter","url":"https://writingcenter.fas.harvard.edu/counterargument"}]}]
-
-const versjon = "b5a9de0bb500fec8"
-
-const figurer = {"mappe":"M3 19V5h7l2 3h9v11z M3 11h18","lagre":"M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5","rapport":"M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6m-6 4h6","pil":"M4 12h16m-6-6 6 6-6 6","las":"M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3","ny":"M12 5v14M5 12h14","ekstern":"M8 5H4v15h15v-4M13 4h7v7M20 4 10 14","bok":"M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14","par":"M3 4h7v16H3z M14 4h7v16h-7z M6 9h1m10 0h1m-12 4h1m10 0h1","skriv":"M6 8V3h12v5M6 17H3V8h18v9h-3m-12-3h12v7H6z M17 11h1","regn":"M5 2h14v20H5z M8 6h8 M9 10h.1m3 0h.1m3 0h.1 M9 14h.1m3 0h.1m3 0h.1 M9 18h.1m3 0h.1m3 0h.1","generell":"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z","eksperiment":"M9 3h6 M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3 M8 14h8","observasjon":"M2 12Q12-4 22 12 12 28 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0","kvalitativ":"M3 4h18v13H10l-6 4v-4H3z M7 9h10m-10 4h6","oversikt":"M2 8l10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5","modell":"M3 3v18h18 M6 15l4-6 5 4 6-9 M16 4h5v5","teori":"M5 14a9 9 0 1 1 7 7H4l2-5z M9 10h6m-6 4h4","ned":"M6 9l6 6 6-6","ja":"M4 12l5 5L20 6","tvil":"M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18 M12 7v6m0 4v-.5","nei":"M5 12h14","sirkel":"M12 20a8 8 0 1 0 0-16 8 8 0 1 0 0 16"}
-
-function assert(ok,melding){if(!ok) throw Error(melding)}
-
-function logGamma(x) {
-  let rest=0
-  while(x<16) rest-=Math.log(x++)
-  const z=1/(x*x)
-  return rest+(x-.5)*Math.log(x)-x+Math.log(2*Math.PI)/2+
-    (1/12+z*(-1/360+z*(1/1260+z*(-1/1680+z/1188))))/x
-}
-
-// DLMF 8.17.22–23 og 8.9.2, kjedebrøker av formen 1/(1+d1/(1+...)).
-// Oppdater begge ledd i et par før stoppprøven med Lentz' metode.
-function kjedebrøk(ledd) {
-  const vern=x=>Math.abs(x)<1e-280 ? (x<0?-1:1)*1e-280 : x
-  let c=1, d=0, verdi=1
-  for(let m=1;m<=10000;m++) {
-    let endring=1
-    for(const teller of ledd(m)) {
-      c=vern(1+teller/c)
-      d=1/vern(1+teller*d)
-      endring*=c*d
-    }
-    verdi*=endring
-    if(Math.abs(endring-1)<3e-15) return 1/verdi
-  }
-  throw Error('Kjedebrøk konvergerte ikke')
-}
-
-// Send inn begge brøkdeler eksplisitt for å unngå tap av små haler ved 1-x.
-function beta(a,b,x,y) {
-  if(x===0) return 0
-  if(y===0) return 1
-  const bytt=x>(a+1)/(a+b+2)
-  if(bytt) [a,b,x,y]=[b,a,y,x]
-  const prefaktor=Math.exp(a*Math.log(x)+b*Math.log(y)+logGamma(a+b)-logGamma(a)-logGamma(b))/a
-  const verdi=prefaktor*kjedebrøk(m=>[
-    -(a+m-1)*(a+b+m-1)*x/((a+2*m-2)*(a+2*m-1)),
-    m*(b-m)*x/((a+2*m-1)*(a+2*m))
-  ])
-  return bytt?1-verdi:verdi
-}
-
-function gammaHale(a,x) {
-  if(x===0) return 1
-  const prefaktor=Math.exp(a*Math.log(x)-x-logGamma(a))
-  if(x>=a+1) return prefaktor/x*kjedebrøk(m=>[(m-a)/x,m/x])
-  // Nedre ufullstendig gamma i potensrekke, DLMF 8.7.
-  let ledd=1/a, sum=ledd
-  for(let k=1;k<=10000;k++) {
-    ledd*=x/(a+k)
-    sum+=ledd
-    if(ledd<sum*1e-15) return 1-prefaktor*sum
-  }
-  throw Error('Gammarekke konvergerte ikke')
-}
-
-// Frihetsgrader i naturlig rekkefølge. For t kreves eksplisitt retning.
-function pVerdi(test,x,df,hale) {
-  assert(['t','f','chi'].includes(test),'Ukjent testfamilie')
-  assert(Number.isFinite(x)&&Math.abs(x)<=10001&&(test==='t'||x>=0),'Ugyldig teststørrelse')
-  assert(Array.isArray(df)&&df.length===(test==='f'?2:1),'Feil antall frihetsgrader')
-  for(const v of df) assert(Number.isInteger(v)&&v>=1&&v<=10000,'Ugyldig frihetsgrad')
-  assert(test==='t'?['tosidig','høyre','venstre'].includes(hale):hale===undefined,'Ugyldig hale')
-  let p
-  if(test==='chi') p=gammaHale(df[0]/2,x/2)
-  else {
-    const [u,v]=test==='t'?[1,df[0]]:df
-    const q=test==='t'?x*x:u*x
-    p=beta(v/2,u/2,v/(v+q),q/(v+q))
-    if(test==='t'&&hale!=='tosidig') p=(x>=0)===(hale==='høyre')?p/2:1-p/2
-  }
-  assert(Number.isFinite(p)&&p>=0&&p<=1,'Ugyldig beregnet p-verdi')
-  return p
-}
-
-function halvEnhet(tekst) {
-  assert(typeof tekst==='string'&&/^-?(?:\d{1,5}(?:\.\d{1,6})?|\.\d{1,6})$/.test(tekst),'Forventet desimaltekst')
-  return .5*10**(-(tekst.split('.')[1]?.length??0))
-}
-
-// Før og etter tillater begge avrunding av likhet i oppgitt p. Bare etter
-// tillater avrunding av selve teststørrelsen. Berøring godtas konservativt.
-function sjekkP(rad) {
-  if(Object.hasOwn(rad,'justering')&&rad.justering!=='ingen') {
-    return {før:null,etter:null,grunn:'Justert eller ukjent test. Kontroller originalmetoden.'}
-  }
-  const {test,tall,df,hale,oppgitt}=rad
-  const margin=halvEnhet(tall), x=Number(tall)
-  assert(Math.abs(x)<=10000,'Utenfor pilotområde')
-  const beregnet=pVerdi(test,x,df,hale)
-  const lav=test==='t'?x-margin:Math.max(0,x-margin)
-  const høy=x+margin
-  const p=[lav,høy].map(v=>pVerdi(test,v,df,hale))
-  if(test==='t'&&hale==='tosidig'&&lav<=0&&høy>=0) p.push(1)
-  const intervall=[Math.min(...p,beregnet),Math.max(...p,beregnet)]
-  assert(typeof oppgitt==='string'&&/^(?:<|=)?[.\d]+$/.test(oppgitt),'Forventet p eller <p')
-  const tekst=oppgitt.replace(/^[<=]/,''), halvt=halvEnhet(tekst), verdi=Number(tekst)
-  const mindre=oppgitt.startsWith('<')
-  assert(verdi>=0&&verdi<=1&&(!mindre||verdi>0),'Ugyldig oppgitt p')
-  if(!mindre&&!tekst.includes('.')) {
-    return {beregnet,intervall,før:null,etter:null,grunn:'p uten desimalpresisjon'}
-  }
-  const rapportert=mindre?[0,verdi]:[Math.max(0,verdi-halvt),Math.min(1,verdi+halvt)]
-  const avvik=(a,b)=>a>rapportert[1]+1e-10||b<rapportert[0]-1e-10
-  return {beregnet,intervall,rapportert,før:avvik(beregnet,beregnet),etter:avvik(...intervall)}
-}
-
-
-
-// Indekser alle endelser i A med en suffiksautomat. En tilstand lagrer
-// én sluttposisjon slik at begge utdragene kan vises med original tegnsetting.
-function delOpp(s) {
-  if (typeof s !== 'string' || s.length > 1000000) throw Error('Velg inntil én million tegn per tekst.')
-  const ord = []
-  for (const m of s.matchAll(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)) {
-    if (ord.length >= 50000) throw Error('Velg inntil 50 000 ord per tekst.')
-    ord.push({verdi:m[0].normalize('NFC').toLowerCase(), fra:m.index, til:m.index+m[0].length})
-  }
-  if (!ord.length) throw Error('Legg inn ord i begge tekstene.')
-  return ord
-}
-
-function tekstTreff(a, b) {
-  const A=delOpp(a), B=delOpp(b)
-  const rot={vei:new Map(), lengde:0, kort:null}
-  let siste=rot
-  for (const [i,ord] of A.entries()) {
-    const v=ord.verdi
-    const ny={vei:new Map(), lengde:i+1, slutt:i, kort:rot}
-    let p=siste
-    while (p && !p.vei.has(v)) {
-      p.vei.set(v,ny)
-      p=p.kort
-    }
-    if (p) {
-      const q=p.vei.get(v)
-      if (p.lengde+1===q.lengde) ny.kort=q
-      else {
-        const kopi={...q, lengde:p.lengde+1, vei:new Map(q.vei)}
-        while (p && p.vei.get(v)===q) {
-          p.vei.set(v,kopi)
-          p=p.kort
-        }
-        q.kort=ny.kort=kopi
-      }
-    }
-    siste=ny
-  }
-  let p=rot, n=0, lengde=0, iA, iB
-  for (const [i,ord] of B.entries()) {
-    const v=ord.verdi
-    while (p!==rot && !p.vei.has(v)) {
-      p=p.kort
-      n=p.lengde
-    }
-    if (!p.vei.has(v)) continue
-    p=p.vei.get(v)
-    if (++n>lengde) {
-      lengde=n
-      iA=p.slutt
-      iB=i
-    }
-  }
-  const utdrag=(s,ord,i)=>{
-    const start=i-lengde+1
-    return {fra:start+1, til:i+1, tekst:s.slice(ord[start].fra,ord[i].til)}
-  }
-  return {ordA:A.length, ordB:B.length, lengde,
-    ...(lengde>=12 && {a:utdrag(a,A,iA), b:utdrag(b,B,iB)})}
-}
-
-
-const $=id=>document.getElementById(id)
-const finn=(s,rot=document)=>[...rot.querySelectorAll(s)]
-function lag(tag,klasse='',innhold=''){
-  const node=document.createElement(tag)
-  if(klasse)node.className=klasse
-  node.textContent=innhold
-  return node
-}
-function ikon(navn){
-  const ns='http://www.w3.org/2000/svg'
-  const node=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path')
-  node.setAttribute('viewBox','0 0 24 24')
-  node.setAttribute('aria-hidden','true')
-  node.classList.add('ikon')
-  path.setAttribute('d',figurer[navn])
-  node.append(path)
-  return node
-}
-function knapp(navn,klasse,handling){
-  const b=lag('button',klasse,navn)
-  b.type='button'
-  b.onclick=handling
-  return b
-}
-function melding(s){
-  $('melding').textContent=s
-  if(s)window.scrollTo(0,0)
-}
-const statuser=['Ubesvart','Dokumentert','Uavklart','Ikke relevant']
-const symbol=['sirkel','ja','tvil','nei']
-const felt={tittel:600,kilde:1200,versjon:200}
-const alle=deler.flatMap(d=>d.punkter.map((p,i)=>({...p,id:d.id+'-'+i,del:d.id})))
-const feltliste=Object.keys(felt)
-const ny=()=>({skjema:versjon,tittel:'',kilde:'',versjon:'',design:'generell',svar:{}})
-const blank=()=>({status:0,sted:'',notat:''})
-let fil=ny(), andre=null, endret=false
-const valgt=()=>deler.find(d=>d.id===fil.design)
-const aktive=()=>[...alle.filter(p=>p.del===fil.design),...alle.filter(p=>fil.design!=='generell' && p.del==='generell')]
-const les=(f,id)=>f.svar[id]||blank()
-function endring(){
-  endret=true
-  $('melding').textContent=''
-  andre=null
-}
-addEventListener('beforeunload',e=>{
-  if(endret){ e.preventDefault();e.returnValue=true }
-})
-function visFramdrift(){
-  const punkter=aktive()
-  const antall=punkter.filter(p=>les(fil,p.id).status).length
-  $('framdrift').textContent=antall+' av '+punkter.length+' besvart'
-  $('progresjon').max=punkter.length
-  $('progresjon').value=antall
-}
-function visPunkt(p,n){
-  const boks=lag('details','punkt')
-  const tittel=lag('summary')
-  const indeks=lag('span','nr',String(n+1).padStart(2,'0'))
-  const navn=lag('span','sporsmal',p.spørsmål)
-  const status=lag('span','merkelapp')
-  tittel.append(indeks,navn,status,ikon('ned'))
-  const kropp=lag('div','svar')
-  const hjelp=lag('p','hjelp',p.hjelp)
-  const valg=lag('div','valg')
-  valg.setAttribute('role','group')
-  valg.setAttribute('aria-label','Svar på «'+p.spørsmål+'»')
-  const svar=les(fil,p.id)
-  function registrer(){
-    fil.svar[p.id]=svar
-    endring()
-  }
-  function tegn(){
-    status.textContent=svar.status?statuser[svar.status]:(svar.sted||svar.notat?'Notat':'')
-    status.dataset.status=svar.status
-    boks.dataset.besvart=Boolean(svar.status)
-    finn('button',valg).forEach((b,i)=>b.setAttribute('aria-pressed',i+1===svar.status))
-    videre.textContent=n===aktive().length-1?'Vis rapport':'Neste spørsmål'
-    videre.append(ikon('pil'))
-  }
-  for(let i=1;i<statuser.length;i++){
-    const b=knapp(statuser[i],'',()=>{
-      svar.status=svar.status===i?0:i
-      registrer()
-      tegn()
-      visFramdrift()
-    })
-    b.prepend(ikon(symbol[i]))
-    valg.append(b)
-  }
-  const videre=knapp('','tekstknapp',()=>{
-    const neste=boks.nextElementSibling
-    if(!neste){location.hash='rapport';return}
-    neste.open=true
-    boks.open=false
-    neste.querySelector('summary').focus({preventScroll:true})
-    neste.scrollIntoView({block:'start'})
-  })
-  const notat=lag('div','notat')
-  for(const [key,etikett,hint] of [['sted','Kildested','Side, tabell eller avsnitt'],['notat','Notat','Hva fant du? Hva er usikkert?']]){
-    const label=lag('label','',etikett)
-    const input=lag(key==='sted'?'input':'textarea')
-    input.value=svar[key]
-    input.autocomplete='off'
-    input.maxLength=key==='sted'?500:5000
-    input.placeholder=hint
-    input.rows=2
-    input.oninput=()=>{
-      svar[key]=input.value
-      registrer()
-      tegn()
-    }
-    label.append(input)
-    notat.append(label)
-  }
-  kropp.append(hjelp,valg,notat,videre)
-  boks.append(tittel,kropp)
-  tegn()
-  return boks
-}
-function tegnListe(){
-  $('type').value=fil.design
-  finn('#typer button').forEach(b=>b.setAttribute('aria-pressed',b.value===fil.design))
-  $('forklaring').textContent=valgt().kort
-  const punkter=aktive()
-  $('punkter').replaceChildren(...punkter.map(visPunkt))
-  const start=punkter.findIndex(p=>p.del===fil.design && !les(fil,p.id).status)
-  const i=start===-1?0:start
-  $('punkter').children[i].open=true
-  visFramdrift()
-}
-function bytt(id){
-  if(fil.design===id)return
-  fil.design=id
-  endring()
-  tegnListe()
-}
-function start(f){
-  fil=f
-  andre=null
-  endret=false
-  $('pform').reset()
-  familie()
-  $('tom').click()
-  for(const k of feltliste)$(k).value=fil[k]
-  tegnListe()
-  location.hash='vurdering'
-  window.scrollTo(0,0)
-}
-for(const k of feltliste)$(k).oninput=()=>{
-  fil[k]=$(k).value
-  endring()
-}
-for(const d of deler){
-  const b=knapp(d.navn,'',()=>bytt(d.id))
-  b.value=d.id
-  b.prepend(ikon(d.id))
-  $('typer').append(b)
-  $('type').add(new Option(d.navn,d.id))
-  const info=lag('details')
-  info.append(lag('summary','',d.navn),lag('p','',d.kort))
-  for(const k of d.kilder){
-    const lenke=lag('a','',k.navn)
-    lenke.href=k.url
-    lenke.target='_blank'
-    lenke.rel='noopener'
-    lenke.append(ikon('ekstern'))
-    info.append(lenke)
-  }
-  $('referanser').append(info)
-}
-$('type').onchange=()=>bytt($('type').value)
-$('ny').onclick=()=>{
-  if(confirm('Tømme vurderingen og verktøyene for å begynne på en ny studie? Husk å lagre det du vil beholde.')){
-    start(ny())
-    melding('')
-    $('tittel').focus()
-  }
-}
-$('lagre').onclick=()=>{
-  const blob=new Blob([JSON.stringify(fil,null,2)],{type:'application/json'})
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(blob)
-  a.download='studievurdering-'+new Date().toISOString().slice(0,10)+'.json'
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-  endret=false
-  melding('Sjekk at JSON-filen er lagret før du lukker siden. Verktøydata og den andre leserens fil følger ikke med.')
-}
-function lesFil(json){
-  const f=JSON.parse(json)
-  const erObjekt=o=>o!==null && typeof o==='object' && !Array.isArray(o)
-  const tekst=(v,n)=>typeof v==='string' && v.length<=n
-  const gyldig=(ja)=>assert(ja,'Filen passer ikke til denne utgaven av sjekklisten.')
-  gyldig(erObjekt(f) && f.skjema===versjon && deler.some(d=>d.id===f.design) && erObjekt(f.svar))
-  const ut=ny()
-  ut.design=f.design
-  for(const k of feltliste){
-    gyldig(tekst(f[k],felt[k]) && !/[\r\n]/.test(f[k]))
-    ut[k]=f[k]
-  }
-  for(const [id,s] of Object.entries(f.svar)){
-    gyldig(alle.some(p=>p.id===id) && erObjekt(s) && Number.isInteger(s.status) && s.status>=0 && s.status<statuser.length)
-    gyldig(tekst(s.sted,500) && !/[\r\n]/.test(s.sted) && tekst(s.notat,5000))
-    ut.svar[id]={status:s.status,sted:s.sted,notat:s.notat}
-  }
-  return ut
-}
-function sammenhold(f,g){
-  assert(f.kilde.trim() && f.versjon.trim(),'Oppgi kilde og versjon eller dato i begge filer før du sammenligner.')
-  assert([...feltliste,'design'].every(k=>f[k].normalize('NFC').trim()===g[k].normalize('NFC').trim()),
-    'Ulik tittel, kilde, versjon eller studiedesign. Kontroller begge vurderingene.')
-}
-$('apne').onclick=()=>$('hent').click()
-$('sammenlign').onclick=()=>$('annen').click()
-$('fjern').onclick=()=>{andre=null;rapport();melding('')}
-for(const id of ['hent','annen'])$(id).onchange=async e=>{
-  const f=e.target.files[0]
-  e.target.value=''
-  if(!f)return
-  try{
-    assert(f.size<=1500000,'Filen er for stor. Velg en vurdering lagret fra denne siden.')
-    const data=lesFil(await f.text())
-    if(id==='annen'){
-      sammenhold(fil,data)
-      andre=data
-      rapport()
-      melding('Viser to vurderinger. Den andre er bare med i denne visningen og ved utskrift.')
-    }else if(!(endret || $('a').value || $('b').value || $('oppgitt').value || $('tall').value) || confirm('Åpne filen og erstatte skjemaet? Dette tømmer også verktøyene.')){
-      start(data)
-      melding('Vurderingen er åpnet.')
-    }
-  }catch(err){
-    if(id==='annen'){andre=null;rapport()}
-    melding(err instanceof SyntaxError?'Filen kunne ikke leses som JSON. Velg en lagret vurdering.':err.message)
-  }
-}
-function rapport(){
-  const ut=$('utskrift'), punkter=aktive()
-  const antall=punkter.filter(p=>les(fil,p.id).status).length
-  ut.replaceChildren(lag('h2','',fil.tittel.trim()||'Uten tittel'))
-  ut.append(lag('p','',[fil.kilde,fil.versjon,valgt().navn].filter(Boolean).join(' · ')))
-  ut.append(lag('p','',antall+' av '+punkter.length+' besvart i din vurdering. Antallet viser fremdrift, uavhengig av hva svarene er.'))
-  const andreDeler=deler.filter(d=>d.id!=='generell' && d.id!==fil.design &&
-    alle.some(p=>p.del===d.id && [fil,andre].filter(Boolean).some(f=>{
-      const s=les(f,p.id)
-      return s.status || s.sted || s.notat
-    })))
-  if(andreDeler.length)ut.append(lag('p','resultat','Rapporten utelater svar eller notater for '+andreDeler.map(d=>d.navn.toLowerCase()).join(', ')+'. Åpne den aktuelle filen og velg designet for å se dem. Endringer i skjemaet avslutter sammenligningen.'))
-  $('fjern').hidden=!andre
-  if(andre){
-    const begge=punkter.filter(p=>les(fil,p.id).status && les(andre,p.id).status)
-    const sprik=begge.filter(p=>les(fil,p.id).status!==les(andre,p.id).status)
-    ut.append(lag('strong','',begge.length+' besvart av begge. Ulik status på '+sprik.length+'. Samme status kan skjule ulike konklusjoner. Les begrunnelsene sammen.'))
-  }
-  for(const [n,p] of punkter.entries()){
-    const del=lag('section','rad')
-    del.append(lag('h3','',n+1+'. '+p.spørsmål))
-    const par=lag('div',andre?'rutenett':'')
-    for(const f of [fil,andre].filter(Boolean)){
-      const s=les(f,p.id), boks=lag('div')
-      boks.append(lag('strong','',(andre?(f===fil?'Din fil · ':'Andre fil · '):'')+statuser[s.status]))
-      if(s.sted)boks.append(lag('p','',s.sted))
-      if(s.notat)boks.append(lag('p','',s.notat))
-      par.append(boks)
-    }
-    del.append(par)
-    ut.append(del)
-  }
-  ut.append(lag('p','', 'Forskningskontroll · Skjema '+versjon+' · Faglig vurdering kreves.'))
-}
-$('skriv').onclick=()=>window.print()
-function naviger(){
-  const valg=['vurdering','rapport','verktoy','grunnlag']
-  const navn=location.hash.slice(1)
-  const aktiv=valg.includes(navn)?navn:'vurdering'
-  for(const id of valg)$(id).hidden=id!==aktiv
-  for(const a of finn('nav a')){
-    if(a.hash==='#'+(aktiv==='rapport'?'vurdering':aktiv))a.setAttribute('aria-current','page')
-    else a.removeAttribute('aria-current')
-  }
-  if(aktiv==='rapport')rapport()
-  document.title='Forskningskontroll · '+$(aktiv).querySelector('h1').textContent
-  if(navn!=='hoved')window.scrollTo(0,0)
-}
-addEventListener('hashchange',()=>{
-  melding('')
-  naviger()
-  $('hoved').focus({preventScroll:true})
-})
-document.querySelector('.hopp').onclick=e=>{
-  e.preventDefault()
-  $('hoved').focus()
-  $('hoved').scrollIntoView()
-}
-tegnListe()
-naviger()
-const anker=location.hash.slice(1)
-if(anker && !['vurdering','rapport','verktoy','grunnlag','hoved'].includes(anker) && /^[a-z0-9_-]{1,80}$/.test(anker)){
-  const tidligere=lag('a','','Se etter denne delen i det tidligere eksempelarkivet')
-  tidligere.href='arkiv.html#'+anker
-  $('melding').append(tidligere)
-}
-
-
-function visVerktoy(tekst){
-  $('regn').setAttribute('aria-pressed',!tekst)
-  $('tekst').setAttribute('aria-pressed',tekst)
-  $('tallfelt').hidden=tekst
-  $('tekstfelt').hidden=!tekst
-}
-$('regn').onclick=()=>visVerktoy(false)
-$('tekst').onclick=()=>visVerktoy(true)
-function familie(){
-  const test=$('test').value
-  $('nevner').hidden=$('df2').disabled=test!=='f'
-  $('df2').required=test==='f'
-  $('dfnavn').textContent=test==='f'?'Frihetsgrader i teller':'Frihetsgrader'
-  $('hale').value=''
-  $('psvar').replaceChildren()
-}
-$('test').onchange=familie
-$('pform').oninput=()=>$('psvar').replaceChildren()
-$('pform').onsubmit=e=>{
-  e.preventDefault()
-  const vis=$('psvar')
-  vis.replaceChildren()
-  try{
-    const test=$('test').value
-    const tall=id=>$(id).value.trim().replace(',','.').replace('−','-')
-    const helt=id=>{
-      assert(/^\d+$/.test(tall(id)),'Oppgi frihetsgrader som heltall.')
-      return Number(tall(id))
-    }
-    const df=test==='f'?[helt('df'),helt('df2')]:[helt('df')]
-    const justering=$('justering').value
-    const hale=test==='t'?$('hale').value:undefined
-    assert(justering==='ingen','Uavklart. Regelen forutsetter at testen er ujustert.')
-    assert($('hale').value,'Velg retningen som er angitt i studien.')
-    assert(test==='t'||$('hale').value==='høyre','Uavklart. For F og χ² støttes bare høyresidige tester.')
-    const resultat=sjekkP({test,df,hale,justering,tall:tall('tall'),oppgitt:tall('oppgitt').replace(/^([<=])\s+/,'$1')})
-    const visP=n=>n===0?'under beregningspresisjonen':String(Number(n.toPrecision(6))).replace('.',',')
-    const svar=resultat.etter===null?'Uavklart. Oppgi p med antall trykte desimaler.':
-      resultat.etter?'Tallene stemmer ikke overens innenfor avrunding. Undersøk originalen.':'Tallene er forenlige innenfor avrunding.'
-    vis.append(lag('strong','',svar),lag('p','','Beregnet p ≈ '+visP(resultat.beregnet)+'. Med avrunding av teststørrelsen ligger p fra '+resultat.intervall.map(visP).join(' til ')+'.'))
-  }catch(err){vis.textContent=err.message}
-}
-familie()
-
-const tilbakemelding=$('tsvar')
-for(const key of ['a','b']){
-  const leser=$('fil'+key)
-  $(key).oninput=()=>{leser.value='';tilbakemelding.replaceChildren()}
-  leser.onchange=async()=>{
-    const f=leser.files[0]
-    tilbakemelding.replaceChildren()
-    if(!f)return
-    $(key).value=''
-    try{
-      assert(f.size<=4000000,'Velg en mindre tekstfil.')
-      const inn=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
-      assert(!inn.includes('\0') && inn.length<=1000000,'Velg ren tekst på inntil én million tegn.')
-      if(leser.files[0]===f)$(key).value=inn
-    }catch(err){
-      leser.value=''
-      tilbakemelding.textContent=err instanceof TypeError?'Velg en tekstfil i UTF-8.':err.message
-    }
-  }
-}
-$('tom').onclick=()=>{
-  for(const key of ['a','b','fila','filb'])$(key).value=''
-  tilbakemelding.replaceChildren()
-}
-$('finn').onclick=()=>{
-  tilbakemelding.replaceChildren()
-  try{
-    const t=tekstTreff($('a').value,$('b').value)
-    tilbakemelding.append(lag('strong','',t.a?'Lengste felles ordrekke har '+t.lengde+' ord.':'Ingen felles rekke på minst 12 ord.'))
-    tilbakemelding.append(lag('p','','Undersøkte '+t.ordA+' ord i A og '+t.ordB+' ord i B.'))
-    if(t.a)for(const k of ['a','b']){
-      const s=t[k]
-      tilbakemelding.append(lag('strong','',k.toUpperCase()+' · ord '+s.fra+'–'+s.til),
-        lag('p','utdrag',s.tekst.length>800?s.tekst.slice(0,800)+'… (forkortet)':s.tekst))
-    }
-  }catch(err){tilbakemelding.textContent=err.message}
-}
-
-</script>
+</style></head>
+<body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp"><a class="merke" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="index.html" aria-current="page">Analyser</a><a href="metode.html">Slik jobber vi</a><a href="arkiv.html">Kildearkiv</a></nav></div></header>
+<main id="innhold"><div class="ramme"><section class="tittel"><h1>Forskningsanalyser</h1><p>Vi etterregner publiserte resultater og sammenligner dem med originalkildene. Her er hva vi fant, og hvor langt funnene rekker.</p></section><div class="linje"><h2>Publiserte analyser <span>12</span></h2><span>Oppdatert 1. januar 2027</span></div><div class="kortliste"><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#b9e0df" d="M0 0h420v176H0z"/><circle cx="300" cy="44" r="35" fill="#fff2b9"/><path fill="#b1ced0" d="M0 84L34 58L52 65L98 17L152 75L184 51L212 72L247 40L267 57L309 34L382 77L420 65V170H0Z"/><path fill="#ecf4eb" d="M45 73L98 17L152 75L110 47L105 54L92 40L77 62L71 54Z M286 53L309 34L357 64L313 47L304 53L299 48Z"/><path fill="#6da3ac" d="M0 80H420V176H0Z"/><path fill="#e0f3e9" d="M0 90L106 85L47 96H0ZM300 93L413 89L415 99H318Z M0 117L110 100L173 113L248 100L420 119V176H0Z"/><path fill="#f9fbeb" d="M0 137L150 111L267 116L420 126L420 176H0Z"/><path fill="#aacfd2" d="M184 134L70 151L228 138L295 145L254 129Z"/><g transform="translate(188 135) scale(1.02)"><g transform="translate(0 0)"><path fill="#bb6937" d="M-15-3Q-9-6 0-4l11-1 10 4-13 1h-25z"/><path fill="#102e3b" d="M-14-3Q-29-19-23-47Q-17-68-13-84Q-15-98-5-104Q9-112 19-98L22-92L36-88L21-84Q15-73 19-64Q36-29 15-4Q1 1-14-3"/><path fill="#fffdf2" d="M14-82Q6-73 2-61Q-7-25 8-6L15-4Q35-29 18-65Q14-76 17-81Z"/><path fill="#214656" d="M-10-68Q-16-58-28-22Q-12-24-4-57Q1-72-10-68"/><circle cx="11" cy="-96" r="3.3" fill="white"/><circle cx="11.3" cy="-96" r="1.8" fill="#0e2937"/><path fill="#d68b44" d="M22-92l14 4-15 1z"/></g></g><g transform="translate(252 138) scale(-.72 .72)"><g transform="translate(0 0)"><path fill="#bb6937" d="M-15-3Q-9-6 0-4l11-1 10 4-13 1h-25z"/><path fill="#102e3b" d="M-14-3Q-29-19-23-47Q-17-68-13-84Q-15-98-5-104Q9-112 19-98L22-92L36-88L21-84Q15-73 19-64Q36-29 15-4Q1 1-14-3"/><path fill="#fffdf2" d="M14-82Q6-73 2-61Q-7-25 8-6L15-4Q35-29 18-65Q14-76 17-81Z"/><path fill="#214656" d="M-10-68Q-16-58-28-22Q-12-24-4-57Q1-72-10-68"/><circle cx="11" cy="-96" r="3.3" fill="white"/><circle cx="11.3" cy="-96" r="1.8" fill="#0e2937"/><path fill="#d68b44" d="M22-92l14 4-15 1z"/></g></g></svg><div class="kortinnhold"><div class="etikett">Økologi</div><h3><a href="analyse/pingviner.html">Hvor treffsikre var modellene for pingviner?</a></h3><p>Vi gjenskapte treffratene på 88,64 % og 89,47 %. For den tredje arten er 94,44 % forenlig med 17 riktige av 18.</p><div class="kortfot"><span>Gorman mfl. · 2014</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#edb37d" d="M0 0h420v176H0z"/><circle cx="314" cy="32" r="58" fill="#ffda94"/><path fill="#b75334" d="M0 140C140 36 337 64 420 24V176H0Z"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-120 176Q86 56 437 35"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-68 176Q128 73 437 49"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-16 176Q170 90 437 63"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M36 176Q212 107 437 77"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M88 176Q254 124 437 91"/><path stroke="#ffd9a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M140 176Q296 141 437 105"/><g transform="translate(203 94) rotate(8)"><path fill="#163e45" d="M-6-74H6V-61H-6Z M-13-81H13V-74H-13Z M34-50L44-60L54-50L44-40Z"/><circle cx="0" cy="0" r="61" fill="#123e47"/><circle cx="0" cy="0" r="53" fill="#fff4d8"/><circle cx="0" cy="0" r="47" fill="#e4e8cd"/><circle cx="0" cy="0" r="40" fill="#fff6de"/><g transform="rotate(0)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(12)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(24)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(36)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(48)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(60)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(72)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(84)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(96)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(108)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(120)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(132)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(144)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(156)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(168)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(180)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(192)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(204)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(216)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(228)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(240)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(252)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(264)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(276)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(288)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(300)"><path stroke="#274b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v10"/></g><g transform="rotate(312)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(324)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(336)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><g transform="rotate(348)"><path stroke="#274b4c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-46v5"/></g><path stroke="#c64927" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-5 8L24-33"/><circle cx="0" cy="0" r="5" fill="#123e47"/></g><path stroke="#fff7d5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M40 57h36l8-11 8 24 9-37 9 24h38"/></svg><div class="kortinnhold"><div class="etikett">Idrettsfysiologi</div><h3><a href="analyse/lop.html">Fire ulike gjennomsnitt i tekst og figur</a></h3><p>Etter et løp på 3 000 meter oppgir artikkelen 3,58 liter oksygen per minutt i teksten og 3,83 i figurteksten. Dataarket støtter det første tallet.</p><div class="kortfot"><span>Shahidi · 2026</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#c6dace" d="M0 0h420v176H0z"/><circle cx="118" cy="52" r="39" fill="#fbda91"/><path fill="#9eb9ac" d="M0 106L90 85L155 92L222 61L320 79L420 28V176H0Z"/><g transform="translate(0 141)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/></g><g transform="translate(23 110)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/></g><g transform="translate(46 79)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 59h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 68h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 77h3m5 0h3"/></g><g transform="translate(69 113)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/></g><g transform="translate(92 82)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 59h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 68h3m5 0h3"/></g><g transform="translate(115 116)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/></g><g transform="translate(138 85)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 59h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 68h3m5 0h3"/></g><g transform="translate(161 119)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/></g><g transform="translate(184 88)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 59h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 68h3m5 0h3"/></g><g transform="translate(207 122)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/></g><g transform="translate(230 91)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 59h3m5 0h3"/></g><g transform="translate(253 125)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/></g><g transform="translate(276 94)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 59h3m5 0h3"/></g><g transform="translate(299 128)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/></g><g transform="translate(322 97)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 59h3m5 0h3"/></g><g transform="translate(345 131)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/></g><g transform="translate(368 100)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/></g><g transform="translate(391 134)"><path fill="#416e72" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/></g><g transform="translate(414 103)"><path fill="#285358" d="M0 0h22v110H0Z"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 5h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 14h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 23h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 32h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 41h3m5 0h3"/><path stroke="#a9cfb0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M5 50h3m5 0h3"/></g><g transform="translate(100 87)"><path fill="#264a50" d="M0 0h44v92H0Z"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M4 6v82"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M12 6v82"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M20 6v82"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M28 6v82"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M36 6v82"/></g><g transform="translate(253 40)"><path fill="#2a5a61" d="M0 0h49v139H0Z"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M4 6v129"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M12 6v129"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M20 6v129"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M28 6v129"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M36 6v129"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M44 6v129"/></g><g transform="translate(199 71)"><path fill="#193d48" d="M0 0h45v115H0Z"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M4 6v105"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M12 6v105"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M20 6v105"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M28 6v105"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M36 6v105"/></g><g transform="translate(311 96)"><path fill="#3d7269" d="M0 0h60v80H0Z"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M4 6v70"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M12 6v70"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M20 6v70"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M28 6v70"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M36 6v70"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M44 6v70"/><path stroke="#9cc0af" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M52 6v70"/></g><path fill="#e8ab62" d="M0 162H420V176H0Z"/><path stroke="#f9f7d6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 110L62 84L114 95L170 57L218 71L295 20L339 42L420 8"/><circle cx="62" cy="84" r="4" fill="#fff9dd"/><circle cx="114" cy="95" r="4" fill="#fff9dd"/><circle cx="170" cy="57" r="4" fill="#fff9dd"/><circle cx="218" cy="71" r="4" fill="#fff9dd"/><circle cx="295" cy="20" r="4" fill="#fff9dd"/><circle cx="339" cy="42" r="4" fill="#fff9dd"/></svg><div class="kortinnhold"><div class="etikett">Samfunnsøkonomi</div><h3><a href="analyse/arbeidsmarked.html">Åtte testverdier for sysselsettingen i USA</a></h3><p>Vi fikk samme resultat som referansen for alle 8 teststørrelsene i en modell av sysselsettingen i USA.</p><div class="kortfot"><span>Longley · 1947–1962</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#e6e4c9" d="M0 0h420v176H0z"/><circle cx="232" cy="73" r="71" fill="#f8f1d1"/><g transform="translate(135 94) scale(0.74)"><path stroke="#316450" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 0Q5 70 30 135"/><path fill="#35715d" d="M15 104Q-9 50-55 32Q-22 96 15 110M9 76Q29 17 55 11Q29 64 14 82"/><path fill="#555598" d="M0 0C-75-40-49-77-17-46C-28-96 32-82 20-38C72-68 75-4 0 0"/><path fill="#a492d1" d="M0 0Q-24-22-51-12C-90 13-42 48-7 10Q-18 58 8 48Q32 51 14 7C43 40 89-2 46-15Q17-20 0 0"/><path fill="#f2d682" d="M0 2Q-10-11-43 9L-9 6L7 29L8 4L41 5Q25-5 0 2"/></g><g transform="translate(274 120) scale(0.89)"><path stroke="#316450" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 0Q5 70 30 135"/><path fill="#35715d" d="M15 104Q-9 50-55 32Q-22 96 15 110M9 76Q29 17 55 11Q29 64 14 82"/><path fill="#555598" d="M0 0C-75-40-49-77-17-46C-28-96 32-82 20-38C72-68 75-4 0 0"/><path fill="#a492d1" d="M0 0Q-24-22-51-12C-90 13-42 48-7 10Q-18 58 8 48Q32 51 14 7C43 40 89-2 46-15Q17-20 0 0"/><path fill="#f2d682" d="M0 2Q-10-11-43 9L-9 6L7 29L8 4L41 5Q25-5 0 2"/></g><g transform="translate(207 80) scale(1.02)"><path stroke="#316450" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 0Q5 70 30 135"/><path fill="#35715d" d="M15 104Q-9 50-55 32Q-22 96 15 110M9 76Q29 17 55 11Q29 64 14 82"/><path fill="#555598" d="M0 0C-75-40-49-77-17-46C-28-96 32-82 20-38C72-68 75-4 0 0"/><path fill="#a492d1" d="M0 0Q-24-22-51-12C-90 13-42 48-7 10Q-18 58 8 48Q32 51 14 7C43 40 89-2 46-15Q17-20 0 0"/><path fill="#f2d682" d="M0 2Q-10-11-43 9L-9 6L7 29L8 4L41 5Q25-5 0 2"/></g></svg><div class="kortinnhold"><div class="etikett">Botanikk</div><h3><a href="analyse/iris.html">To versjoner av de samme blomstermålingene</a></h3><p>Begge filene har 150 blomster. Vi fant 3 ulike måleverdier fordelt på 2 rader. Alle artsnavn var like.</p><div class="kortfot"><span>UCI · Iris</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#badbd1" d="M0 0h420v176H0z"/><g transform="translate(120 102) scale(0.84)"><circle cx="0" cy="-33" r="17" fill="#518a7e"/><path fill="#518a7e" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(300 102) scale(0.84)"><circle cx="0" cy="-33" r="17" fill="#518a7e"/><path fill="#518a7e" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(210 92) scale(1.34)"><circle cx="0" cy="-33" r="17" fill="#174751"/><path fill="#174751" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><path stroke="#fff7d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M23 113H126l12-20 15 43 19-73 23 50h38l9-14 11 31 11-17H394"/></svg><div class="kortinnhold"><div class="etikett">Folkehelse</div><h3><a href="analyse/stand.html">Deltakertallene i fire tabellrader spriker</a></h3><p>I 4 av 17 rader avviker summen av de to gruppene med én deltaker fra oppgitt total. Årsaken er uavklart.</p><div class="kortfot"><span>Prosjekt STAND · 2015</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#b9cedd" d="M0 0h420v176H0z"/><g transform="translate(156 93) rotate(-10)"><path fill="#fffcf2" d="M-49-58H33L49-42V58H-49Z"/><path fill="#94b8ad" d="M33-58v16h16z"/><path stroke="#214f51" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-32H17"/><path stroke="#9fbfb1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-18H32M-33-7H15M-33 6H32M-33 17H29M-33 28H5"/></g><g transform="translate(240 92) rotate(7)"><path fill="#fffcf2" d="M-49-58H33L49-42V58H-49Z"/><path fill="#94b8ad" d="M33-58v16h16z"/><path stroke="#214f51" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-32H17"/><path stroke="#9fbfb1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-18H32M-33-7H15M-33 6H32M-33 17H29M-33 28H5"/></g><g transform="translate(248 85) rotate(-9)"><path stroke="#133b42" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M24 24L57 57"/><circle cx="0" cy="0" r="38" fill="#163d41"/><circle cx="0" cy="0" r="32" fill="#effff4e6"/><path stroke="#318576" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-15 2l10 10 21-23"/></g></svg><div class="kortinnhold"><div class="etikett">Psykologi</div><h3><a href="analyse/statcheck.html">Én rettet tabellcelle forklarer to sprik</a></h3><p>Den eldre tabellen summerer til 689 tester. Den korrigerte versjonen gir 685, i samsvar med det oppgitte antallet.</p><div class="kortfot"><span>Nuijten mfl. · statcheck</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#d3cfe6" d="M0 0h420v176H0z"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 0Q240 160 420 0"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 23Q240 144 420 22"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 46Q240 128 420 44"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 69Q240 112 420 66"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 92Q240 96 420 88"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 115Q240 80 420 110"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 138Q240 64 420 132"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 161Q240 48 420 154"/><path stroke="#8f85b2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0 184Q240 32 420 176"/><g transform="translate(207 93) rotate(4)"><path fill="#fffcf2" d="M-49-58H33L49-42V58H-49Z"/><path fill="#94b8ad" d="M33-58v16h16z"/><path stroke="#214f51" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-32H17"/><path stroke="#9fbfb1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-18H32M-33-7H15M-33 6H32M-33 17H29M-33 28H5"/></g><circle cx="337" cy="87" r="8" fill="#57588d"/><circle cx="274.5" cy="145.02370205355737" r="8" fill="#57588d"/><circle cx="149.50000000000003" cy="145.0237020535574" r="8" fill="#57588d"/><circle cx="87" cy="87.00000000000001" r="8" fill="#57588d"/><circle cx="149.49999999999994" cy="28.97629794644262" r="8" fill="#57588d"/><circle cx="274.5" cy="28.976297946442614" r="8" fill="#57588d"/></svg><div class="kortinnhold"><div class="etikett">Informatikk</div><h3><a href="analyse/fagfeller.html">Hva forteller 316 varsler fra en språkmodell?</a></h3><p>Fagpersoner bekreftet 263 av 316 undersøkte varsler. Vi gjenskapte andelen på 83,2 %.</p><div class="kortfot"><span>Bianchi mfl. · 2025</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#bdd5da" d="M0 0h420v176H0z"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="8" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M51 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="51" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M94 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="94" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M137 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="137" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M180 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="180" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M223 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="223" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M266 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="266" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M309 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="309" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M352 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="352" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M395 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="395" cy="-6" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M438 -6h43m-43 0l22 37m-22-37l-22 37"/><circle cx="438" cy="-6" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="30" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M73 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="73" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M116 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="116" cy="31" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M159 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="159" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M202 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="202" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M245 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="245" cy="31" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M288 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="288" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M331 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="331" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M374 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="374" cy="31" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M417 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="417" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M460 31h43m-43 0l22 37m-22-37l-22 37"/><circle cx="460" cy="31" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="8" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M51 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="51" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M94 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="94" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M137 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="137" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M180 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="180" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M223 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="223" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M266 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="266" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M309 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="309" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M352 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="352" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M395 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="395" cy="68" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M438 68h43m-43 0l22 37m-22-37l-22 37"/><circle cx="438" cy="68" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="30" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M73 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="73" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M116 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="116" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M159 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="159" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M202 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="202" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M245 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="245" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M288 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="288" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M331 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="331" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M374 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="374" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M417 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="417" cy="105" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M460 105h43m-43 0l22 37m-22-37l-22 37"/><circle cx="460" cy="105" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="8" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M51 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="51" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M94 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="94" cy="142" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M137 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="137" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M180 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="180" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M223 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="223" cy="142" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M266 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="266" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M309 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="309" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M352 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="352" cy="142" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M395 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="395" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M438 142h43m-43 0l22 37m-22-37l-22 37"/><circle cx="438" cy="142" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="30" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M73 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="73" cy="179" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M116 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="116" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M159 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="159" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M202 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="202" cy="179" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M245 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="245" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M288 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="288" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M331 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="331" cy="179" r="13" fill="#f6f3d7"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M374 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="374" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M417 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="417" cy="179" r="8" fill="#2d5c6e"/><path stroke="#54849a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M460 179h43m-43 0l22 37m-22-37l-22 37"/><circle cx="460" cy="179" r="13" fill="#f6f3d7"/></svg><div class="kortinnhold"><div class="etikett">Materialvitenskap</div><h3><a href="analyse/materialer.html">Målinger av sølv og silisium</a></h3><p>Vi gjenskapte begge testverdiene fra til sammen 73 målinger. Tallene gjelder to separate forsøk.</p><div class="kortfot"><span>NIST · to måleserier</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#cee6da" d="M0 0h420v176H0z"/><circle cx="120" cy="50" r="34" fill="#fff4cc"/><path fill="#b1ced0" d="M0 84L34 58L52 65L98 17L152 75L184 51L212 72L247 40L267 57L309 34L382 77L420 65V170H0Z"/><path fill="#ecf4eb" d="M45 73L98 17L152 75L110 47L105 54L92 40L77 62L71 54Z M286 53L309 34L357 64L313 47L304 53L299 48Z"/><path fill="#639580" d="M0 77Q170 110 420 76V176H0Z"/><path fill="#376859" d="M0 157Q160 87 420 125V176H0Z"/><g transform="translate(141 86) scale(0.7)"><path fill="#f8f5df" d="M-2 0H2L5 80H-5Z"/><g transform="rotate(24)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><g transform="rotate(144)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><g transform="rotate(264)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><circle cx="0" cy="0" r="4" fill="#204e4b"/></g><g transform="translate(224 66) scale(1)"><path fill="#f8f5df" d="M-2 0H2L5 80H-5Z"/><g transform="rotate(24)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><g transform="rotate(144)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><g transform="rotate(264)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><circle cx="0" cy="0" r="4" fill="#204e4b"/></g><g transform="translate(312 87) scale(0.55)"><path fill="#f8f5df" d="M-2 0H2L5 80H-5Z"/><g transform="rotate(24)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><g transform="rotate(144)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><g transform="rotate(264)"><path fill="#fffceb" d="M-4 0Q-8-13 0-62L3 0Z"/></g><circle cx="0" cy="0" r="4" fill="#204e4b"/></g></svg><div class="kortinnhold"><div class="etikett">Miljøøkonomi</div><h3><a href="analyse/areal.html">Avrunding kan forklare forskjellen i netto gevinst</a></h3><p>Vi får 1,926 eurocent per kWh fra delbeløpene. Tabellen oppgir 1,92. Forskjellen er innenfor avrundingsmarginen.</p><div class="kortfot"><span>Grimsrud mfl. · 2024</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#ecd4ae" d="M0 0h420v176H0z"/><g transform="translate(35 72) scale(0.6)"><circle cx="0" cy="-33" r="17" fill="#be845c"/><path fill="#be845c" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(93 72) scale(0.6)"><circle cx="0" cy="-33" r="17" fill="#be845c"/><path fill="#be845c" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(151 72) scale(0.6)"><circle cx="0" cy="-33" r="17" fill="#be845c"/><path fill="#be845c" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(209 72) scale(0.6)"><circle cx="0" cy="-33" r="17" fill="#be845c"/><path fill="#be845c" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(267 72) scale(0.6)"><circle cx="0" cy="-33" r="17" fill="#be845c"/><path fill="#be845c" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(325 72) scale(0.6)"><circle cx="0" cy="-33" r="17" fill="#be845c"/><path fill="#be845c" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(383 72) scale(0.6)"><circle cx="0" cy="-33" r="17" fill="#be845c"/><path fill="#be845c" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(64 128) scale(0.8)"><circle cx="0" cy="-33" r="17" fill="#284f52"/><path fill="#284f52" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(122 128) scale(0.8)"><circle cx="0" cy="-33" r="17" fill="#284f52"/><path fill="#284f52" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(180 128) scale(0.8)"><circle cx="0" cy="-33" r="17" fill="#284f52"/><path fill="#284f52" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(238 128) scale(0.8)"><circle cx="0" cy="-33" r="17" fill="#284f52"/><path fill="#284f52" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(296 128) scale(0.8)"><circle cx="0" cy="-33" r="17" fill="#284f52"/><path fill="#284f52" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g><g transform="translate(354 128) scale(0.8)"><circle cx="0" cy="-33" r="17" fill="#284f52"/><path fill="#284f52" d="M-32 32V10Q-31-12-14-12H14Q31-12 32 10V32Z"/></g></svg><div class="kortinnhold"><div class="etikett">Helseforskning</div><h3><a href="analyse/apex.html">Hvorfor har én studie tre deltakertall?</a></h3><p>Studien fordelte 117 personer på grupper. 110 fullførte, og 92 oppfylte protokollkravene. Tallene beskriver tre ulike utvalg.</p><div class="kortfot"><span>APEx · 2021</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#cfdec2" d="M0 0h420v176H0z"/><g transform="translate(194 88) rotate(-4)"><path fill="#fffcf2" d="M-49-58H33L49-42V58H-49Z"/><path fill="#94b8ad" d="M33-58v16h16z"/><path stroke="#214f51" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-32H17"/><path stroke="#9fbfb1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-18H32M-33-7H15M-33 6H32M-33 17H29M-33 28H5"/></g><g transform="rotate(-4 191 91)"><path fill="#285456" d="M158 78h69v54h-69z"/><circle cx="181" cy="110" r="12" fill="#95bfae"/><circle cx="205" cy="89" r="7" fill="#e4ce9e"/></g><g transform="translate(248 80) rotate(2)"><path stroke="#133b42" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M24 24L57 57"/><circle cx="0" cy="0" r="38" fill="#163d41"/><circle cx="0" cy="0" r="32" fill="#effff4e6"/><path stroke="#318576" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-15 2l10 10 21-23"/></g></svg><div class="kortinnhold"><div class="etikett">Vitenskapelig publisering</div><h3><a href="analyse/bilder.html">Hvilke manuskripter inngår i prosenttallet?</a></h3><p>Andelen på 3,9 % stemmer med alle aksepterte manuskripter som nevner. Med bare de undersøkte blir tallet 9,44 % under samme antakelse.</p><div class="kortfot"><span>Chaturvedi mfl. · 2025</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article><article class="kort"><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#c5dede" d="M0 0h420v176H0z"/><g transform="translate(147 89)"><circle cx="0" cy="0" r="61" fill="#355b71"/><g transform="rotate(0)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(45)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(90)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(135)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(180)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(225)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(270)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(315)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-27 0H27M0-27V27"/><circle cx="0" cy="0" r="7" fill="#ffcf83"/></g><g transform="translate(274 89)"><circle cx="0" cy="0" r="61" fill="#366f69"/><g transform="rotate(0)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(45)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(90)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(135)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(180)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(225)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(270)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><g transform="rotate(315)"><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M0-42V-53"/></g><path stroke="#fff9e2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-27 0H27M0-27V27"/><circle cx="0" cy="0" r="7" fill="#ffcf83"/></g><path stroke="#ffc467" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M147 89l-24-27M274 89l20-29"/></svg><div class="kortinnhold"><div class="etikett">Måleteknikk</div><h3><a href="analyse/kalibrering.html">Tre modeller for måledata</a></h3><p>Vi gjenskapte 19 teststørrelser fra tre datasett, også i modellen med et polynom av grad ti.</p><div class="kortfot"><span>NIST · regresjon</span><svg viewBox="0 0 24 24" aria-hidden="true" class="pil"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article></div></div></main>
+<footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="metode.html">Metode og begrensninger</a><a href="arkiv.html">Kildearkiv</a><a href="https://github.com/SamuelGimse/forskningskontroll">GitHub <span aria-hidden="true">↗</span></a></div></footer>
 </body></html>

@@ -1,16 +1,16 @@
 # Forskningskontroll
 
-[Vurder en studie](https://samuelgimse.github.io/forskningskontroll/) med egne kilder og spørsmål tilpasset studiedesignet. Du kan også åpne `index.html` lokalt. Siden bruker ingen eksterne skript eller modellkall.
+[Forskningskontroll](https://samuelgimse.github.io/forskningskontroll/) publiserer ferdige analyser på tvers av fag. Vi sammenligner artikler med kildedata, gjentar beregninger og forklarer hva vi kan fastslå.
 
-1. Skriv inn studietittel, kilde og utgave. Alle studier har sju felles spørsmål. Velg eventuelt fem tilleggsspørsmål for eksperimenter, observasjon, kvalitative studier, systematiske oversikter, modeller eller teoretisk arbeid.
-2. Noter kildested, begrunnelse og hva som gjenstår å avklare. Fremdriften teller svar. Den gir ingen poengsum for kvalitet eller redelighet.
-3. Lagre en JSON-fil før du lukker siden. Filen inneholder notatene i klartekst. Under «Vis rapport» kan du skrive ut eller sammenligne med en annen lesers fil for samme studieversjon og design.
+## Fra kilde til rapport
 
-[Verktøyene](https://samuelgimse.github.io/forskningskontroll/#verktoy) etterregner ujusterte p-verdier og finner felles ordrekker i to tekster du velger. Inndata til verktøyene blir i nettleseren og følger ikke med i filen. Les [metode og begrensninger](https://samuelgimse.github.io/forskningskontroll/#grunnlag) før du tolker resultatene.
+Vi kjører egne analyseverktøy før publisering. Hver rapport inneholder et hovedfunn, en forklaring av metoden, beregnede tall, begrensninger og lenker til originalkildene. Lesesidene fungerer uten JavaScript. Et avvik kan skyldes blant annet avrunding, datautvalg eller versjonsforskjeller. En regneprøve alene kan aldri avgjøre om noen har handlet uredelig.
 
-## Eksempelarkiv
+[Slik jobber vi](https://samuelgimse.github.io/forskningskontroll/metode.html) beskriver utvalget og prøvene vi har gjort på egne metoder.
 
-[Tidligere eksempler](https://samuelgimse.github.io/forskningskontroll/arkiv.html) er bevart for etterprøving. Det historiske utvalget representerer enkelte temaer.
+## Kildearkiv
+
+[Tidligere kildekontroller](https://samuelgimse.github.io/forskningskontroll/arkiv.html) er bevart for etterprøving. Det historiske utvalget representerer enkelte temaer.
 
 <details>
 <summary>Gjenta den historiske verdensanalysen</summary>
