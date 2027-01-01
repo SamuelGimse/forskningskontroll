@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Ved 300 sekunder fant vi 20 verdier der figurteksten oppgir flere enn 20. Det var akkurat denne gruppen Blacklight hadde undersøkt. Vår kontroll fant antallsavviket, men overså at tallene var midlertidige eksempelverdier."><title>Herdetid og størrelse på mikrokuber i optiske materialer · Forskningskontroll</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
+:root{
+ --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
+ background:var(--papir);color:var(--blekk);
+ font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+ -webkit-text-size-adjust:100%;scroll-padding-block-start:16px
+}
+body,h1,h2,h3,p{margin:0}
+main{min-height:79vh}
+.ramme{width:min(1190px,90%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--linje)}
+.topp,.merke,nav,nav a,.linje,.linje h2,.kortfot,.bunn,.grupper{display:flex;align-items:center}
+.topp,.linje,.kortfot{justify-content:space-between}
+.topp{min-height:80px;gap:22px}
+a{color:var(--farge);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0566c3;outline-offset:4px}
+.hopp{position:absolute;top:-100px;background:white;padding:12px}
+.hopp:focus{top:6px;left:12px}
+.merke,nav a,.kort a,.tilbake,.bunn a{color:inherit;text-decoration:none}
+.merke{font-size:1.45rem;font-weight:700;letter-spacing:-.045em;gap:12px}
+.merke svg{width:43px;height:43px}
+nav{align-self:stretch;gap:38px}
+nav a{height:100%;font-weight:550;border-block:3px solid transparent;color:var(--dempet)}
+nav a[aria-current]{border-bottom-color:var(--farge);color:var(--farge);font-weight:650}
+nav a:hover,.tilbake:hover,.bunn a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.6rem);letter-spacing:-.05em}
+.tittel{padding:55px 0 42px}
+.tittel p{max-width:665px;font-size:1.23rem;color:var(--dempet);margin-top:17px;line-height:1.5;text-wrap:pretty}
+.linje{border-top:1px solid #cbd6cd;padding:24px 0 21px;gap:16px;flex-wrap:wrap}
+.linje h2{font-size:1.25rem;font-weight:650;gap:10px;letter-spacing:-.025em}
+.linje h2 span{font:600 .875rem/1.2 "Segoe UI",system-ui,sans-serif;background:#e4efe9;color:var(--farge);padding:4px 9px;border-radius:20px}
+.linje>span,.dato{font-size:.93rem;color:var(--dempet)}
+.kortliste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.kort{background:white;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--linje);transition:border-color .2s,box-shadow .2s}
+.kunst{display:block;width:100%;height:auto}
+.kortinnhold{flex:1;display:flex;flex-direction:column;padding:23px 24px 16px}
+.etikett{color:var(--farge);text-transform:uppercase;letter-spacing:.105em;font-size:.765rem;font-weight:700}
+.kort h3{font-size:clamp(1.54rem,2.1vw,1.85rem);margin:10px 0 13px;line-height:1.14;font-weight:550;letter-spacing:-.03em}
+.kort a:after{content:"";position:absolute;inset:0}
+.kort p{color:#405553;margin-bottom:23px;line-height:1.55}
+.kortfot{margin-top:auto;gap:10px;border-top:1px solid #e4e9e5;padding-top:14px;color:var(--dempet);font-size:.9rem}
+.pil{max-width:24px;width:24px;color:var(--farge)}
+.kort:hover,.kort:focus-within{border-color:#78a399;box-shadow:0 6px 19px #1439340e}
+.kort:hover h3,.kort:focus-within h3{color:var(--farge);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.kort:focus-within{outline:3px solid #0566c3;outline-offset:3px}
+footer{margin-top:70px;border-top:1px solid var(--linje);color:var(--dempet)}
+.bunn{gap:26px;font-size:.94rem;flex-wrap:wrap;padding:30px 0 42px}
+.bunn strong{margin-right:auto;color:var(--blekk)}
+.artikkel{max-width:1080px;padding-top:35px}
+.hode{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--linje);padding:32px 0 40px}
+.hode .kunst{border-radius:14px}
+.hode h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.04em}
+.tilbake{color:var(--farge);font-weight:600}
+.brød,.sak{max-width:790px;margin:auto;padding-top:36px;font-size:1.125rem;line-height:1.68;overflow-wrap:anywhere}
+.sak{padding-top:54px}
+.sak h1{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:24px}
+.ingress{font:1.65rem/1.38 Georgia,serif;letter-spacing:-.018em;color:#144e46}
+.brød h2,.sak h2{font-size:1.48rem;margin:36px 0 13px;line-height:1.28;letter-spacing:-.022em}
+.sak p+p{margin-top:18px}
+.brød p:not(.ingress),.sak p:not(.ingress){color:#334e4d}
+.tabell{margin:24px 0;border:1px solid var(--linje);border-radius:10px;background:white;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;vertical-align:top}
+th{font-weight:600}
+thead{background:#e2eee8;color:#134f46}
+tbody tr{border-top:1px solid var(--linje)}
+tbody tr:nth-child(2n){background:#f6f9f6}
+.kilder{border-block:1px solid var(--linje);margin:34px 0;padding:26px 0}
+.kilder h2{margin-top:0}
+ul{padding-left:22px;margin:12px 0}
+li+li{margin-top:9px}
+.grupper{flex-wrap:wrap;gap:8px 20px;font-size:1rem;margin:22px 0 32px}
+details{border-bottom:1px solid var(--linje);font-size:1rem}
+details:first-of-type{border-top:1px solid var(--linje)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}
+summary:hover,details[open] summary{color:var(--farge)}
+.post{padding:0 0 20px}
+.post p{margin:0 0 12px}
+.post table{table-layout:fixed}
+.liten{display:none}
+.kort h3{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1000px){
+ .kortliste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hode{gap:24px}
+ .tittel{padding-block:40px 32px}
+ nav{gap:22px}
+}
+@media(max-width:750px){
+ .topp{flex-direction:column;gap:6px;align-items:flex-start;padding-top:15px}
+ .merke{font-size:1.25rem;gap:9px}
+ .merke svg{width:35px;height:35px}
+ nav{min-height:50px;gap:24px}
+ nav a{font-size:.95rem}
+ .hode{grid-template-columns:1fr;padding:23px 0 0;gap:20px;border:0}
+ .hode .kunst{max-width:500px}
+ .kortinnhold{padding:18px}
+ .bunn{gap:10px 20px}
+ .bunn strong{width:100%}
+ .brød,.sak{font-size:1.04rem;line-height:1.55}
+ .ingress{font-size:1.4rem}
+ .artikkel,.brød,.sak{padding-top:24px}
+ .brød h2,.sak h2{font-size:1.28rem}
+ th,td{padding:10px 8px}
+ table{font-size:.9rem}
+}
+@media(max-width:640px){
+ .ramme{width:calc(100% - 36px)}
+ .kortliste{grid-template-columns:minmax(0,1fr);gap:22px}
+ .tittel{padding:30px 0 26px}
+ .tittel h1{font-size:clamp(1.98rem,9.55vw,3rem)}
+ .tittel p{font-size:1.06rem;line-height:1.5;margin-top:12px}
+ .linje{padding:18px 0;gap:6px 9px}
+ .linje h2{font-size:1.04rem;gap:6px}
+ .linje h2 span{font-size:.8rem;padding:3px 7px}
+ .linje>span{font-size:.8rem}
+ .kortinnhold{padding:20px 20px 14px}
+ .kort h3{font-size:1.64rem}
+ .kort p{margin-bottom:19px}
+ .kortfot{padding-top:12px}
+ footer{margin-top:42px}
+ table{font-size:.82rem}
+ th,td{padding:9px 5px;hyphens:auto}
+ .post table{table-layout:auto}
+ .bunn{font-size:.86rem}
+}
+@media(max-width:380px){
+ nav{gap:17px}
+ nav a{font-size:.88rem}
+ .ramme{width:calc(100% - 28px)}
+ .kortinnhold{padding:16px}
+ .linje>span{width:100%}
+ th,td{padding-inline:4px}
+}
+@media screen and (max-width:565px){
+ .tabell{border:none;border-radius:0;margin-block:20px;background:none}
+ table,.post table,tbody,tr,th,td{display:block;width:100%;font-size:.94rem}
+ thead{position:absolute;width:80%;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr,tbody tr:nth-child(2n){border:1px solid var(--linje);border-radius:10px;overflow:hidden;background:white}
+ tr+tr{margin-top:12px}
+ th,td{padding:9px 12px}
+ th{background:#e2eee8}
+ td{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--linje);text-align:right}
+ .liten{display:inline;text-align:left;color:var(--dempet);font-weight:500}
+}
+@media print{
+ :root{background:white}
+ header,footer,.tilbake,.kunst,.pil,.hopp{display:none}
+ .hode,.kortliste{display:block}
+ .ramme{width:100%}
+ .kort,.tabell,tr,.kilder{break-inside:avoid}
+ .kort{margin-bottom:20px}
+ .kortinnhold{padding:12px}
+ .kilder a:after{content:" (" attr(href) ")";font-size:.8em}
+}
+
+.hode{overflow-wrap:anywhere}
+.sammen{margin:28px 0;border:1px solid var(--linje);border-radius:14px;overflow:hidden;background:white;break-inside:avoid}
+.sammen figcaption{background:#e2eee8;color:#134f46;font:600 1rem/1.5 "Segoe UI",system-ui,sans-serif;padding:13px 20px}
+.sammen dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.sammen dl>div{padding:clamp(12px,3vw,22px)}
+.sammen dl>div+div{border-left:1px solid var(--linje);color:var(--farge)}
+.sammen dt{font-size:.95rem;color:var(--dempet)}
+.sammen dd{font:500 clamp(1.65rem,5vw,2.9rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.brød p+p{margin-top:14px}
+@media(max-width:380px){.sammen dt{font-size:.85rem}}
+</style><style id="fk-funn">
+.fk-kort,.fk-funn{color:#153936;overflow-wrap:anywhere;font:400 .94rem/1.45 "Segoe UI",system-ui,sans-serif}
+.fk-kort{margin-top:auto;padding-bottom:16px}
+.fk-kort+.kortfot{margin-top:0}
+.fk-best{display:flex;align-items:center;gap:7px;color:#146249;font-size:.92rem;line-height:1.45;font-weight:650;margin:0 0 9px}
+.fk-best svg{flex:none}
+.fk-kontroll{margin:28px 0;border:1px solid #cfded7;border-radius:14px;background:#fff;overflow:hidden;font-size:1rem;line-height:1.5}
+.brød .fk-kontroll h2{font-size:1.23rem;margin:0;padding:17px 21px 0;color:#155f54}
+.fk-kontroll p{margin:0;padding:10px 21px 16px;font-size:.94rem}
+.fk-kontroll>p:last-child{padding-top:15px;background:#f3f7f5}
+.fk-kontroll details{border-top:1px solid #dce6e1;border-bottom:0}
+.fk-kontroll summary{display:list-item;padding:13px 21px;font-size:1rem}
+.fk-kontroll summary b{float:right;min-width:2em;padding:0 .45em;border-radius:6px;text-align:center;background:#eef0f4;color:#445066}
+.fk-kontroll .best summary b{color:#125b43;background:#dff2e9}
+.fk-kontroll .signal summary b{color:#764505;background:#fff0d1}
+.fk-kontroll ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));list-style:none;padding:0 21px 14px;margin:0;column-gap:26px}
+.fk-kontroll li{display:flex;align-items:baseline;gap:8px;color:#354e4d;font-size:.94rem;margin:0;padding:5px 0}
+.fk-kontroll li b{white-space:nowrap;color:#3f6058;margin-left:auto;font-variant-numeric:tabular-nums}
+.fk-kontroll li:before{content:'•';color:#627774}
+.fk-kontroll .best li:before{content:'✓';font-weight:bold;color:#14704e}
+.fk-kontroll details p+p{margin:0;padding-top:0}
+.fk-kontroll summary:focus-visible{outline-offset:-4px}
+.fk-rad{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.fk-rad strong{font-weight:650;font-size:1rem}
+.fk-typer,.fk-status{color:#48615e;font-size:.89rem;margin-top:4px}
+.fk-grad{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:650;line-height:1.5;padding:3px 9px;border-radius:6px}
+.fk-grad i{display:block;width:7px;height:7px;background:currentColor;border-radius:50%}
+.fk-hoy{color:#952f26;background:#fce8e4}
+.fk-middels{color:#784609;background:#fff0d1}
+.fk-lav{color:#165779;background:#e3f1fa}
+.fk-ukjent{color:#4e5367;background:#edeef4}
+.fk-funn{margin:28px 0;border:1px solid #cfded7;border-radius:14px;background:#fff;overflow:hidden;font-size:1rem;line-height:1.58}
+.brød .fk-funn h2{margin:0;padding:15px 21px;background:#e2eee8;color:#154f47;font-size:1.23rem}
+.fk-funn ol{list-style:none;margin:0;padding:0}
+.fk-funn li,.fk-funn>p,.fk-funn details{padding:17px 21px;margin:0;border:0}
+.fk-funn li+li,.fk-funn details:first-of-type{border-top:1px solid #dce6e1}
+.fk-funn .fk-status{margin:0 0 0 auto;font-weight:600}
+.fk-funn li p,.fk-funn details p{margin-top:7px}
+.fk-funn summary{padding:0;font-size:.95rem}
+.fk-ny{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,36%);align-items:center;gap:16px 28px;padding:20px 24px;background:white;border:1px solid var(--linje);border-radius:14px;position:relative}
+.fk-ny .fk-kort{padding:0;margin:0}
+.fk-ny a{display:block;color:inherit;text-decoration:none;font:500 clamp(1.3rem,2vw,1.6rem)/1.25 Georgia,serif;letter-spacing:-.025em;margin-top:5px}
+.fk-ny a:after{content:"";position:absolute;inset:0}
+.fk-ny:hover a,.fk-ny a:focus-visible{text-decoration:underline;color:var(--farge)}
+@media(max-width:740px){.fk-ny{grid-template-columns:1fr;padding:18px}.fk-funn li,.fk-funn>p,.fk-funn details,.brød .fk-funn h2{padding:14px 16px}}
+</style><style id="fk-ref-stil">.fk-ref{margin:28px 0;border:1px solid var(--linje);border-radius:14px;background:white;overflow-wrap:anywhere}.fk-ref summary{padding:16px 19px;cursor:pointer;font-weight:650;color:var(--farge)}.fk-ref summary small{display:block;font-weight:500;margin:4px 0 0 18px;color:var(--dempet)}.fk-ref p{font-size:.94rem;padding:0 19px 14px}.fk-ref ol{margin:0;padding:0 18px 0 44px;font-size:1rem}.fk-ref li{padding:14px 0;border-top:1px solid var(--linje);line-height:1.5;break-inside:avoid}.fk-ref li::marker{color:var(--dempet);font-variant-numeric:tabular-nums}.fk-ref li a{text-underline-offset:3px;color:var(--farge)}.fk-ref li small,.fk-ref li span{display:block;margin-top:5px;font-size:.9rem;color:var(--dempet)}.fk-ref li strong{display:block;color:#175948;background:#e1f3e8;padding:2px 9px;width:fit-content;border-radius:6px;margin-bottom:4px}.fk-ref span a{display:block;font-weight:600}.fk-ref>summary:hover{text-decoration:underline}</style></head>
+<body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp">
+<a class="merke" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="../index.html">Analyser</a><a href="../metode.html">Slik jobber vi</a><a href="../arkiv.html">Kildearkiv</a></nav></div></header>
+<main id="innhold"><article class="ramme artikkel"><a class="tilbake" href="../index.html">← Alle analyser</a>
+<div class="hode"><div><div class="etikett">Materialforskning</div><h1>Herdetid og størrelse på mikrokuber i optiske materialer</h1>
+<div class="dato">Kim og medarbeidere (2026) · Analysert <time datetime="2027-01-02">2. januar 2027</time></div></div><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#cfdec2" d="M0 0h420v176H0z"/><g transform="translate(194 88) rotate(-4)"><path fill="#fffcf2" d="M-49-58H33L49-42V58H-49Z"/><path fill="#94b8ad" d="M33-58v16h16z"/><path stroke="#214f51" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-32H17"/><path stroke="#9fbfb1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-18H32M-33-7H15M-33 6H32M-33 17H29M-33 28H5"/></g><g transform="rotate(-4 191 91)"><path fill="#285456" d="M158 78h69v54h-69z"/><circle cx="181" cy="110" r="12" fill="#95bfae"/><circle cx="205" cy="89" r="7" fill="#e4ce9e"/></g><g transform="translate(248 80) rotate(2)"><path stroke="#133b42" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M24 24L57 57"/><circle cx="0" cy="0" r="38" fill="#163d41"/><circle cx="0" cy="0" r="32" fill="#effff4e6"/><path stroke="#318576" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-15 2l10 10 21-23"/></g></svg></div>
+<div class="brød"><p class="ingress">Ved 300 sekunder fant vi 20 verdier der figurteksten oppgir flere enn 20. Det var akkurat denne gruppen Blacklight hadde undersøkt. Vår kontroll fant antallsavviket, men overså at tallene var midlertidige eksempelverdier.</p><details class="fk-ref" id="referanser"><summary>Referanser i originalen · 64<small><b class="fk-treff">0</b> av 64 med publisert analyse</small></summary><p>Artikkelens referanseliste i original rekkefølge. Listen kan også inneholde rapporter, bøker og andre kilder. Vi sammenligner kilde-ID eller lenke med våre publiserte analyser. Manglende treff kan skyldes en annen utgave eller adresse.</p><ol><li>World Health Organization<span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://doi.org/10.1038/s41565-019-0484-0">Fighting counterfeiting at the nanoscale ↗</a><span data-fk-ref="[&quot;doi:10.1038/s41565-019-0484-0&quot;,&quot;pmid:31168080&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1126/science.1074376">Physical one-way functions ↗</a><small>Pappu · 2002</small><span data-fk-ref="[&quot;doi:10.1126/science.1074376&quot;,&quot;pmid:12242435&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41928-020-0372-5">Physical unclonable functions ↗</a><small>Gao · 2020</small><span data-fk-ref="[&quot;doi:10.1038/s41928-020-0372-5&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-020-19324-5">Hybrid low-voltage physical unclonable function based on inkjet-printed metal-oxide transistors ↗</a><small>Scholz · 2020</small><span data-fk-ref="[&quot;doi:10.1038/s41467-020-19324-5&quot;,&quot;pmid:33139711&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acsnano.4c00078">Highly reliable magnetic memory-based physical unclonable functions ↗</a><small>Kang · 2024</small><span data-fk-ref="[&quot;doi:10.1021/acsnano.4c00078&quot;,&quot;pmid:38718347&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acs.nanolett.8b03338">Highly secure physically unclonable cryptographic primitives based on interfacial magnetic anisotropy ↗</a><small>Chen · 2018</small><span data-fk-ref="[&quot;doi:10.1021/acs.nanolett.8b03338&quot;,&quot;pmid:30365330&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.202203558">Spintronic physical unclonable functions based on field-free spin–orbit-torque switching ↗</a><small>Lee · 2022</small><span data-fk-ref="[&quot;doi:10.1002/adma.202203558&quot;,&quot;pmid:36122902&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adfm.202516376">Magnetic unclonable functions leveraging remanence and anhysteretic states ↗</a><small>Magni · 2025</small><span data-fk-ref="[&quot;doi:10.1002/adfm.202516376&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.202502059">Designing physical unclonable functions from optically active materials ↗</a><small>Klausen · 2025</small><span data-fk-ref="[&quot;doi:10.1002/adma.202502059&quot;,&quot;pmid:40489026&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41570-017-0031">Physical unclonable functions generated through chemical methods for anti-counterfeiting ↗</a><small>Arppe · 2017</small><span data-fk-ref="[&quot;doi:10.1038/s41570-017-0031&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acsnano.5c01917">Multiplex optical unclonable functions: advances and perspectives in optics and photonics for hardware security ↗</a><small>Gandla · 2025</small><span data-fk-ref="[&quot;doi:10.1021/acsnano.5c01917&quot;,&quot;pmid:40693679&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adom.202501564">Illuminating advances in materials: optical physical unclonable functions for security applications ↗</a><small>Ali · 2025</small><span data-fk-ref="[&quot;doi:10.1002/adom.202501564&quot;]">Ingen publisert analyse funnet</span></li><li>et al. Modeling attacks on physical unclonable functions. in<small>Rührmair</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://doi.org/10.1021/acsnano.0c07289">Photoluminescent and chromic nanomaterials for anticounterfeiting technologies: recent advances and future challenges ↗</a><small>Abdollahi · 2020</small><span data-fk-ref="[&quot;doi:10.1021/acsnano.0c07289&quot;,&quot;pmid:33079535&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-019-10406-7">Inkjet-printed unclonable quantum dot fluorescent anti-counterfeiting labels with artificial intelligence authentication ↗</a><small>Liu · 2019</small><span data-fk-ref="[&quot;doi:10.1038/s41467-019-10406-7&quot;,&quot;pmid:31160579&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adfm.202507395">Quantum dots and perovskites-based physically unclonable functions for binary and ternary keys via optical-to-electrical conversion ↗</a><small>Seo · 2025</small><span data-fk-ref="[&quot;doi:10.1002/adfm.202507395&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-021-21214-3">Radiative lifetime-encoded unicolour security tags using perovskite nanocrystals ↗</a><small>Yakunin · 2021</small><span data-fk-ref="[&quot;doi:10.1038/s41467-021-21214-3&quot;,&quot;pmid:33579913&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/ange.202115136">Core–shell structured upconversion/lead-free perovskite nanoparticles for anticounterfeiting applications ↗</a><small>Xiao · 2022</small><span data-fk-ref="[&quot;doi:10.1002/ange.202115136&quot;,&quot;pmid:34918447&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41565-023-01405-3">An all-in-one nanoprinting approach for the synthesis of a nanofilm library for unclonable anti-counterfeiting applications ↗</a><small>Zhang · 2023</small><span data-fk-ref="[&quot;doi:10.1038/s41565-023-01405-3&quot;,&quot;pmid:37277535&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-024-55646-4">Bright and stable anti-counterfeiting devices with independent stochastic processes covering multiple length scales ↗</a><small>Zhang · 2025</small><span data-fk-ref="[&quot;doi:10.1038/s41467-024-55646-4&quot;,&quot;pmid:39779668&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-025-60121-9">Spectral physical unclonable functions: downscaling randomness with multi-resonant hybrid particles ↗</a><small>Sandomirskii · 2025</small><span data-fk-ref="[&quot;doi:10.1038/s41467-025-60121-9&quot;,&quot;pmid:40456727&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adom.202201549">SERS labels for optical anticounterfeiting: structure, fabrication, and performance ↗</a><small>Sun · 2023</small><span data-fk-ref="[&quot;doi:10.1002/adom.202201549&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1364/oe.388233">Meta-hologram-based authentication scheme employing a speckle pattern fingerprint ↗</a><small>Blau · 2020</small><span data-fk-ref="[&quot;doi:10.1364/oe.388233&quot;,&quot;pmid:32225508&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/advs.202401983">Physical unclonable functions with hyperspectral imaging system for ultrafast storage and authentication enabled by random structural color domains ↗</a><small>Lin · 2024</small><span data-fk-ref="[&quot;doi:10.1002/advs.202401983&quot;,&quot;pmid:38894574&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/rpm.20230031">Structural color-based physical unclonable function ↗</a><small>Lin · 2024</small><span data-fk-ref="[&quot;doi:10.1002/rpm.20230031&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1063/5.0253691">A guide for assessing optically imaged physically unclonable functions for authentication ↗</a><small>Mann-Andrews · 2025</small><span data-fk-ref="[&quot;doi:10.1063/5.0253691&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1007/s13389-011-0016-9">Recyclable PUFs: logically reconfigurable PUFs ↗</a><small>Katzenbeisser · 2011</small><span data-fk-ref="[&quot;doi:10.1007/s13389-011-0016-9&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41928-021-00569-x">Graphene-based physically unclonable functions that are reconfigurable and resilient to machine learning attacks ↗</a><small>Dodda · 2021</small><span data-fk-ref="[&quot;doi:10.1038/s41928-021-00569-x&quot;]">Ingen publisert analyse funnet</span></li><li>et al. Clones of the unclonable: nanoduplicating optical pufs and applications. Preprint at 10.48550/arXiv.2212.12495 (2022)<small>Marakis</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://doi.org/10.1038/s41563-023-01734-7">All-optical multilevel physical unclonable functions ↗</a><small>Nocentini · 2024</small><span data-fk-ref="[&quot;doi:10.1038/s41563-023-01734-7&quot;,&quot;pmid:38191630&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acs.nanolett.5c03711">Reversible and reconfigurable optical physical unclonable functions with elastic liquid crystal scatterers ↗</a><small>He · 2025</small><span data-fk-ref="[&quot;doi:10.1021/acs.nanolett.5c03711&quot;,&quot;pmid:41085271&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.202521712">&amp; Kim, D.-H. All-optical reconfigurable physical unclonable function for sustainable security ↗</a><small>Kwak</small><span data-fk-ref="[&quot;doi:10.1002/adma.202521712&quot;,&quot;pmid:41652942&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1063/5.0282151">Speckle analysis of reconfigurable disordered photonic materials made of polymer dispersed liquid crystals ↗</a><small>Salvestrini · 2026</small><span data-fk-ref="[&quot;doi:10.1063/5.0282151&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.202504288">Reconfigurable liquid crystal-based physical unclonable function integrating optical and electrical responses ↗</a><small>Yun · 2025</small><span data-fk-ref="[&quot;doi:10.1002/adma.202504288&quot;,&quot;pmid:40504698&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acsphotonics.4c01148">Optical true random number generator based on reconfigurable Ge2Sb2Te5 PUFs ↗</a><small>Yang · 2024</small><span data-fk-ref="[&quot;doi:10.1021/acsphotonics.4c01148&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acsami.1c20803">Reconfigurable optical physical unclonable functions enabled by VO2 nanocrystal films ↗</a><small>Gan · 2022</small><span data-fk-ref="[&quot;doi:10.1021/acsami.1c20803&quot;,&quot;pmid:35044155&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.202212294">Reconfigurable multilevel optical PUF by spatiotemporally programmed crystallization of supersaturated solution ↗</a><small>Kim · 2023</small><span data-fk-ref="[&quot;doi:10.1002/adma.202212294&quot;,&quot;pmid:36940430&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.202303077">Planar spin glass with topologically protected mazes in the liquid crystal targeting for reconfigurable micro security media ↗</a><small>Park · 2023</small><span data-fk-ref="[&quot;doi:10.1002/adma.202303077&quot;,&quot;pmid:37148534&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-023-38178-1">Multimodal dynamic and unclonable anti-counterfeiting using robust diamond microparticles on heterogeneous substrate ↗</a><small>Zhang · 2023</small><span data-fk-ref="[&quot;doi:10.1038/s41467-023-38178-1&quot;,&quot;pmid:37130871&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.202300952">Versatile mesoporous microblocks prepared by pattern-induced cracking of colloidal films ↗</a><small>Lee · 2023</small><span data-fk-ref="[&quot;doi:10.1002/adma.202300952&quot;,&quot;pmid:37140378&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/nmat4747">Porous microwells for geometry-selective, large-scale microparticle arrays ↗</a><small>Kim · 2017</small><span data-fk-ref="[&quot;doi:10.1038/nmat4747&quot;,&quot;pmid:27595351&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acsami.3c09386">Pixelated physical unclonable functions through capillarity-assisted particle assembly ↗</a><small>Meijs · 2023</small><span data-fk-ref="[&quot;doi:10.1021/acsami.3c09386&quot;,&quot;pmid:37910785&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/smll.202504687">SCO-ph: microfluidic dynamic phenotyping platform for high-throughput screening of single cell acidification ↗</a><small>Jeong · 2025</small><span data-fk-ref="[&quot;doi:10.1002/smll.202504687&quot;,&quot;pmid:40519058&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/ncomms4468">One-step pipetting and assembly of encoded chemical-laden microparticles for high-throughput multiplexed bioassays ↗</a><small>Eun Chung · 2014</small><span data-fk-ref="[&quot;doi:10.1038/ncomms4468&quot;,&quot;pmid:24632848&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1039/d2lc00667g">Microwell array chip-based single-cell analysis ↗</a><small>Zhang · 2023</small><span data-fk-ref="[&quot;doi:10.1039/d2lc00667g&quot;,&quot;pmid:36625143&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/ma801219w">Modeling of oxygen-inhibited free radical photopolymerization in a PDMS microfluidic device ↗</a><small>Dendukuri · 2008</small><span data-fk-ref="[&quot;doi:10.1021/ma801219w&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1016/j.jcis.2017.09.081">Interfacially-mediated oxygen inhibition for precise and continuous poly(ethylene glycol) diacrylate (PEGDA) particle fabrication ↗</a><small>Debroy · 2018</small><span data-fk-ref="[&quot;doi:10.1016/j.jcis.2017.09.081&quot;,&quot;pmid:28961432&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/admi.202300942">Pattern formation in confined core-shell structures: stiffness, curvature, and hierarchical wrinkling ↗</a><small>Kim · 2024</small><span data-fk-ref="[&quot;doi:10.1002/admi.202300942&quot;]">Ingen publisert analyse funnet</span></li><li>Hansen, C. M. Hansen Solubility Parameters: A User’s Handbook, Second Edition.10.1201/9781420006834 (CRC Press, Boca Raton, 2007)<span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://doi.org/10.1007/s10544-013-9808-2">Variation in diffusion of gases through PDMS due to plasma surface treatment and storage conditions ↗</a><small>Markov · 2014</small><span data-fk-ref="[&quot;doi:10.1007/s10544-013-9808-2&quot;,&quot;pmid:24065585&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1126/science.aaa2397">Continuous liquid interface production of 3D objects ↗</a><small>Tumbleston · 2015</small><span data-fk-ref="[&quot;doi:10.1126/science.aaa2397&quot;,&quot;pmid:25780246&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/adma.201501737">Oxygen-inhibition lithography for the fabrication of multipolymeric structures ↗</a><small>Vitale · 2015</small><span data-fk-ref="[&quot;doi:10.1002/adma.201501737&quot;,&quot;pmid:26173099&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1016/s0079-6700(01)00004-1">Photopolymerization kinetics of multifunctional monomers ↗</a><small>Andrzejewska · 2001</small><span data-fk-ref="[&quot;doi:10.1016/s0079-6700(01)00004-1&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-024-55014-2">High-dimensional anticounterfeiting nanodiamonds authenticated with deep metric learning ↗</a><small>Wang · 2024</small><span data-fk-ref="[&quot;doi:10.1038/s41467-024-55014-2&quot;,&quot;pmid:39638812&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1038/s41467-023-37588-5">Random fractal-enabled physical unclonable functions with dynamic AI authentication ↗</a><small>Sun · 2023</small><span data-fk-ref="[&quot;doi:10.1038/s41467-023-37588-5&quot;,&quot;pmid:37069144&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1021/acsapm.9b01109">Patterned surface energy in elastomeric molds as a generalized approach to polymer particle fabrication ↗</a><small>Oberdick · 2020</small><span data-fk-ref="[&quot;doi:10.1021/acsapm.9b01109&quot;,&quot;pmid:32864622&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://csrc.nist.gov/pubs/sp/800/133/r2/final">&amp; Davis, R ↗</a><small>Barker</small><span data-fk-ref="[&quot;https://csrc.nist.gov/pubs/sp/800/133/r2/final&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1016/j.matt.2025.102248">Facet-driven folding for precise control of hydrogel pore actuation ↗</a><small>Kim · 2025</small><span data-fk-ref="[&quot;doi:10.1016/j.matt.2025.102248&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1126/sciadv.1700348">Cooperative deformations of periodically patterned hydrogels ↗</a><small>Wang · 2017</small><span data-fk-ref="[&quot;doi:10.1126/sciadv.1700348&quot;,&quot;pmid:28929134&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1063/1.437602">Kinetics of swelling of gels ↗</a><small>Tanaka · 1979</small><span data-fk-ref="[&quot;doi:10.1063/1.437602&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">A mathematical theory of communication ↗</a><small>Shannon · 1948</small><span data-fk-ref="[&quot;doi:10.1002/j.1538-7305.1948.tb01338.x&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1073/pnas.1922364117">Pore-size dependence and slow relaxation of hydrogel friction on smooth surfaces ↗</a><small>Cuccia · 2020</small><span data-fk-ref="[&quot;doi:10.1073/pnas.1922364117&quot;,&quot;pmid:32398363&quot;]">Ingen publisert analyse funnet</span></li><li><a href="https://doi.org/10.1016/j.jmbbm.2012.09.015">Nanomechanical measurements of polyethylene glycol hydrogels using atomic force microscopy ↗</a><small>Drira · 2013</small><span data-fk-ref="[&quot;doi:10.1016/j.jmbbm.2012.09.015&quot;,&quot;pmid:23237877&quot;]">Ingen publisert analyse funnet</span></li></ol></details><section class="fk-kontroll" aria-label="Resultater fra kontrollene"><h2>6 av 8 kontroller bestått</h2><p>Vi teller hvert kontrollpunkt i den strukturerte gjennomgangen én gang. Bestått betyr at akkurat denne prøven ga et forenlig resultat. Det er ingen samlet karakter på studien.</p><details class="fk-gruppe best" open><summary>Bestått <b>6</b></summary><ul><li><span>Tallgrenser og avrunding</span><b>× 3</b></li><li><span>Tekstmønstre og skjult tekst</span></li><li><span>Gjentatte tallrekker</span></li><li><span>Likheter mellom tallserier</span></li></ul></details><details class="fk-gruppe signal"><summary>Utslag <b>2</b></summary><ul><li><span>Antall og summer i samme utvalg</span></li><li><span>Tallgrenser og avrunding</span></li></ul></details><details class="fk-gruppe ukjent"><summary>Uavklart <b>0</b></summary><p>Ingen i denne gruppen.</p></details><details class="fk-gruppe"><summary>Automatiske prøver før fagvurdering <b>48</b></summary><p>Disse prøvene kan gjelde samme tall som fagvurderingen og telles separat. Uten utslag betyr kun at den aktuelle regelen ikke ga varsel.</p><ul><li><span>Format og kontrollsiffer i ORCID · uten utslag</span></li><li><span>Koblinger fra forfatter til institusjon · uten utslag</span></li><li><span>Referanser datert etter utgivelsen · uten utslag</span></li><li><span>Innsending før aksept · uten utslag</span></li><li><span>Forekomst av strukturerte finansieringsfelt · uten utslag</span></li><li><span>Forekomst av strukturerte interesseerklæringer · uavklart</span></li><li><span>Figurhenvisninger mot figurene · uten utslag</span></li><li><span>Tabellhenvisninger mot tabellene · uten utslag</span></li><li><span>Entydige referanse-ID-er · uten utslag</span></li><li><span>Referanser i teksten mot litteraturlisten · uten utslag</span></li><li><span>Samme DOI flere steder i litteraturlisten · uten utslag</span></li><li><span>Artikkelens egen DOI i referanselisten · uten utslag</span></li><li><span>Skjulte tegn som endrer leseretning · uten utslag</span></li><li><span>Entydige kolonneoverskrifter · uavklart</span><b>× 5</b></li><li><span>Tallrekker sammenlignet med kjente simuleringer · uten utslag</span><b>× 5</b></li><li><span>Antall felt i hver rad · uten utslag</span><b>× 5</b></li><li><span>Tomme datarader · uten utslag</span><b>× 5</b></li><li><span>Identiske datarader · uavklart</span><b>× 3</b></li><li><span>Manglende verdier per kolonne · uavklart</span><b>× 5</b></li><li><span>Kolonner med bare én observert verdi · uten utslag</span><b>× 5</b></li><li><span>Identiske datarader · uten utslag</span><b>× 2</b></li></ul></details><details class="fk-gruppe"><summary>Andre undersøkelser og faglige vurderinger</summary><p>Disse er holdt utenfor opptellingen ovenfor.</p><ul><li><span>Lokalt oppslag av artikkel-ID</span></li><li><span>Registeroppslag og oppdateringer</span></li></ul><p><b>Undersøkt</b> · Original og utgave, Metode og utvalg, Beregninger og usikkerhet, Datagrunnlag, Mulig gjenbruk, Motbelegg og alternative forklaringer</p><p><b>Fortsatt uavklart</b> · Rapportering og referanser, Finansiering, Interessekonflikter</p><p><b>Separat etterprøving</b> · Antall og summer i samme utvalg</p></details><p>Utslag viser hva som krevde nærmere vurdering. Flere utslag kan skyldes samme forhold, og noen har en naturlig forklaring. Uavklarte prøver teller ikke som bestått.</p></section><section class="fk-funn" aria-label="Funn i analysen"><h2>2 funn i denne analysen</h2><ol><li><div class="fk-rad"><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span><strong>Datafil</strong><span class="fk-status">Avvik</span></div><p>I etterkontrollen fant vi forfatternes forklaring gjengitt hos Blacklight. Midlertidige verdier stod igjen i filen. Påstanden om bruk i publisert analyse ble trukket.</p></li><li><div class="fk-rad"><span class="fk-grad fk-lav"><i aria-hidden="true"></i>Lav</span><strong>Antall</strong><span class="fk-status">Uavklart</span></div><p>Det er 20 lengdeverdier ved 300 sekunder. Hvis grensen på flere enn 20 gjelder per tidspunkt, mangler minst én verdi i den delte filen.</p></li></ol><details><summary>Slik teller og graderer vi funn</summary><p>Vi teller hvert beskrevet forhold én gang per analyse. Flere utslag fra samme rettelse teller som ett funn. Rettede forhold inngår med graden de hadde før rettelsen.</p><p>Graden viser mulig betydning for tolkningen. <b>Høy</b> kan endre hovedkonklusjonen. <b>Middels</b> påvirker et delresultat. <b>Lav</b> gjelder et avgrenset avvik. <b>Uavklart</b> betyr at vi mangler grunnlag for å vurdere betydningen.</p><p>Status viser hva vi har dokumentert. Et avvik eller en høy grad er i seg selv ikke bevis på juks.</p></details></section><figure class="sammen"><figcaption>Antall lengdeverdier ved 300 sekunder i figur 2e</figcaption><dl><div><dt>I artikkelen</dt><dd>Over 20</dd></div><div><dt>Vår beregning</dt><dd>20 i vedlegget</dd></div></dl></figure>
+<section><h2>Hva fant vi på egen hånd?</h2><p>Vi undersøkte sammenhengen mellom herdetid og størrelsen på små kuber. De 48 automatiske delprøvene ga ingen utslag. Under fagkontrollen talte vi radene for hvert av de sju tidspunktene i regnearket. En egen kontrollør som ikke hadde sett første vurdering, fikk de samme antallene. For de seks første tidene var det 23 til 48 verdier per gruppe.</p><p>I arket Figure 2, rad 266–285, fant vi 20 verdier for relativ lengde ved 300 sekunder. De ga gjennomsnitt 0,95179 og standardavvik 0,00954. Hvis grensen i figurteksten gjelder hele serien samlet, bortfaller antallsavviket.</p></section>
+<section><h2>Hva endret seg da vi sammenlignet med Blacklight?</h2><p>Ifølge Blacklights oppdaterte vurdering bekreftet forfatterne at simulerte plassholdere ble liggende i datafilen. Blacklight trakk påstanden om at disse verdiene også var brukt i figuren og analysen. Vi gjenskapte gjennomsnittet i filen. Vi har ikke selv verifisert den nøyaktige verdien i den publiserte grafikken.</p><p>Vår blindtest traff riktig gruppe av andre grunner. Vi teller derfor ikke dette som et treff på simuleringen. Det er viktig å skille mellom regnearket og tallene brukt i artikkelen.</p></section>
+<section><h2>Finansiering og interesser</h2><p>Forfatterne oppgir koreansk offentlig forskningsstøtte og støtte fra en amerikansk forskningsinfrastruktur ved University of Pennsylvania. De oppgir ingen konkurrerende interesser. Vi fant ingen dokumentert styring fra finansiørene.</p></section>
+<section><h2>Hva vi ikke kan avgjøre</h2><p>Kontrollen gjelder de publiserte materialmålene og datavedlegget. Vi mangler de underliggende målebildene og en sporbar fil med de endelige verdiene for hvert punkt. Studien var valgt av hovedagenten på grunn av omtale. Fagagentene fikk originalene og vår maskinlogg uten den eksterne vurderingen.</p></section>
+<section class="kilder"><h2>Kilder</h2><ul><li><a href="https://doi.org/10.1038/s41467-026-74463-5">Originalartikkel med figurer og vedlegg <span aria-hidden="true">↗</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13438844/">Fulltekst og litteraturliste i PubMed Central <span aria-hidden="true">↗</span></a></li><li><a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight · metode, utvalg og oppdaterte vurderinger <span aria-hidden="true">↗</span></a></li></ul></section>
+<a class="tilbake" href="../index.html">← Alle analyser</a></div></article></main>
+<footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="../metode.html">Metode og begrensninger</a><a href="../arkiv.html">Kildearkiv</a></div></footer></body></html>
