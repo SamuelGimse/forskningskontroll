@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="I to regneeksempler får leverandørene underskudd. Oppgaven tolker det som at markedet ville kollapse. Da vi løste likningen uten å runde av underveis, ble fortjenesten null ved alle fem sparemål. Rangeringen av tiltakene holdt likevel."><title>Hvite sertifikater, avgifter og subsidier i en modell for energisparing · Forskningskontroll</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%2312564e%22%20d%3D%22M2%205Q11%203%2020%209V40Q11%2034%202%2036ZM24%209Q33%203%2042%205V36Q33%2034%2024%2040Z%22%2F%3E%3Cpath%20stroke%3D%22%238cdec0%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20d%3D%22M8%2015l6-1M8%2022l6%201M29%2024l3%203%206-11%22%2F%3E%3C%2Fsvg%3E"><style>*{box-sizing:border-box}
+:root{
+ --papir:#fafaf6;--blekk:#132f2f;--farge:#155f54;--dempet:#496261;--linje:#d7e0da;
+ background:var(--papir);color:var(--blekk);
+ font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+ -webkit-text-size-adjust:100%;scroll-padding-block-start:16px
+}
+body,h1,h2,h3,p{margin:0}
+main{min-height:79vh}
+.ramme{width:min(1190px,90%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--linje)}
+.topp,.merke,nav,nav a,.linje,.linje h2,.kortfot,.bunn,.grupper{display:flex;align-items:center}
+.topp,.linje,.kortfot{justify-content:space-between}
+.topp{min-height:80px;gap:22px}
+a{color:var(--farge);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0566c3;outline-offset:4px}
+.hopp{position:absolute;top:-100px;background:white;padding:12px}
+.hopp:focus{top:6px;left:12px}
+.merke,nav a,.kort a,.tilbake,.bunn a{color:inherit;text-decoration:none}
+.merke{font-size:1.45rem;font-weight:700;letter-spacing:-.045em;gap:12px}
+.merke svg{width:43px;height:43px}
+nav{align-self:stretch;gap:38px}
+nav a{height:100%;font-weight:550;border-block:3px solid transparent;color:var(--dempet)}
+nav a[aria-current]{border-bottom-color:var(--farge);color:var(--farge);font-weight:650}
+nav a:hover,.tilbake:hover,.bunn a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+h1,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.6rem);letter-spacing:-.05em}
+.tittel{padding:55px 0 42px}
+.tittel p{max-width:665px;font-size:1.23rem;color:var(--dempet);margin-top:17px;line-height:1.5;text-wrap:pretty}
+.linje{border-top:1px solid #cbd6cd;padding:24px 0 21px;gap:16px;flex-wrap:wrap}
+.linje h2{font-size:1.25rem;font-weight:650;gap:10px;letter-spacing:-.025em}
+.linje h2 span{font:600 .875rem/1.2 "Segoe UI",system-ui,sans-serif;background:#e4efe9;color:var(--farge);padding:4px 9px;border-radius:20px}
+.linje>span,.dato{font-size:.93rem;color:var(--dempet)}
+.kortliste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.kort{background:white;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--linje);transition:border-color .2s,box-shadow .2s}
+.kunst{display:block;width:100%;height:auto}
+.kortinnhold{flex:1;display:flex;flex-direction:column;padding:23px 24px 16px}
+.etikett{color:var(--farge);text-transform:uppercase;letter-spacing:.105em;font-size:.765rem;font-weight:700}
+.kort h3{font-size:clamp(1.54rem,2.1vw,1.85rem);margin:10px 0 13px;line-height:1.14;font-weight:550;letter-spacing:-.03em}
+.kort a:after{content:"";position:absolute;inset:0}
+.kort p{color:#405553;margin-bottom:23px;line-height:1.55}
+.kortfot{margin-top:auto;gap:10px;border-top:1px solid #e4e9e5;padding-top:14px;color:var(--dempet);font-size:.9rem}
+.pil{max-width:24px;width:24px;color:var(--farge)}
+.kort:hover,.kort:focus-within{border-color:#78a399;box-shadow:0 6px 19px #1439340e}
+.kort:hover h3,.kort:focus-within h3{color:var(--farge);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.kort:focus-within{outline:3px solid #0566c3;outline-offset:3px}
+footer{margin-top:70px;border-top:1px solid var(--linje);color:var(--dempet)}
+.bunn{gap:26px;font-size:.94rem;flex-wrap:wrap;padding:30px 0 42px}
+.bunn strong{margin-right:auto;color:var(--blekk)}
+.artikkel{max-width:1080px;padding-top:35px}
+.hode{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--linje);padding:32px 0 40px}
+.hode .kunst{border-radius:14px}
+.hode h1{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.04em}
+.tilbake{color:var(--farge);font-weight:600}
+.brød,.sak{max-width:790px;margin:auto;padding-top:36px;font-size:1.125rem;line-height:1.68;overflow-wrap:anywhere}
+.sak{padding-top:54px}
+.sak h1{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:24px}
+.ingress{font:1.65rem/1.38 Georgia,serif;letter-spacing:-.018em;color:#144e46}
+.brød h2,.sak h2{font-size:1.48rem;margin:36px 0 13px;line-height:1.28;letter-spacing:-.022em}
+.sak p+p{margin-top:18px}
+.brød p:not(.ingress),.sak p:not(.ingress){color:#334e4d}
+.tabell{margin:24px 0;border:1px solid var(--linje);border-radius:10px;background:white;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;vertical-align:top}
+th{font-weight:600}
+thead{background:#e2eee8;color:#134f46}
+tbody tr{border-top:1px solid var(--linje)}
+tbody tr:nth-child(2n){background:#f6f9f6}
+.kilder{border-block:1px solid var(--linje);margin:34px 0;padding:26px 0}
+.kilder h2{margin-top:0}
+ul{padding-left:22px;margin:12px 0}
+li+li{margin-top:9px}
+.grupper{flex-wrap:wrap;gap:8px 20px;font-size:1rem;margin:22px 0 32px}
+details{border-bottom:1px solid var(--linje);font-size:1rem}
+details:first-of-type{border-top:1px solid var(--linje)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}
+summary:hover,details[open] summary{color:var(--farge)}
+.post{padding:0 0 20px}
+.post p{margin:0 0 12px}
+.post table{table-layout:fixed}
+.liten{display:none}
+.kort h3{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1000px){
+ .kortliste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hode{gap:24px}
+ .tittel{padding-block:40px 32px}
+ nav{gap:22px}
+}
+@media(max-width:750px){
+ .topp{flex-direction:column;gap:6px;align-items:flex-start;padding-top:15px}
+ .merke{font-size:1.25rem;gap:9px}
+ .merke svg{width:35px;height:35px}
+ nav{min-height:50px;gap:24px}
+ nav a{font-size:.95rem}
+ .hode{grid-template-columns:1fr;padding:23px 0 0;gap:20px;border:0}
+ .hode .kunst{max-width:500px}
+ .kortinnhold{padding:18px}
+ .bunn{gap:10px 20px}
+ .bunn strong{width:100%}
+ .brød,.sak{font-size:1.04rem;line-height:1.55}
+ .ingress{font-size:1.4rem}
+ .artikkel,.brød,.sak{padding-top:24px}
+ .brød h2,.sak h2{font-size:1.28rem}
+ th,td{padding:10px 8px}
+ table{font-size:.9rem}
+}
+@media(max-width:640px){
+ .ramme{width:calc(100% - 36px)}
+ .kortliste{grid-template-columns:minmax(0,1fr);gap:22px}
+ .tittel{padding:30px 0 26px}
+ .tittel h1{font-size:clamp(1.98rem,9.55vw,3rem)}
+ .tittel p{font-size:1.06rem;line-height:1.5;margin-top:12px}
+ .linje{padding:18px 0;gap:6px 9px}
+ .linje h2{font-size:1.04rem;gap:6px}
+ .linje h2 span{font-size:.8rem;padding:3px 7px}
+ .linje>span{font-size:.8rem}
+ .kortinnhold{padding:20px 20px 14px}
+ .kort h3{font-size:1.64rem}
+ .kort p{margin-bottom:19px}
+ .kortfot{padding-top:12px}
+ footer{margin-top:42px}
+ table{font-size:.82rem}
+ th,td{padding:9px 5px;hyphens:auto}
+ .post table{table-layout:auto}
+ .bunn{font-size:.86rem}
+}
+@media(max-width:380px){
+ nav{gap:17px}
+ nav a{font-size:.88rem}
+ .ramme{width:calc(100% - 28px)}
+ .kortinnhold{padding:16px}
+ .linje>span{width:100%}
+ th,td{padding-inline:4px}
+}
+@media screen and (max-width:565px){
+ .tabell{border:none;border-radius:0;margin-block:20px;background:none}
+ table,.post table,tbody,tr,th,td{display:block;width:100%;font-size:.94rem}
+ thead{position:absolute;width:80%;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr,tbody tr:nth-child(2n){border:1px solid var(--linje);border-radius:10px;overflow:hidden;background:white}
+ tr+tr{margin-top:12px}
+ th,td{padding:9px 12px}
+ th{background:#e2eee8}
+ td{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--linje);text-align:right}
+ .liten{display:inline;text-align:left;color:var(--dempet);font-weight:500}
+}
+@media print{
+ :root{background:white}
+ header,footer,.tilbake,.kunst,.pil,.hopp{display:none}
+ .hode,.kortliste{display:block}
+ .ramme{width:100%}
+ .kort,.tabell,tr,.kilder{break-inside:avoid}
+ .kort{margin-bottom:20px}
+ .kortinnhold{padding:12px}
+ .kilder a:after{content:" (" attr(href) ")";font-size:.8em}
+}
+
+.hode{overflow-wrap:anywhere}
+.sammen{margin:28px 0;border:1px solid var(--linje);border-radius:14px;overflow:hidden;background:white;break-inside:avoid}
+.sammen figcaption{background:#e2eee8;color:#134f46;font:600 1rem/1.5 "Segoe UI",system-ui,sans-serif;padding:13px 20px}
+.sammen dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.sammen dl>div{padding:clamp(12px,3vw,22px)}
+.sammen dl>div+div{border-left:1px solid var(--linje);color:var(--farge)}
+.sammen dt{font-size:.95rem;color:var(--dempet)}
+.sammen dd{font:500 clamp(1.65rem,5vw,2.9rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.brød p+p{margin-top:14px}
+@media(max-width:380px){.sammen dt{font-size:.85rem}}
+</style><style id="fk-funn">
+.fk-kort,.fk-funn{color:#153936;overflow-wrap:anywhere;font:400 .94rem/1.45 "Segoe UI",system-ui,sans-serif}
+.fk-kort{margin-top:auto;padding-bottom:16px}
+.fk-kort+.kortfot{margin-top:0}
+.fk-best{display:flex;align-items:center;gap:7px;color:#146249;font-size:.92rem;line-height:1.45;font-weight:650;margin:0 0 9px}
+.fk-best svg{flex:none}
+.fk-kontroll{margin:28px 0;border:1px solid #cfded7;border-radius:14px;background:#fff;overflow:hidden;font-size:1rem;line-height:1.5}
+.brød .fk-kontroll h2{font-size:1.23rem;margin:0;padding:17px 21px 0;color:#155f54}
+.fk-kontroll p{margin:0;padding:10px 21px 16px;font-size:.94rem}
+.fk-kontroll>p:last-child{padding-top:15px;background:#f3f7f5}
+.fk-kontroll details{border-top:1px solid #dce6e1;border-bottom:0}
+.fk-kontroll summary{display:list-item;padding:13px 21px;font-size:1rem}
+.fk-kontroll summary b{float:right;min-width:2em;padding:0 .45em;border-radius:6px;text-align:center;background:#eef0f4;color:#445066}
+.fk-kontroll .best summary b{color:#125b43;background:#dff2e9}
+.fk-kontroll .signal summary b{color:#764505;background:#fff0d1}
+.fk-kontroll ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));list-style:none;padding:0 21px 14px;margin:0;column-gap:26px}
+.fk-kontroll li{display:flex;align-items:baseline;gap:8px;color:#354e4d;font-size:.94rem;margin:0;padding:5px 0}
+.fk-kontroll li b{white-space:nowrap;color:#3f6058;margin-left:auto;font-variant-numeric:tabular-nums}
+.fk-kontroll li:before{content:'•';color:#627774}
+.fk-kontroll .best li:before{content:'✓';font-weight:bold;color:#14704e}
+.fk-kontroll details p+p{margin:0;padding-top:0}
+.fk-kontroll summary:focus-visible{outline-offset:-4px}
+.fk-rad{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.fk-rad strong{font-weight:650;font-size:1rem}
+.fk-typer,.fk-status{color:#48615e;font-size:.89rem;margin-top:4px}
+.fk-grad{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:650;line-height:1.5;padding:3px 9px;border-radius:6px}
+.fk-grad i{display:block;width:7px;height:7px;background:currentColor;border-radius:50%}
+.fk-hoy{color:#952f26;background:#fce8e4}
+.fk-middels{color:#784609;background:#fff0d1}
+.fk-lav{color:#165779;background:#e3f1fa}
+.fk-ukjent{color:#4e5367;background:#edeef4}
+.fk-funn{margin:28px 0;border:1px solid #cfded7;border-radius:14px;background:#fff;overflow:hidden;font-size:1rem;line-height:1.58}
+.brød .fk-funn h2{margin:0;padding:15px 21px;background:#e2eee8;color:#154f47;font-size:1.23rem}
+.fk-funn ol{list-style:none;margin:0;padding:0}
+.fk-funn li,.fk-funn>p,.fk-funn details{padding:17px 21px;margin:0;border:0}
+.fk-funn li+li,.fk-funn details:first-of-type{border-top:1px solid #dce6e1}
+.fk-funn .fk-status{margin:0 0 0 auto;font-weight:600}
+.fk-funn li p,.fk-funn details p{margin-top:7px}
+.fk-funn summary{padding:0;font-size:.95rem}
+.fk-ny{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,36%);align-items:center;gap:16px 28px;padding:20px 24px;background:white;border:1px solid var(--linje);border-radius:14px;position:relative}
+.fk-ny .fk-kort{padding:0;margin:0}
+.fk-ny a{display:block;color:inherit;text-decoration:none;font:500 clamp(1.3rem,2vw,1.6rem)/1.25 Georgia,serif;letter-spacing:-.025em;margin-top:5px}
+.fk-ny a:after{content:"";position:absolute;inset:0}
+.fk-ny:hover a,.fk-ny a:focus-visible{text-decoration:underline;color:var(--farge)}
+@media(max-width:740px){.fk-ny{grid-template-columns:1fr;padding:18px}.fk-funn li,.fk-funn>p,.fk-funn details,.brød .fk-funn h2{padding:14px 16px}}
+</style><style id="fk-ref-stil">.fk-ref{margin:28px 0;border:1px solid var(--linje);border-radius:14px;background:white;overflow-wrap:anywhere}.fk-ref summary{padding:16px 19px;cursor:pointer;font-weight:650;color:var(--farge)}.fk-ref summary small{display:block;font-weight:500;margin:4px 0 0 18px;color:var(--dempet)}.fk-ref p{font-size:.94rem;padding:0 19px 14px}.fk-ref ol{margin:0;padding:0 18px 0 44px;font-size:1rem}.fk-ref li{padding:14px 0;border-top:1px solid var(--linje);line-height:1.5;break-inside:avoid}.fk-ref li::marker{color:var(--dempet);font-variant-numeric:tabular-nums}.fk-ref li a{text-underline-offset:3px;color:var(--farge)}.fk-ref li small,.fk-ref li span{display:block;margin-top:5px;font-size:.9rem;color:var(--dempet)}.fk-ref li strong{display:block;color:#175948;background:#e1f3e8;padding:2px 9px;width:fit-content;border-radius:6px;margin-bottom:4px}.fk-ref span a{display:block;font-weight:600}.fk-ref>summary:hover{text-decoration:underline}</style></head>
+<body><a class="hopp" href="#innhold">Til innhold</a><header><div class="ramme topp">
+<a class="merke" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#12564e" d="M2 5Q11 3 20 9V40Q11 34 2 36ZM24 9Q33 3 42 5V36Q33 34 24 40Z"/><path stroke="#8cdec0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M8 15l6-1M8 22l6 1M29 24l3 3 6-11"/></svg>Forskningskontroll</a><nav aria-label="Hovedmeny"><a href="../index.html">Analyser</a><a href="../metode.html">Slik jobber vi</a><a href="../arkiv.html">Kildearkiv</a></nav></div></header>
+<main id="innhold"><article class="ramme artikkel"><a class="tilbake" href="../index.html">← Alle analyser</a>
+<div class="hode"><div><div class="etikett">Samfunnsøkonomi</div><h1>Hvite sertifikater, avgifter og subsidier i en modell for energisparing</h1>
+<div class="dato">Eigil Knutsen (2013) · Analysert <time datetime="2027-01-02">2. januar 2027</time></div></div><svg class="kunst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" aria-hidden="true" focusable="false"><path fill="#cfdec2" d="M0 0h420v176H0z"/><g transform="translate(194 88) rotate(-4)"><path fill="#fffcf2" d="M-49-58H33L49-42V58H-49Z"/><path fill="#94b8ad" d="M33-58v16h16z"/><path stroke="#214f51" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-32H17"/><path stroke="#9fbfb1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-33-18H32M-33-7H15M-33 6H32M-33 17H29M-33 28H5"/></g><g transform="rotate(-4 191 91)"><path fill="#285456" d="M158 78h69v54h-69z"/><circle cx="181" cy="110" r="12" fill="#95bfae"/><circle cx="205" cy="89" r="7" fill="#e4ce9e"/></g><g transform="translate(248 80) rotate(2)"><path stroke="#133b42" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M24 24L57 57"/><circle cx="0" cy="0" r="38" fill="#163d41"/><circle cx="0" cy="0" r="32" fill="#effff4e6"/><path stroke="#318576" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-15 2l10 10 21-23"/></g></svg></div>
+<div class="brød"><p class="ingress">I to regneeksempler får leverandørene underskudd. Oppgaven tolker det som at markedet ville kollapse. Da vi løste likningen uten å runde av underveis, ble fortjenesten null ved alle fem sparemål. Rangeringen av tiltakene holdt likevel.</p><details class="fk-ref" id="referanser"><summary>Referanser i originalen · 74<small><b class="fk-treff">0</b> av 74 med publisert analyse</small></summary><p>Utvalg av navngitte arbeider fra PDF-s. 105–110. Rene hjemmesider og datalenker uten tittel er utelatt. EU-direktivet peker til den historiske versjonen. Listen kan også inneholde rapporter, bøker og andre kilder. Vi sammenligner kilde-ID eller lenke med våre publiserte analyser. Manglende treff kan skyldes en annen utgave eller adresse.</p><ol><li>Deliberation n. 42/02<small>AEEG (2002). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Primo rapporto annuale sul mecanismo dei titoli di efficienza energetica<small>AEEG (2008). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://www.ssb.no/energi-og-industri/artikler-og-publikasjoner/gronne-og-hvite-sertifikater-iblandet-sort">Grønne og hvite sertifikater iblandet sort ↗</a><small>Amundsen, E.S. &amp; Bye, T. (2012). PDF-s. 105</small><span data-fk-ref="[&quot;https://www.ssb.no/energi-og-industri/artikler-og-publikasjoner/gronne-og-hvite-sertifikater-iblandet-sort&quot;]">Ingen publisert analyse funnet</span></li><li>Valg af virkemidler i energi- og klimapolitikken<small>Amundsen, E.S. &amp; Mortensen, J.B. (2012). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Hvite sertifikater og energispareforpliktelser<small>Bellona &amp; Norsk Teknologi (2010). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy service companies in European countries: Current status and a strategy to foster their development<small>Bertoldi, P., Rezessy,S., &amp; Vine, E (2006). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Latest Development of Energy Service Companies across Europe (A European ESCO Update)<small>Bertoldi, P., Boza-Kiss, B., &amp; Rezessy, S. (2007). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Tradable white certificate schemes: fundamental concepts<small>Bertoldi, P. &amp; Rezessy, S. (2008). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy supplier obligations and white certificate schemes: Comparative analysis of experiences in the European Union<small>Bertoldi, P., Rezessy, S., Lees, E., Baudry, P., Jeandel, A., &amp; Labanca, N. (2010). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The problem of social cost<small>Coase, R. (1960). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Land, water and ownership<small>Dales, J.H. (1968). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Lettre d’information certificats d’économies d’énergie, juillet<small>DGEC (2009). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The Energy End-Use Efficiency and Energy Services Directive<small>ECEEE (2006). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Annual Energy Outlook 2005: With projections to 2025<small>EIA (2005). PDF-s. 105</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Pricing Carbon<small>Ellerman, A. et al. (2010). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The total cost and measured performance of utility-sponsored energy efficiency programs<small>Eto, J., Vine, E., Shown, L., Sonnenblick, R., &amp; Payne, C. (1996). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Assessing the overall market potential of Tradable White Certificates in EU member countries<small>Euro WhiteCert Project (2007). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Towards a European strategy for the security of energy supply<small>European Commission (2000). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Third benchmarking report on the implementation of the internal electricity and gas market<small>European Commission (2004). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy Sector Inquiry<small>European Commission (2007). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy Efficiency Status Report 2012<small>European Commission (2012). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Common rules for the internal market in electricity<small>European Union (1996). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The promotion of electricity produced from renewable energy sources in the internal electricity market<small>European Union (2001). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Common rules for the internal market in electricity and repealing Directive 96/92/EC<small>European Union (2003). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy end-use efficiency and energy services and repealing Council Directive 93/76/EEC<small>European Union (2006). PDF-s. 106</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>European Union climate and energy package<small>European Union (2009). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Europe’s energy position: markets and supply<small>European Union (2010). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0027">Energy efficiency, amending Directives 2009/125/EC and 2010/30/EU and repealing Directives 2004/8/EC and 2006/32/EC ↗</a><small>European Union (2012). PDF-s. 107</small><span data-fk-ref="[&quot;https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0027&quot;]">Ingen publisert analyse funnet</span></li><li>Energy company obligations to save energy in Italy, the UK and France: What have we learnt? ECEEE summer study (s. 429–439)<small>Eyre, N., Pavan, M., &amp; Bodineau, L. (2009). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The Global 2000<small>Forbes (2009). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The costs and benefits of white certificates schemes<small>Giraudet, L., Bodineau, L., &amp; Finon, D. (2011). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Market Mechanisms for Energy Efficiency: White Certificates in Italy<small>Grattieri, W. (2007). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The Concept of Demand-Side Management for Electric Utilities<small>Gellings, C. (1985). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy efficiency—a critical view<small>Herring, H. (2006). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Market barriers to energy efficiency<small>Howarth, R.B. &amp; Andersson, B. (1993). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Development of a modeling framework in response to new European energy-efficiency regulatory obligations: The Irish experience<small>Hull, D., Gallachóir, B. &amp; Walker, N. (2009). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energieffektivisering i eksisterende bygg<small>Ibenholt, K. &amp; Fiksen, K. (2011). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>What does a negawatt really cost? Evidence from utility conservation programs<small>Joskow, P.L. &amp; Marron D.B. (1992). PDF-s. 107</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Market Concentration in the European Energy Sector<small>Karapinar, B. (2012). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Meeting Carbon Budgets – the need for a step change<small>Kennedy, D. (2009). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>White certificate schemes and (national) green certificate schemes<small>Langniss, O. &amp; Klink, J. (2006). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>How much market do market-based instruments create? An analysis for the case of ‘‘white’’ certificates<small>Langniss, O. &amp; Praetorius, B. (2006). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Demand-side management and energy efficiency in the United States<small>Laughran, D.S. &amp; Kulick, J. (2004). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energieffektivisering<small>Lavenergiutvalget (2009). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Evaluation of the energy efficiency commitment 2002–05<small>Lees, E. (2005). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>European Experience of White Certificates<small>Lees, E. (2007). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Evaluation of the energy efficiency commitment 2005–08<small>Lees, E. (2008). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy Service Companies Market in Europe<small>Marino, A., Bertoldi, P., &amp; Rezessy, S. (2010). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Competition Policy<small>Motta, M. (2004). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>A European Market for Energy Efficiency? Implications of an EU-wide Tradeable ‘White Certificate’ scheme<small>Mundaca, L. (2006). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Transaction costs of Tradable White Certificate schemes: The Energy Efficiency Commitment as case study<small>Mundaca, L. (2007). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Markets for energy efficiency: Exploring the implications of an EU-wide ‘TradableWhite Certificate’ scheme<small>Mundaca, L. (2008). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>A multi-criteria evaluation framework for tradable white certificate schemes<small>Mundaca, L. &amp; Neij, L. (2009). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energiutredningen – verdiskaping, forsyningssikkerhet og miljø<small>Olje- og energidepartementet (2012). PDF-s. 108</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Et slag i luften?<small>NRK Brennpunkt (2012). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energi og vannressurser i Norge<small>Olje- og energidepartementet (2008). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>What's up in Italy? Market liberalization, tariff regulation and incentives to promote energy efficiency in end-use sectors<small>Pavan, M. (2002). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Tradable energy efficiency certificates: The Italian experience<small>Pavan, M. (2008). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Tradable white certificates: experiences and perspectives<small>Pavan, M. (2011). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Electricity Liberalisation in the European Union: A Progress Report<small>Pollitt, M. (2009). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>UK energy supplier obligation<small>Purchas, G. (2009). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Efficiency and sustainability in restructured electricity markets: the renewables portfolio standard<small>Rader, N. &amp; Norgaard, R. (1996). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The white certificates system in Italy: results and perspectives<small>Russolillo, D. (2008). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>The Khazzoom-Brookes postulate and neoclassical growth<small>Saunders, H. (1992). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Natural resources: the economics of conservation<small>Scott A. (1973). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Energy Efficiency Governance: The Case of White Certificate Instruments for Energy Efficiency in Europe<small>Steuwer, D.S. (2013). PDF-s. 109</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Vil gi deg penger for å energieffektivisere<small>Teknisk Ukeblad (2012). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Measuring and reporting energy savings for the European Services Directive—how it can be done<small>Thomas, S. (2009). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>On the theory of economic policy<small>Tinbergen, J. (1952). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Carbon price floor consultation: the Government response<small>UK Government (2011). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Our ecological footprint: reducing human impact on the earth<small>Wackernagel M. &amp; Rees W. (1997). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Roadmap towards a Competivie European Energy Market<small>World Energy Council (2010). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Industrial energy efficiency and climate change mitigation<small>Worrell, E., Bernstein, L., Roy, J., Price, L., &amp; Harnisch, J. (2008). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li><li>Does Liberalisation cause more electricity blackouts? Evidence from a global study of newspaper reports<small>Yu, W. &amp; Pollitt, M (2009). PDF-s. 110</small><span data-fk-ref="[]">Uavklart · mangler sikker kilde-ID</span></li></ol></details><section class="fk-kontroll" aria-label="Resultater fra kontrollene"><h2>18 av 40 kontroller bestått</h2><p>Vi teller hvert kontrollpunkt i den strukturerte gjennomgangen én gang. Bestått betyr at akkurat denne prøven ga et forenlig resultat. Det er ingen samlet karakter på studien.</p><details class="fk-gruppe best" open><summary>Bestått <b>18</b></summary><ul><li><span>Tekstmønstre og skjult tekst</span></li><li><span>Antall og summer i samme utvalg</span><b>× 4</b></li><li><span>Gjentatte tallrekker</span><b>× 10</b></li><li><span>Likheter mellom tallserier</span><b>× 3</b></li></ul></details><details class="fk-gruppe signal"><summary>Utslag <b>9</b></summary><ul><li><span>Likheter mellom tallserier</span><b>× 3</b></li><li><span>Gjentatte tallrekker</span><b>× 6</b></li></ul></details><details class="fk-gruppe ukjent"><summary>Uavklart <b>13</b></summary><ul><li><span>Gjenbruk av tekst</span><b>× 3</b></li><li><span>Likheter mellom tallserier</span><b>× 10</b></li></ul></details><details class="fk-gruppe"><summary>Automatiske prøver før fagvurdering <b>1</b></summary><p>Disse prøvene kan gjelde samme tall som fagvurderingen og telles separat. Uten utslag betyr kun at den aktuelle regelen ikke ga varsel.</p><ul><li><span>Skjulte tegn som endrer leseretning · uten utslag</span></li></ul></details><details class="fk-gruppe"><summary>Andre undersøkelser og faglige vurderinger</summary><p>Disse er holdt utenfor opptellingen ovenfor.</p><ul><li><span>Bilder og tekstlag i PDF</span></li><li><span>Tekstgjenkjenning i bilder</span><b>× 33</b></li><li><span>Avlesning av grafakser · ingen entydig akse</span><b>× 33</b></li></ul><p><b>Undersøkt</b> · Original og utgave, Rapportering og referanser, Metode og utvalg, Beregninger og usikkerhet, Datagrunnlag, Mulig gjenbruk, Finansiering, Interessekonflikter, Motbelegg og alternative forklaringer</p><p><b>Separat etterprøving</b> · Antall og summer i samme utvalg</p></details><p>Utslag viser hva som krevde nærmere vurdering. Flere utslag kan skyldes samme forhold, og noen har en naturlig forklaring. Uavklarte prøver teller ikke som bestått.</p></section><section class="fk-funn" aria-label="Funn i analysen"><h2>3 funn i denne analysen</h2><ol><li><div class="fk-rad"><span class="fk-grad fk-middels"><i aria-hidden="true"></i>Middels</span><strong>Fortjeneste</strong><span class="fk-status">Avvik</span></div><p>Ved de fem sparemålene gir likevektslikningen null i fortjeneste. Tapene som begrunner påstanden om markedskollaps, lar seg ikke gjenskape.</p></li><li><div class="fk-rad"><span class="fk-grad fk-lav"><i aria-hidden="true"></i>Lav</span><strong>Figurtekst</strong><span class="fk-status">Avvik</span></div><p>Side 89 omtaler sertifikater som både første- og andrevalg. Overskuddene i tabellene avklarer rekkefølgen.</p></li><li><div class="fk-rad"><span class="fk-grad fk-lav"><i aria-hidden="true"></i>Lav</span><strong>Resultatbeskrivelse</strong><span class="fk-status">Avvik</span></div><p>Fallet i produsentens fortjeneste ved 20 prosent andelskrav er 36,5 prosent i tabellen. Omtalen på side 72 gir inntrykk av et større fall.</p></li></ol><details><summary>Slik teller og graderer vi funn</summary><p>Vi teller hvert beskrevet forhold én gang per analyse. Flere utslag fra samme rettelse teller som ett funn. Rettede forhold inngår med graden de hadde før rettelsen.</p><p>Graden viser mulig betydning for tolkningen. <b>Høy</b> kan endre hovedkonklusjonen. <b>Middels</b> påvirker et delresultat. <b>Lav</b> gjelder et avgrenset avvik. <b>Uavklart</b> betyr at vi mangler grunnlag for å vurdere betydningen.</p><p>Status viser hva vi har dokumentert. Et avvik eller en høy grad er i seg selv ikke bevis på juks.</p></details></section>
+<section><h2>Tre ulike mål</h2><p>Eigil Knutsen sammenligner virkemidler i en tenkt økonomi. Resultatet avhenger av om målet er en andel av energisalget, en reduksjon i vanlig energibruk eller en bestemt mengde sparing. Vi undersøkte særlig det siste tilfellet. Hvite sertifikater skal dokumentere energisparingen som leverandørene må sørge for.</p></section>
+<section><h2>Hvor kommer tapet fra?</h2><p>På side 61 og 72 beskriver Knutsen et marked med fri konkurranse og null fortjeneste for leverandøren i likevekt. I tabell 14 på side 88 står det derimot minus 9 og minus 12,15 ved sparing på én og to enheter. Ved tre, fire og fem enheter er tallene positive. På side 87 knytter forfatteren tapene til at ingen vil levere energi.</p></section>
+<section><h2>Hva om vi regner baklengs?</h2><p>Vi satte hvert sparemål inn i formel 8.4 og fant andelskravet som oppfyller målet. Ved to enheter blir kravet omtrent 4,11 prosent. Da får vi 48,66 enheter vanlig energi, mot 48,78 i tabellen. Vi kontrollerte også løsningen ved å beregne inntektene fra salget og trekke fra innkjøpskostnadene og sertifikatutgiftene. Forskjellen er null ved alle fem mål, innenfor regnepresisjonen. Det er forenlig med forutsetningen om fri konkurranse.</p></section>
+<section><h2>Hva skjer med rangeringen?</h2><p>Ved fem enheter får vi et samlet overskudd på 2 388,80 for sertifikater, mot 2 388,68 i tabellen. Subsidier gir 2 393,75 og avgift 587,50. Subsidier kommer best ut ved alle fem positive sparemål, med svært liten margin ved det laveste. På side 89 omtales både vinneren og nummer to i figur 9 som sertifikater. Tabellene, starten av avsnittet og konklusjonen på side 103 gjør det klart at forfatteren rangerer subsidier først for dette målet.</p></section>
+<section><h2>Hvor mye faller produsentens fortjeneste?</h2><p>Vi sjekket også en annen sammenligning. På side 72 beskriver Knutsen fortjenesten til energiprodusenten som nesten halvert ved et andelskrav på 20 prosent. I tabell 8 faller den fra 1 250 til 794,21. Det er et fall på 36,5 prosent, nærmere en tredel enn en halvpart. Produsenten og leverandøren er forskjellige aktører i modellen.</p></section>
+<section><h2>Finansiering og interesser</h2><p>I forordet på side 2 skriver Knutsen at et studiestipend gjennom samarbeidsavtalen mellom BKK og Universitetet i Bergen gjorde det mulig å studere på heltid. BKK omtales også som aktør i kraftmarkedet på side 52 og 58. Vi fant ikke grunnlag for å si at selskapet valgte forutsetningene i modellen. Knutsen takker veileder Eirik S. Amundsen for hjelp til valg av problemstilling. Arbeider av Amundsen er også med i litteraturlisten. Disse kildene er faglig beslektet med oppgaven.</p></section>
+<section><h2>Hva vi ikke kan avgjøre</h2><p>Vi har kontrollert en modell, uten det opprinnelige regnearket. Avrunding av mellomresultater er en mulig forklaring. Vi kan ikke fastslå hvordan tallene ble produsert eller hva virkelige leverandører ville gjort.</p></section>
+<section class="kilder"><h2>Kilder</h2><ul><li><a href="https://hdl.handle.net/1956/7068">Energieffektivisering og hvite sertifikater - nødvendig energipolitikk eller feilslått klimapolitikk? · Universitetet i Bergen <span aria-hidden="true">↗</span></a></li></ul></section>
+<a class="tilbake" href="../index.html">← Alle analyser</a></div></article></main>
+<footer><div class="ramme bunn"><strong>Forskningskontroll</strong><a href="../metode.html">Metode og begrensninger</a><a href="../arkiv.html">Kildearkiv</a></div></footer></body></html>
